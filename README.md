@@ -84,7 +84,7 @@ npm run preview
 
 The production files are written to `dist/`. See [web and Windows operations](docs/WEB_DESKTOP.md) for production hosting details.
 
-For a single-service Railway deployment that serves both the web app and API, follow the [Railway setup guide](docs/RAILWAY.md).
+To host the web app and API on Vercel, follow the [Vercel setup guide](docs/VERCEL.md). The [Railway setup guide](docs/RAILWAY.md) covers the single-service Docker deployment that installed Windows builds still use during the transition.
 
 ## Package the Windows app
 

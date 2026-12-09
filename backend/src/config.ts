@@ -24,6 +24,8 @@ export const config = z
     CORS_ORIGIN: z.string().default("http://localhost:8081"),
     STORAGE_DRIVER: z.enum(["s3", "local", "disabled"]).default("s3"),
     WEB_DIST_DIR: z.string().trim().min(1).optional(),
+    // Only enable behind a proxy that overwrites X-Forwarded-For (Vercel does); otherwise clients can spoof their IP.
+    TRUST_PROXY: z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
     LOCAL_STORAGE_DIR: z.string().default(".local-data/files"),
     PUBLIC_API_ORIGIN: z.url().default("http://localhost:3000"),
     S3_BUCKET: z.string().min(1).default("pomodoro-documents"),

@@ -1,5 +1,7 @@
 # Deploy Viễn Du to Railway
 
+> Production is moving to Vercel ([docs/VERCEL.md](VERCEL.md)). Keep this service running, pointed at the same Neon and Upstash databases, until installed Windows builds use the new API address.
+
 The root Dockerfile builds the Vite web app and Fastify API into one service. Railway can detect this Dockerfile at the repository root without a Config-as-code file. The API serves the built web files, binds to `PORT` on `0.0.0.0`, and exposes `/health`. The image runs database migrations and seeds the topic bank before starting the API.
 
 `railway.json` is retained for compatibility with existing Railway Config-as-code projects. Do not rely on Railway applying it to a new service: the [current Railway infrastructure-as-code guide](https://docs.railway.com/infrastructure-as-code) says new services cannot opt in, and legacy `railway.json` support ends December 1, 2026. Use the dashboard settings below for a new service.
