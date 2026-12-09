@@ -98,6 +98,7 @@ export async function buildApp(deps?: {
     },
     bodyLimit: 1024 * 1024,
     requestTimeout: 120000,
+    trustProxy: config.TRUST_PROXY,
     genReqId: () => randomUUID(),
   });
   deps?.onStartupStep?.("2. Registering CORS plugin...");
