@@ -4,6 +4,7 @@ import test from "node:test";
 
 const appPath = new URL("../src/adventure/AdventureApp.tsx", import.meta.url);
 const adventureApp = readFileSync(appPath, "utf8");
+const focusView = readFileSync(new URL("../src/adventure/FocusSessionView.tsx", import.meta.url), "utf8");
 
 function between(source, start, end) {
   const startIndex = source.indexOf(start);
@@ -14,7 +15,8 @@ function between(source, start, end) {
 }
 
 test("focus uses a quiet companion and progress display without the legacy journey scene", () => {
-  const focus = between(adventureApp, "{view === \"focus\"", "{view === \"map\"");
+  const focus = between(adventureApp, "{view === \"focus\"", "{view === \"map\"") + focusView;
+  assert.match(focus, /<FocusSessionView\b/u);
   assert.doesNotMatch(focus, /<JourneyView\b|<TopDownScene\b|CHUYẾN CÁ NHÂN|Mã chuyến|KINH NGHIỆM TOA|CHUYẾN ĐI/u);
   assert.match(focus, /FocusStudyCompanion/u);
 });

@@ -145,14 +145,16 @@ test("selected-step source controls keep private summaries inside the workspace 
 test("legacy group bookmarks resolve to the revision library and automatic corrections replace history", async () => {
   const navigation = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/navigation.ts"), "utf8"));
   const app = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/AdventureApp.tsx"), "utf8"));
+  const frame = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/AdventureFrame.tsx"), "utf8"));
 
   assert.match(navigation, /export function canonicalStudyView\(/u);
   assert.match(navigation, /requestedView === "group" \? "library"/u);
   assert.match(navigation, /export function replaceBrowserView\(/u);
   assert.match(app, /canonicalStudyView\(requestedView/u);
   assert.match(app, /replaceBrowserView\(view\)/u);
-  assert.match(app, /id: "library"[\s\S]*?label: "Thư viện ôn tập"/u);
+  assert.match(frame, /id: "library"[\s\S]*?label: "Thư viện ôn tập"/u);
   assert.doesNotMatch(app, /id: "group"[\s\S]*?label: "Học cùng bạn"/u);
+  assert.doesNotMatch(frame, /id: "group"[\s\S]*?label: "Học cùng bạn"/u);
 });
 
 test("revision library wiring maps only owner history and private workspace metadata", async () => {
@@ -699,9 +701,12 @@ test("reloading an active personal session hydrates its next workspace without r
   const lockStart = app.indexOf("const value = readSaved(owner)");
   const lockEnd = app.indexOf("if (pathRun && (pathRun.phase === \"lesson\"", lockStart);
   const hydration = app.slice(lockStart, lockEnd);
-  const activeFocusStart = app.indexOf("<QuietFocusCanvas");
-  const activeFocusEnd = app.indexOf("essentialControls=", activeFocusStart);
-  const activeFocus = app.slice(activeFocusStart, activeFocusEnd);
+  const focusView = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/FocusSessionView.tsx"), "utf8"));
+  const activeFocusStart = focusView.indexOf("<QuietFocusCanvas");
+  const activeFocusEnd = focusView.indexOf("essentialControls=", activeFocusStart);
+  const activeFocus = focusView.slice(activeFocusStart, activeFocusEnd);
+
+  assert.notEqual(activeFocusStart, -1);
 
   assert.match(hydration, /if \(\(!value\.active \|\| value\.active\.groupId === null\) && \(!pathRun \|\| pathRun\.phase === "review"\)\)/u);
   assert.match(hydration, /const workspaceIdentity = selectedStudyWorkspaceIdentity\(storage\)/u);
@@ -713,11 +718,13 @@ test("reloading an active personal session hydrates its next workspace without r
 
 test("active focus uses the quiet canvas without moving the session controls or clock ownership", async () => {
   const app = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/AdventureApp.tsx"), "utf8"));
+  const focusView = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/FocusSessionView.tsx"), "utf8"));
   const focusStart = app.indexOf("{view === \"focus\" &&");
   const focusEnd = app.indexOf("{view === \"map\" &&", focusStart);
-  const focus = app.slice(focusStart, focusEnd);
+  const focus = app.slice(focusStart, focusEnd) + focusView;
 
-  assert.match(app, /import \{ QuietFocusCanvas \} from "\.\/QuietFocusCanvas"/u);
+  assert.match(focus, /<FocusSessionView\b/u);
+  assert.match(focusView, /import \{ QuietFocusCanvas \} from "\.\/QuietFocusCanvas"/u);
   assert.match(focus, /className="focus-card quiet-focus-shell"/u);
   assert.match(focus, /<QuietFocusCanvas[\s\S]*?goal=\{active\.goal\}/u);
   assert.match(focus, /clockSeconds=\{rest \? rest\.remainingSeconds : studyStage\?\.remainingSeconds \?\? active\.target - elapsedSeconds\(active, displayAt\)\}/u);
@@ -739,13 +746,14 @@ test("retired group setup is not rendered while active group sessions retain the
   const mapStart = app.indexOf("{view === \"map\" && (");
   const mapEnd = app.indexOf("{view === \"journal\" && (", mapStart);
   const workspace = app.slice(workspaceStart, focusStart);
-  const map = app.slice(mapStart, mapEnd);
-  const focusStartBody = app.indexOf("<QuietFocusCanvas", focusStart);
-  const focusEnd = app.indexOf("{view === \"map\" && (", focusStartBody);
-  const focus = app.slice(focusStartBody, focusEnd);
+  const mapView = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/JourneyMapView.tsx"), "utf8"));
+  const map = app.slice(mapStart, mapEnd) + mapView;
+  const focusView = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/FocusSessionView.tsx"), "utf8"));
+  const focus = focusView.slice(focusView.indexOf("<QuietFocusCanvas"));
 
   assert.doesNotMatch(app, /view === "group"\s*&&/u);
   assert.doesNotMatch(workspace, /Cùng chuyến|Khởi hành cùng lúc|Sẵn sàng →|prepareGroupTripTicket|markSynchronizedTripReady|Lập chuyến đi chung|Tham gia chuyến/u);
+  assert.match(map, /<JourneyMapView\b/u);
   assert.doesNotMatch(map, /setMode\("group"\)|Bản đồ đoàn|Bản đồ chuyến đi chung/u);
   assert.match(focus, /active\.groupId && <p className="overhead-hint">Tiến độ nhóm cập nhật/u);
   assert.match(app, /canOfferLegacyGroupCleanup\(\{/u);
@@ -757,7 +765,9 @@ test("retired group setup is not rendered while active group sessions retain the
   const legacyCleanup = app.slice(accountStart, accountEnd);
   assert.match(legacyCleanup, /legacyGroupCleanupAvailable &&[\s\S]*?setConfirm\("leave"\)/u);
   assert.match(legacyCleanup, /ownsWaitingLegacyTrip \? "Hủy chuyến chờ cũ" : "Rời đoàn cũ"/u);
-  assert.match(app, /ownsWaitingLegacyTrip\s*\?\s*"Chuyến đang chờ sẽ bị hủy cho tất cả thành viên\.[\s\S]*?"/u);
+  const confirmDialog = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/AdventureConfirmDialog.tsx"), "utf8"));
+  assert.match(app, /<AdventureConfirmDialog[\s\S]*?ownsWaitingLegacyTrip=\{ownsWaitingLegacyTrip\}/u);
+  assert.match(confirmDialog, /ownsWaitingLegacyTrip\s*\?\s*"Chuyến đang chờ sẽ bị hủy cho tất cả thành viên\.[\s\S]*?"/u);
   assert.match(app, /if \(!legacyGroupCleanupAvailable\) throw new Error\([\s\S]*?mutation\("leave", \{\}\)/u);
 });
 
@@ -804,16 +814,20 @@ test("goal-first workspace shares one desktop editing surface and quiet focus ce
 
 test("mandatory onboarding disables unavailable navigation while the guide remains skippable", async () => {
   const app = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/AdventureApp.tsx"), "utf8"));
-  const navStart = app.indexOf("{nav.map((n) => {");
-  const navEnd = app.indexOf("})}", navStart);
-  const nav = app.slice(navStart, navEnd);
+  const frame = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/AdventureFrame.tsx"), "utf8"));
+  const navStart = frame.indexOf("{nav.map((n) => {");
+  const navEnd = frame.indexOf("})}", navStart);
+  const nav = frame.slice(navStart, navEnd);
 
+  assert.notEqual(navStart, -1);
   assert.match(nav, /if \(firstUseNeedsWorkspace && n\.id !== "station"\) return null/u);
   assert.match(nav, /disabled=\{firstUseNeedsWorkspace\}/u);
-  assert.match(app, /disabled=\{firstUseNeedsWorkspace\}[\s\S]*?go\("account"\)/u);
-  assert.match(app, /firstUseNeedsWorkspace\s*\?\s*"Hướng dẫn có thể bỏ qua"\s*:\s*online/u);
+  assert.match(app, /<AdventureSidebar[^>]*firstUseNeedsWorkspace=\{firstUseNeedsWorkspace\}/u);
+  assert.match(frame, /disabled=\{firstUseNeedsWorkspace\}[\s\S]*?go\("account"\)/u);
+  assert.match(frame, /firstUseNeedsWorkspace\s*\?\s*"Hướng dẫn có thể bỏ qua"\s*:\s*online/u);
   assert.doesNotMatch(app, /Hoàn tất hướng dẫn để bắt đầu/u);
-  assert.match(app, /online && !authOffline && !needsLogin\s*\?\s*"Trực tuyến"/u);
+  assert.doesNotMatch(frame, /Hoàn tất hướng dẫn để bắt đầu/u);
+  assert.match(frame, /online && !authOffline && !needsLogin\s*\?\s*"Trực tuyến"/u);
 });
 
 test("source tutorial changes only the local input mode and does not query a hidden workspace control", async () => {

@@ -10,21 +10,16 @@ import { AdminPanel } from "./AdminPanel";
 import { ProfilePanel } from "./ProfilePanel";
 import { profileStats } from "./profileStats";
 import { useAdminAccess } from "./useAdminAccess";
-import { SceneFallback } from "./SceneFallback";
 import { BoardingTicket } from "./BoardingTicket";
 import { StudyNotesInput } from "./StudyNotesInput";
 import { StudyGuideComposer, type StudyGuideUseMode } from "./StudyGuideComposer";
 import { MaterialSourceReader, MaterialSourceReviewButton } from "./MaterialSourceReader";
 import { MaterialSummaryControl } from "./MaterialSummaryControl";
 import { PublicMaterialSummaryControl, type PublicMaterialSummaryScope } from "./PublicMaterialSummaryControl";
-import { QuietFocusCanvas } from "./QuietFocusCanvas";
-import { ThemeToggle } from "./theme";
 import { studyGuideDownload, studyGuideSource, type StudyGuideDraft } from "./studyGuide";
 import { createStudyGuideReviewState, hasPendingStudyGuide as hasPendingGuideReview, reduceStudyGuideReview } from "./studyGuideReview";
 import { useStudyFullscreen } from "./useStudyFullscreen";
-import { FocusFullscreenRecovery } from "./FocusFullscreenRecovery";
-import { JourneyView } from "./JourneyView";
-import { FocusStudyCompanion, SessionSummaryCompanion } from "./StudySessionPresentation";
+import { SessionSummaryCompanion } from "./StudySessionPresentation";
 import { detectDeviceCategory } from "./device";
 import { explorationProgress } from "./exploration";
 import type { MaterialExtractionProgress } from "./materialExtraction";
@@ -138,7 +133,6 @@ import type { CuratedLesson } from "./curatedCurriculum";
 import {
   breakStatus,
   studyStageStatus,
-  totalDuration,
   depart,
   elapsedSeconds,
   focused,
@@ -184,43 +178,16 @@ import {
   type Session,
   type Snapshot,
 } from "../../backend/src/adventure/domain";
+import { clock, date, stations } from "./adventureFormat";
+import { Empty, Heading, Stat } from "./AdventurePageParts";
+import { AdventureSidebar, AdventureTopbar } from "./AdventureFrame";
+import { FocusSessionView } from "./FocusSessionView";
+import { CarriageView } from "./CarriageView";
+import { JourneyMapView } from "./JourneyMapView";
+import { AdventureConfirmDialog } from "./AdventureConfirmDialog";
 import "./adventure.css";
 import "./departure.css";
 import "./studyGuide.css";
-const stations = [
-  "Ga Khởi đầu",
-  "Đồng cỏ Gió",
-  "Rừng Sương mù",
-  "Đèo Ánh sao",
-  "Thành phố Bình minh",
-];
-const stories = [
-  "Một tấm vé nhỏ, một hành trình lớn. Toa của bạn đã sẵn sàng.",
-  "Gió mang theo hương cỏ mới. Mỗi phút tập trung là một bước đến chân trời.",
-  "Trong làn sương, bạn tìm thấy một mảnh bản đồ. Núi cao hay bờ biển đang chờ phía trước?",
-  "Những vì sao soi đường. Bạn đã đi xa hơn chính mình của ngày hôm qua.",
-  "Bình minh lên trên những mái nhà. Mỗi nỗ lực nhỏ đã góp thành chuyến đi này.",
-];
-const nav = [
-  { id: "station", icon: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 7.5 10 3l6.5 4.5v9h-13v-9Z"/><path d="M8 16.5v-5h4v5"/></svg>, label: "Lộ trình", mobileLabel: "Lộ trình" },
-  { id: "library", icon: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4.5h8.5a3 3 0 0 1 3 3v8H6a3 3 0 0 1-3-3z"/><path d="M6 4.5v11m3-8h3m-3 3h3"/></svg>, label: "Thư viện ôn tập", mobileLabel: "Tài liệu" },
-  { id: "journal", icon: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 2.5h12v15H5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z"/><path d="M7 7h7m-7 4h7m-7 4h4"/></svg>, label: "Nhật ký học tập", mobileLabel: "Nhật ký" },
-  { id: "experiments", icon: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3v7l4 2.5M17 8a7.5 7.5 0 1 1-3-4"/><path d="M14 2.5h4v4"/></svg>, label: "Lịch sử phiên học", mobileLabel: "Lịch sử" },
-  { id: "report", icon: <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 3.5v13h14" /><path d="M6 13v-3m4 3V6m4 7V8" strokeLinecap="round" /></svg>, label: "Báo cáo", mobileLabel: "Báo cáo" },
-];
-const clock = (seconds: number) =>
-  `${Math.floor(Math.max(0, seconds) / 60)
-    .toString()
-    .padStart(2, "0")}:${Math.floor(Math.max(0, seconds) % 60)
-    .toString()
-    .padStart(2, "0")}`;
-const date = (time: number) =>
-  new Date(time).toLocaleString("vi-VN", {
-    day: "2-digit",
-    month: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
 type MaterialInfo = { sourceId?: string; name: string; size: number; type: string; status: string; message: string };
 type QuizPrefetchUiState = {
   ownerId: string;
@@ -1739,6 +1706,47 @@ function AdventureWorkspace() {
 
   }, [view, activeTripId, activeQuizPrefetchKey, activeQuizPrefetch, activeQuizCount, owner, user, needsLogin, authOffline, online, loaded, exclusive, quizPrefetch, requestQuizQuestions, recordQuizPrefetchFailure, recordQuizPrefetchResult]);
   const minutesTotal = Math.floor((carriage?.seconds ?? 0) / 60);
+  function voteBranch(branch: "mountain" | "coast") {
+    void run(async () => {
+      if (user)
+        await mutation("vote", { mode, branch });
+      else {
+        const local = structuredClone(
+          current.current.local,
+        );
+        person(local, owner).journey.votes[owner] =
+          branch;
+        commit({
+          ...current.current,
+          local,
+          snapshot: snapshot(
+            local,
+            owner,
+            Date.now(),
+          ),
+        });
+      }
+    });
+  }
+  function confirmAction() {
+    if (confirm === "finish") finish();
+    else if (confirm === "reset") {
+      try {
+        localStorage.removeItem(`train-adventure:v1:${owner}`);
+        window.location.reload();
+      } catch { setError("Không xóa được dữ liệu. Hãy kiểm tra quyền lưu trữ của trình duyệt."); }
+    } else
+      void run(async () => {
+        if (!legacyGroupCleanupAvailable) throw new Error("Đoàn đã đổi trạng thái hoặc còn phiên liên kết; hãy cập nhật dữ liệu trước khi rời.");
+        await mutation("leave", {});
+        selectSoloMode();
+        setConfirm(null);
+      });
+  }
+  function customizeCarriage(color?: string, decor?: string) {
+    const at = Date.now();
+    void run(() => customize(color, decor, at));
+  }
   const go = (next: string, options: { preserveTicketPlan?: boolean } = {}) => {
     if (next === "focus" && current.current.active) studyFullscreen.request();
     else if (next !== "focus") studyFullscreen.leave();
@@ -3729,107 +3737,17 @@ function AdventureWorkspace() {
       className={`adventure${firstUseNeedsWorkspace ? " adventure--onboarding" : ""}${view === "focus" && active ? " adventure--quiet-focus" : ""}`}
       ref={studyFullscreen.ref}
     >
-      <aside className="sidebar">
-        <a
-          className="brand"
-          href="/"
-          aria-disabled={firstUseNeedsWorkspace}
-          tabIndex={firstUseNeedsWorkspace ? -1 : undefined}
-          onClick={(e) => {
-            e.preventDefault();
-            if (firstUseNeedsWorkspace) return;
-            go("station");
-          }}
-        >
-          <span className="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 27V6l11 11L27 6v21" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><path d="M10 22h12" stroke="#8fc09a" strokeWidth="2" strokeLinecap="round"/></svg></span>
-          <span>
-            viễn du<small>HỌC TẬP · KHÁM PHÁ</small>
-          </span>
-        </a>
-          <div className="nav-heading">KHÔNG GIAN CỦA BẠN</div>
-        <nav aria-label="Điều hướng chính">
-          {nav.map((n) => {
-            if (firstUseNeedsWorkspace && n.id !== "station") return null;
-            return (
-              <button
-                key={n.id}
-                className={view === n.id ? "nav active" : "nav"}
-                data-mobile-label={n.mobileLabel}
-                aria-current={view === n.id ? "page" : undefined}
-                aria-label={n.label}
-                disabled={firstUseNeedsWorkspace}
-                onClick={() => go(n.id)}
-              >
-                <span aria-hidden="true">{n.icon}</span>
-                {n.label}
-                {n.id === "station" && <i />}
-              </button>
-            );
-          })}
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="little-ticket">
-            <span>✧ Mỗi ngày một chút</span>
-            <p>
-              Không cần đi thật nhanh.
-              <br />
-              Chỉ cần tiếp tục hành trình.
-            </p>
-          </div>
-          <button className="account" disabled={firstUseNeedsWorkspace} onClick={() => go("account")}>
-            <span className="avatar">{(user?.name ?? "B")[0]}</span>
-            <span>
-              {user?.name ?? "Bạn lữ hành"}
-              <small>
-                {user ? "Tài khoản của bạn" : "Đang học trên thiết bị này"}
-              </small>
-            </span>
-            <span>↗</span>
-          </button>
-        </div>
-      </aside>
+      <AdventureSidebar view={view} firstUseNeedsWorkspace={firstUseNeedsWorkspace} user={user} go={go} />
       <div className="main-area">
-        <header className="topbar">
-          <span>
-            Không gian học tập <span className="slash">/</span>{" "}
-            <strong>
-              {nav.find((n) => n.id === view)?.label ??
-                (
-                  {
-                    lesson: "Bài học",
-                    map: "Bản đồ hành trình",
-                    carriage: "Toa của tôi",
-                    ticket: "Chuẩn bị",
-                    focus: "Chuyến đang chạy",
-                    summary: "Thành quả",
-                    account: "Tài khoản",
-                    admin: "Quản trị",
-                  } as Record<string, string>
-                )[view] ??
-                "Ga chính"}
-            </strong>
-          </span>
-          <div className="top-actions">
-            <ThemeToggle />
-            <span className={`connection ${online && !authOffline && !needsLogin ? "" : "offline"}`}>
-              {firstUseNeedsWorkspace
-                ? "Hướng dẫn có thể bỏ qua"
-                : online && !authOffline && !needsLogin
-                ? "Trực tuyến"
-                : needsLogin
-                  ? "Đăng nhập lại"
-                  : "Đang offline"}
-            </span>
-            <button
-              aria-label="Mở tài khoản"
-              className="avatar"
-              disabled={firstUseNeedsWorkspace}
-              onClick={() => go("account")}
-            >
-              {(user?.name ?? "B")[0]}
-            </button>
-          </div>
-        </header>
+        <AdventureTopbar
+          view={view}
+          firstUseNeedsWorkspace={firstUseNeedsWorkspace}
+          user={user}
+          online={online}
+          authOffline={authOffline}
+          needsLogin={needsLogin}
+          go={go}
+        />
         <main key={view} className="view-entrance">
           {error && (
             <div className="message error" role="alert">
@@ -4213,113 +4131,25 @@ function AdventureWorkspace() {
               )}
               {view === "focus" &&
                 (active ? (
-                  <>
-                    {studyFullscreen.restorePrompt && (
-                      <FocusFullscreenRecovery
-                        status={studyFullscreen.status}
-                        message={studyFullscreen.message}
-                        onRequest={studyFullscreen.request}
-                        onDismiss={studyFullscreen.dismissRestorePrompt}
-                      />
-                    )}
-                    {studyFullscreen.initialPrompt && (
-                      <FocusFullscreenRecovery
-                        variant="initial"
-                        status={studyFullscreen.status}
-                        message={studyFullscreen.message}
-                        onRequest={studyFullscreen.request}
-                        onDismiss={studyFullscreen.dismissInitialPrompt}
-                        returnFocusRef={fullscreenContinueRef}
-                      />
-                    )}
-                    <section className="focus-card quiet-focus-shell">
-                      <QuietFocusCanvas
-                        goal={active.goal}
-                        clockSeconds={rest ? rest.remainingSeconds : studyStage?.remainingSeconds ?? active.target - elapsedSeconds(active, displayAt)}
-                        clockLabel={rest ? "Giải lao còn lại" : "Lượt học còn lại"}
-                        motionAllowed={active.state === "focus" || active.state === "reconnecting"}
-                        status={
-                          <>
-                            {active.state === "away" && <p className="focus-away-status" role="status">
-                              Tạm rời · đồng hồ vẫn chạy và khoảng này được ghi là xao nhãng.
-                            </p>}
-                            <p className="focus-phase-label">
-                              {rest ? `Nghỉ giải lao ${rest.index}/${rest.count}` : `Lượt học ${(studyStage?.index ?? 0) + 1}/${studyStage?.count ?? 1}`}
-                            </p>
-                            <p className="focus-next">
-                              {rest
-                                ? `Tự tiếp tục lượt học ${rest.index + 1}/${rest.count + 1} lúc ${new Date(rest.endsAt).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
-                                : studyStage && studyStage.index < studyStage.count - 1
-                                  ? `Tiếp theo: nghỉ ${clock(active.breakPlan?.seconds ?? 0)}`
-                                  : "Lượt cuối · phiên học hoàn tất khi đồng hồ về 00:00"}
-                            </p>
-                            {active.breakPlan && active.breakPlan.count > 0 && <p className="focus-plan-total">
-                              {active.target / 60} phút học + {active.breakPlan.count * active.breakPlan.seconds / 60} phút nghỉ · tổng thời lượng {totalDuration(active) / 60} phút
-                            </p>}
-                          </>
-                        }
-                        warnings={deviceClockBehind || (active.syncClock && !synchronizedClockSupported) || studyExerciseFocusAvailabilityMessage
-                          ? <>
-                            {deviceClockBehind && <div className="info-box">
-                              <p>Đồng hồ thiết bị đang chạy lùi. Hãy đặt lại giờ đúng để tiếp tục; dữ liệu phiên vẫn được giữ.</p>
-                              <button onClick={exportData}>Xuất bản sao phiên học</button>
-                            </div>}
-                            {active.syncClock && !synchronizedClockSupported && <div className="info-box" role="status">
-                              <p>{clockSkewUnsupported
-                                ? "Đồng hồ thiết bị lệch quá 24 giờ so với máy chủ. Bật đặt ngày và giờ tự động, rồi đồng bộ để tiếp tục tính thời gian."
-                                : "Đang chờ mẫu giờ mới từ máy chủ. Thời gian học sẽ tiếp tục sau khi đồng hồ được xác nhận."}</p>
-                              <button disabled={!online || busy} onClick={() => void run(sync)}>Cập nhật tiến độ</button>
-                            </div>}
-                            {studyExerciseFocusAvailabilityMessage && <p className="study-exercises__error" role="alert">{studyExerciseFocusAvailabilityMessage}</p>}
-                          </>
-                          : undefined}
-                        essentialControls={
-                          <div className="focus-controls">
-                            <ThemeToggle />
-                            <div className="study-fullscreen-control">
-                              <button ref={fullscreenContinueRef} type="button" onClick={studyFullscreen.toggle} aria-pressed={studyFullscreen.isFullscreen} disabled={studyFullscreen.status === "pending" && !studyFullscreen.isFullscreen}>
-                                {studyFullscreen.isFullscreen ? "Thoát toàn màn hình" : "Toàn màn hình"}
-                              </button>
-                              {studyFullscreen.message && !studyFullscreen.restorePrompt && <span className="study-fullscreen-status" role="status">{studyFullscreen.message}</span>}
-                            </div>
-                            <button disabled={deviceClockBehind} onClick={() => setConfirm("finish")}>
-                              Kết thúc và lưu phiên
-                            </button>
-                          </div>
-                        }
-                        materials={active.document || active.sources?.length || active.materials?.length || studyExercisePreparation?.plannedSessionId === active.id
-                          ? <>
-                            {studyExercisePreparation?.plannedSessionId === active.id &&
-                              <StudyExerciseQuestionViewer preparation={studyExercisePreparation} phase="focus" />}
-                            {active.document && <details className="panel study-notes">
-                              <summary>Tài liệu của bạn · đọc ngay tại đây</summary>
-                              <MaterialSourceReader title="Nội dung ôn tập" text={active.document} />
-                            </details>}
-                            {active.sources?.map((source) => <details className="panel study-notes" key={source.id}>
-                              <summary>Nguồn tài liệu · {source.name}{!source.reviewed && " · chưa kiểm tra"}</summary>
-                              <MaterialSourceReader title={source.name} text={source.text} aiGenerated={source.source === "ai-generated"} illustrations={source.illustrations} />
-                            </details>)}
-                            {!!active.materials?.length && <div className="panel material-list" aria-label="Tệp của phiên học">
-                              {active.materials.map((file, i) => <p key={`${i}:${file.name}`}><strong>{file.name}</strong> · {file.message}</p>)}
-                            </div>}
-                          </>
-                          : undefined}
-                        details={
-                          <>
-                            {ticketCode?.id === active.id && <p className="focus-plan-total">Mã phiên {ticketCode.value}</p>}
-                            <FocusStudyCompanion
-                              state={active.state}
-                              resting={Boolean(rest)}
-                              focusedSeconds={focused(active)}
-                              targetSeconds={active.target}
-                              distractions={active.distractions ?? 0}
-                            />
-                            {active.groupId && <p className="overhead-hint">Tiến độ nhóm cập nhật sau khi máy chủ xác nhận thời gian học của từng người.</p>}
-                          </>
-                        }
-                      />
-                    </section>
-                  </>
+                  <FocusSessionView
+                    active={active}
+                    rest={rest}
+                    studyStage={studyStage}
+                    displayAt={displayAt}
+                    studyFullscreen={studyFullscreen}
+                    fullscreenContinueRef={fullscreenContinueRef}
+                    deviceClockBehind={deviceClockBehind}
+                    synchronizedClockSupported={synchronizedClockSupported}
+                    clockSkewUnsupported={clockSkewUnsupported}
+                    studyExerciseFocusAvailabilityMessage={studyExerciseFocusAvailabilityMessage}
+                    studyExercisePreparation={studyExercisePreparation}
+                    ticketCode={ticketCode}
+                    online={online}
+                    busy={busy}
+                    exportData={exportData}
+                    onSync={() => void run(sync)}
+                    setConfirm={setConfirm}
+                  />
                 ) : (
                   <Empty
                     title="Chưa có chuyến đang chạy"
@@ -4329,221 +4159,29 @@ function AdventureWorkspace() {
                   />
                 ))}
               {view === "map" && (
-                <>
-                  <Heading
-                    kicker="BẢN ĐỒ KHÁM PHÁ"
-                    title="Theo dấu bình minh"
-                    text="Năm trạm dừng. Vô vàn điều nhỏ bé để khám phá."
-                  />
-                  <JourneyView
-                    journey={journey}
-                    carriages={trainCars}
-                    ownId={owner}
-                    draftSeconds={mapActive ? focused(mapActive) : 0}
-                    targetSeconds={mapActive?.target}
-                  />
-                  {mode === "solo" && pendingSoloSeconds > 0 && <p className="overhead-hint">Vùng đã học được giữ trên thiết bị; các phiên đang chờ đồng bộ sẽ được máy chủ xác nhận khi có mạng.</p>}
-                  <div className="station-list">
-                    {stations.map((s, i) => (
-                      <article
-                        key={s}
-                        className={`station-stop ${i <= mapProgress.station ? "unlocked" : ""}`}
-                      >
-                        <span className="station-number">
-                          {i <= mapProgress.station ? "✓" : "?"}
-                        </span>
-                        <div>
-                          <small>
-                            {i === mapProgress.station
-                              ? "BẠN ĐANG Ở ĐÂY"
-                              : i < mapProgress.station
-                                ? "ĐÃ KHÁM PHÁ"
-                                : "CHƯA MỞ"}
-                          </small>
-                          <h2>{i <= mapProgress.station ? s : "Vùng chưa khám phá"}</h2>
-                          <p>
-                            {i <= mapProgress.station
-                              ? stories[i]
-                              : "Học thêm để mở cảnh quan và câu chuyện ở trạm này."}
-                          </p>
-                        </div>
-                        {i === mapProgress.station && (
-                          <strong>
-                            {Math.floor(mapProgress.remainingSeconds / 60)} phút
-                            tích lũy
-                          </strong>
-                        )}
-                      </article>
-                    ))}
-                  </div>
-                  {journey?.voteUntil && (
-                    <section className="panel">
-                      <h2>Chọn ngã rẽ của hành trình</h2>
-                      <p>
-                        Hết hạn {date(journey.voteUntil)}. Hòa phiếu hoặc không
-                        có phiếu: qua núi.
-                      </p>
-                      <div className="choice-row">
-                        {(["mountain", "coast"] as const).map((branch) => (
-                          <button
-                            key={branch}
-                            aria-pressed={journey.votes[owner] === branch}
-                            className={
-                              journey.votes[owner] === branch ? "selected" : ""
-                            }
-                            disabled={busy || needsLogin}
-                            onClick={() =>
-                              void run(async () => {
-                                if (user)
-                                  await mutation("vote", { mode, branch });
-                                else {
-                                  const local = structuredClone(
-                                    current.current.local,
-                                  );
-                                  person(local, owner).journey.votes[owner] =
-                                    branch;
-                                  commit({
-                                    ...current.current,
-                                    local,
-                                    snapshot: snapshot(
-                                      local,
-                                      owner,
-                                      Date.now(),
-                                    ),
-                                  });
-                                }
-                              })
-                            }
-                          >
-                            {branch === "mountain" ? "△ Qua núi" : "≈ Ven biển"}
-                          </button>
-                        ))}
-                      </div>
-                    </section>
-                  )}
-                  <p className="muted">
-                    Tuyến hiện tại:{" "}
-                    {journey?.branch === "coast" ? "Ven biển" : "Qua núi"} · Mỗi
-                    phút học hợp lệ tương ứng một đơn vị. Phần dư ở đích được
-                    giữ lại.
-                  </p>
-                </>
+                <JourneyMapView
+                  journey={journey}
+                  trainCars={trainCars}
+                  owner={owner}
+                  mapActive={mapActive}
+                  mode={mode}
+                  pendingSoloSeconds={pendingSoloSeconds}
+                  mapProgress={mapProgress}
+                  busy={busy}
+                  needsLogin={needsLogin}
+                  onVote={voteBranch}
+                />
               )}
               {view === "carriage" && (
-                <>
-                  <Heading
-                    kicker="GÓC NHỎ CỦA RIÊNG BẠN"
-                    title={carriage?.name ?? "Toa của tôi"}
-                    text="Toa tàu luôn đi cùng bạn, kể cả khi bạn chuyển hoặc rời đoàn."
-                  />
-                  <SceneFallback
-                    color={carriage?.color}
-                    decor={carriage?.decor}
-                  />
-                  <div className="two-columns">
-                    <section className="panel form">
-                      <h2>Đặt dấu ấn của bạn</h2>
-                      <label>
-                        Tên toa
-                        <input
-                          maxLength={60}
-                          placeholder={carriage?.name}
-                          value={carriageName}
-                          onChange={(e) => setCarriageName(e.target.value)}
-                        />
-                      </label>
-                      <button
-                        disabled={busy}
-                        onClick={() => {
-                          const at = Date.now();
-                          void run(() => customize(undefined, undefined, at));
-                        }}
-                      >
-                        Lưu tên toa
-                      </button>
-                      <h3>Màu toa</h3>
-                      <div className="swatches">
-                        {["#398575", "#d98b55", "#7384b3", "#b97186"].map(
-                          (color, i) => (
-                            <button
-                              key={color}
-                              style={{ background: color }}
-                              aria-label={
-                                ["Xanh lá", "Cam đất", "Xanh tím", "Hồng"][i]
-                              }
-                              aria-pressed={carriage?.color === color}
-                              disabled={busy}
-                              onClick={() => {
-                                const at = Date.now();
-                                void run(() => customize(color, undefined, at));
-                              }}
-                            >
-                              {carriage?.color === color ? "✓" : ""}
-                            </button>
-                          ),
-                        )}
-                      </div>
-                      <h3>Góc cửa sổ</h3>
-                      <div className="choice-row">
-                        {["plant", "books", "stars"].map((decor, i) => (
-                          <button
-                            key={decor}
-                            className={
-                              carriage?.decor === decor ? "selected" : ""
-                            }
-                            disabled={busy}
-                            onClick={() =>
-                              {
-                                const at = Date.now();
-                                void run(() => customize(undefined, decor, at));
-                              }
-                            }
-                          >
-                            {["♣ Chậu cây", "▤ Sách", "✦ Ngôi sao"][i]}
-                          </button>
-                        ))}
-                      </div>
-                    </section>
-                    <section className="panel">
-                      <h2>Kệ kỷ niệm</h2>
-                      <p>
-                        Trang trí không tăng điểm học. Thành quả đến từ thời
-                        gian bạn dành cho bản thân.
-                      </p>
-                      <div className="souvenirs">
-                        <div>
-                          ⚑<h3>Biển tên lữ hành</h3>
-                          <p>
-                            {sessions.length
-                              ? "Đã có chuyến đầu tiên"
-                              : "Hoàn thành một phiên để nhận"}
-                          </p>
-                        </div>
-                        <div>
-                          ✦<h3>Dấu ấn hiểu bài</h3>
-                          <p>
-                            {sessions.filter((s) => s.quiz).length} phiên đã làm
-                            quiz
-                          </p>
-                        </div>
-                        <div>
-                          ♧<h3>Người khám phá</h3>
-                          <p>
-                            {(carriage?.journey.station ?? 0) + 1} trạm cá nhân
-                          </p>
-                        </div>
-                      </div>
-                      <h3>
-                        {minutesTotal} XP · {Math.floor(minutesTotal / 60) + 1}{" "}
-                        cấp toa
-                      </h3>
-                      <p>
-                        1 phút học hợp lệ = 1 XP. Không mất XP vì nghỉ hoặc xao
-                        nhãng.
-                      </p>
-                    </section>
-                  </div>
-                </>
+                <CarriageView
+                  carriage={carriage}
+                  carriageName={carriageName}
+                  setCarriageName={setCarriageName}
+                  sessions={sessions}
+                  minutesTotal={minutesTotal}
+                  busy={busy}
+                  onCustomize={customizeCarriage}
+                />
               )}
               {view === "library" && <>
                 <RevisionMaterialsLibrary
@@ -4882,119 +4520,14 @@ function AdventureWorkspace() {
         </button>
       )}
       {confirm && (
-        <div className="modal-backdrop">
-          <section
-            className="modal panel"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="confirm-title"
-          >
-            <h2 id="confirm-title">
-              {confirm === "finish"
-                ? "Dừng ở ga này nhé?"
-                  : confirm === "reset" ? "Tạo lại hành trình trên thiết bị?"
-                    : ownsWaitingLegacyTrip ? "Hủy chuyến chờ cho mọi người?" : "Rời đoàn cũ?"}
-            </h2>
-            <p>
-              {confirm === "finish"
-                ? "Phần thời gian học hợp lệ sẽ được lưu. Bạn không mất kinh nghiệm đã kiếm được."
-                : confirm === "reset" ? "Dữ liệu cục bộ của tài khoản này sẽ bị xóa. Hãy tải dữ liệu gốc trước. Dữ liệu đã đồng bộ trên máy chủ vẫn được giữ."
-                  : ownsWaitingLegacyTrip
-                    ? "Chuyến đang chờ sẽ bị hủy cho tất cả thành viên. Lịch sử và phiên học đã lưu vẫn được giữ."
-                    : "Chỉ tư cách thành viên của đoàn cũ sẽ được gỡ. Phiên học và lịch sử của bạn được giữ nguyên."}
-            </p>
-            <div className="choice-row">
-              <button autoFocus onClick={() => setConfirm(null)}>
-                Tiếp tục hành trình
-              </button>
-              <button
-                className="primary"
-                disabled={busy}
-                onClick={() => {
-                  if (confirm === "finish") finish();
-                  else if (confirm === "reset") {
-                    try {
-                      localStorage.removeItem(`train-adventure:v1:${owner}`);
-                      window.location.reload();
-                    } catch { setError("Không xóa được dữ liệu. Hãy kiểm tra quyền lưu trữ của trình duyệt."); }
-                  } else
-                    void run(async () => {
-                      if (!legacyGroupCleanupAvailable) throw new Error("Đoàn đã đổi trạng thái hoặc còn phiên liên kết; hãy cập nhật dữ liệu trước khi rời.");
-                      await mutation("leave", {});
-                      selectSoloMode();
-                      setConfirm(null);
-                    });
-                }}
-              >
-                {confirm === "leave" ? ownsWaitingLegacyTrip ? "Hủy chuyến chờ" : "Rời đoàn cũ" : "Xác nhận"}
-              </button>
-            </div>
-          </section>
-        </div>
+        <AdventureConfirmDialog
+          confirm={confirm}
+          ownsWaitingLegacyTrip={ownsWaitingLegacyTrip}
+          busy={busy}
+          onCancel={() => setConfirm(null)}
+          onConfirm={confirmAction}
+        />
       )}
     </div>
-  );
-}
-function Heading({
-  kicker,
-  title,
-  text,
-}: {
-  kicker: string;
-  title: string;
-  text: string;
-}) {
-  return (
-    <div className="page-heading">
-      <div>
-        <div className="eyebrow">{kicker}</div>
-        <h1>{title}</h1>
-        <p>{text}</p>
-      </div>
-    </div>
-  );
-}
-function Stat({
-  icon,
-  label,
-  value,
-  detail,
-}: {
-  icon: string;
-  label: string;
-  value: string;
-  detail: string;
-}) {
-  return (
-    <section className="stat">
-      <span className="stat-icon">{icon}</span>
-      <div>
-        <small>{label}</small>
-        <strong>{value}</strong>
-        <p>{detail}</p>
-      </div>
-    </section>
-  );
-}
-function Empty({
-  title,
-  text,
-  action,
-  onClick,
-}: {
-  title: string;
-  text: string;
-  action: string;
-  onClick: () => void;
-}) {
-  return (
-    <section className="empty panel">
-      <span className="empty-icon">♧</span>
-      <h2>{title}</h2>
-      <p>{text}</p>
-      <button className="primary" onClick={onClick}>
-        {action} →
-      </button>
-    </section>
   );
 }

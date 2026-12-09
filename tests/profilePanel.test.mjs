@@ -103,7 +103,8 @@ test("confirmed administrators get a clear opener while unconfirmed accounts get
 
 test("profile keeps the Admin route while the separate sidebar item is absent", async () => {
   const app = await readFile(resolve(projectRoot, "src/adventure/AdventureApp.tsx"), "utf8");
-  const sidebar = app.match(/<nav aria-label="Điều hướng chính">([\s\S]*?)<\/nav>/u)?.[1];
+  const frame = await readFile(resolve(projectRoot, "src/adventure/AdventureFrame.tsx"), "utf8");
+  const sidebar = frame.match(/<nav aria-label="Điều hướng chính">([\s\S]*?)<\/nav>/u)?.[1];
 
   assert.ok(sidebar);
   assert.match(sidebar, /\{nav\.map\(/u);
