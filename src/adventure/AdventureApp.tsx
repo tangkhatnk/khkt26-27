@@ -184,16 +184,11 @@ import {
   type Session,
   type Snapshot,
 } from "../../backend/src/adventure/domain";
+import { clock, date, stations } from "./adventureFormat";
+import { Empty, Heading, Stat } from "./AdventurePageParts";
 import "./adventure.css";
 import "./departure.css";
 import "./studyGuide.css";
-const stations = [
-  "Ga Khởi đầu",
-  "Đồng cỏ Gió",
-  "Rừng Sương mù",
-  "Đèo Ánh sao",
-  "Thành phố Bình minh",
-];
 const stories = [
   "Một tấm vé nhỏ, một hành trình lớn. Toa của bạn đã sẵn sàng.",
   "Gió mang theo hương cỏ mới. Mỗi phút tập trung là một bước đến chân trời.",
@@ -208,19 +203,6 @@ const nav = [
   { id: "experiments", icon: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3v7l4 2.5M17 8a7.5 7.5 0 1 1-3-4"/><path d="M14 2.5h4v4"/></svg>, label: "Lịch sử phiên học", mobileLabel: "Lịch sử" },
   { id: "report", icon: <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 3.5v13h14" /><path d="M6 13v-3m4 3V6m4 7V8" strokeLinecap="round" /></svg>, label: "Báo cáo", mobileLabel: "Báo cáo" },
 ];
-const clock = (seconds: number) =>
-  `${Math.floor(Math.max(0, seconds) / 60)
-    .toString()
-    .padStart(2, "0")}:${Math.floor(Math.max(0, seconds) % 60)
-    .toString()
-    .padStart(2, "0")}`;
-const date = (time: number) =>
-  new Date(time).toLocaleString("vi-VN", {
-    day: "2-digit",
-    month: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
 type MaterialInfo = { sourceId?: string; name: string; size: number; type: string; status: string; message: string };
 type QuizPrefetchUiState = {
   ownerId: string;
@@ -4933,68 +4915,5 @@ function AdventureWorkspace() {
         </div>
       )}
     </div>
-  );
-}
-function Heading({
-  kicker,
-  title,
-  text,
-}: {
-  kicker: string;
-  title: string;
-  text: string;
-}) {
-  return (
-    <div className="page-heading">
-      <div>
-        <div className="eyebrow">{kicker}</div>
-        <h1>{title}</h1>
-        <p>{text}</p>
-      </div>
-    </div>
-  );
-}
-function Stat({
-  icon,
-  label,
-  value,
-  detail,
-}: {
-  icon: string;
-  label: string;
-  value: string;
-  detail: string;
-}) {
-  return (
-    <section className="stat">
-      <span className="stat-icon">{icon}</span>
-      <div>
-        <small>{label}</small>
-        <strong>{value}</strong>
-        <p>{detail}</p>
-      </div>
-    </section>
-  );
-}
-function Empty({
-  title,
-  text,
-  action,
-  onClick,
-}: {
-  title: string;
-  text: string;
-  action: string;
-  onClick: () => void;
-}) {
-  return (
-    <section className="empty panel">
-      <span className="empty-icon">♧</span>
-      <h2>{title}</h2>
-      <p>{text}</p>
-      <button className="primary" onClick={onClick}>
-        {action} →
-      </button>
-    </section>
   );
 }
