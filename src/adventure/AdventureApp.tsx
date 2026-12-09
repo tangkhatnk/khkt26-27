@@ -184,6 +184,7 @@ import { AdventureSidebar, AdventureTopbar } from "./AdventureFrame";
 import { FocusSessionView } from "./FocusSessionView";
 import { CarriageView } from "./CarriageView";
 import { JourneyMapView } from "./JourneyMapView";
+import { AdventureConfirmDialog } from "./AdventureConfirmDialog";
 import "./adventure.css";
 import "./departure.css";
 import "./studyGuide.css";
@@ -1726,6 +1727,21 @@ function AdventureWorkspace() {
         });
       }
     });
+  }
+  function confirmAction() {
+    if (confirm === "finish") finish();
+    else if (confirm === "reset") {
+      try {
+        localStorage.removeItem(`train-adventure:v1:${owner}`);
+        window.location.reload();
+      } catch { setError("Không xóa được dữ liệu. Hãy kiểm tra quyền lưu trữ của trình duyệt."); }
+    } else
+      void run(async () => {
+        if (!legacyGroupCleanupAvailable) throw new Error("Đoàn đã đổi trạng thái hoặc còn phiên liên kết; hãy cập nhật dữ liệu trước khi rời.");
+        await mutation("leave", {});
+        selectSoloMode();
+        setConfirm(null);
+      });
   }
   function customizeCarriage(color?: string, decor?: string) {
     const at = Date.now();
@@ -4504,55 +4520,13 @@ function AdventureWorkspace() {
         </button>
       )}
       {confirm && (
-        <div className="modal-backdrop">
-          <section
-            className="modal panel"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="confirm-title"
-          >
-            <h2 id="confirm-title">
-              {confirm === "finish"
-                ? "Dừng ở ga này nhé?"
-                  : confirm === "reset" ? "Tạo lại hành trình trên thiết bị?"
-                    : ownsWaitingLegacyTrip ? "Hủy chuyến chờ cho mọi người?" : "Rời đoàn cũ?"}
-            </h2>
-            <p>
-              {confirm === "finish"
-                ? "Phần thời gian học hợp lệ sẽ được lưu. Bạn không mất kinh nghiệm đã kiếm được."
-                : confirm === "reset" ? "Dữ liệu cục bộ của tài khoản này sẽ bị xóa. Hãy tải dữ liệu gốc trước. Dữ liệu đã đồng bộ trên máy chủ vẫn được giữ."
-                  : ownsWaitingLegacyTrip
-                    ? "Chuyến đang chờ sẽ bị hủy cho tất cả thành viên. Lịch sử và phiên học đã lưu vẫn được giữ."
-                    : "Chỉ tư cách thành viên của đoàn cũ sẽ được gỡ. Phiên học và lịch sử của bạn được giữ nguyên."}
-            </p>
-            <div className="choice-row">
-              <button autoFocus onClick={() => setConfirm(null)}>
-                Tiếp tục hành trình
-              </button>
-              <button
-                className="primary"
-                disabled={busy}
-                onClick={() => {
-                  if (confirm === "finish") finish();
-                  else if (confirm === "reset") {
-                    try {
-                      localStorage.removeItem(`train-adventure:v1:${owner}`);
-                      window.location.reload();
-                    } catch { setError("Không xóa được dữ liệu. Hãy kiểm tra quyền lưu trữ của trình duyệt."); }
-                  } else
-                    void run(async () => {
-                      if (!legacyGroupCleanupAvailable) throw new Error("Đoàn đã đổi trạng thái hoặc còn phiên liên kết; hãy cập nhật dữ liệu trước khi rời.");
-                      await mutation("leave", {});
-                      selectSoloMode();
-                      setConfirm(null);
-                    });
-                }}
-              >
-                {confirm === "leave" ? ownsWaitingLegacyTrip ? "Hủy chuyến chờ" : "Rời đoàn cũ" : "Xác nhận"}
-              </button>
-            </div>
-          </section>
-        </div>
+        <AdventureConfirmDialog
+          confirm={confirm}
+          ownsWaitingLegacyTrip={ownsWaitingLegacyTrip}
+          busy={busy}
+          onCancel={() => setConfirm(null)}
+          onConfirm={confirmAction}
+        />
       )}
     </div>
   );

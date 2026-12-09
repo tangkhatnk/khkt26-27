@@ -765,7 +765,9 @@ test("retired group setup is not rendered while active group sessions retain the
   const legacyCleanup = app.slice(accountStart, accountEnd);
   assert.match(legacyCleanup, /legacyGroupCleanupAvailable &&[\s\S]*?setConfirm\("leave"\)/u);
   assert.match(legacyCleanup, /ownsWaitingLegacyTrip \? "Hủy chuyến chờ cũ" : "Rời đoàn cũ"/u);
-  assert.match(app, /ownsWaitingLegacyTrip\s*\?\s*"Chuyến đang chờ sẽ bị hủy cho tất cả thành viên\.[\s\S]*?"/u);
+  const confirmDialog = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/AdventureConfirmDialog.tsx"), "utf8"));
+  assert.match(app, /<AdventureConfirmDialog[\s\S]*?ownsWaitingLegacyTrip=\{ownsWaitingLegacyTrip\}/u);
+  assert.match(confirmDialog, /ownsWaitingLegacyTrip\s*\?\s*"Chuyến đang chờ sẽ bị hủy cho tất cả thành viên\.[\s\S]*?"/u);
   assert.match(app, /if \(!legacyGroupCleanupAvailable\) throw new Error\([\s\S]*?mutation\("leave", \{\}\)/u);
 });
 
