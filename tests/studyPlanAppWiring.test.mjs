@@ -701,9 +701,12 @@ test("reloading an active personal session hydrates its next workspace without r
   const lockStart = app.indexOf("const value = readSaved(owner)");
   const lockEnd = app.indexOf("if (pathRun && (pathRun.phase === \"lesson\"", lockStart);
   const hydration = app.slice(lockStart, lockEnd);
-  const activeFocusStart = app.indexOf("<QuietFocusCanvas");
-  const activeFocusEnd = app.indexOf("essentialControls=", activeFocusStart);
-  const activeFocus = app.slice(activeFocusStart, activeFocusEnd);
+  const focusView = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/FocusSessionView.tsx"), "utf8"));
+  const activeFocusStart = focusView.indexOf("<QuietFocusCanvas");
+  const activeFocusEnd = focusView.indexOf("essentialControls=", activeFocusStart);
+  const activeFocus = focusView.slice(activeFocusStart, activeFocusEnd);
+
+  assert.notEqual(activeFocusStart, -1);
 
   assert.match(hydration, /if \(\(!value\.active \|\| value\.active\.groupId === null\) && \(!pathRun \|\| pathRun\.phase === "review"\)\)/u);
   assert.match(hydration, /const workspaceIdentity = selectedStudyWorkspaceIdentity\(storage\)/u);
@@ -715,11 +718,13 @@ test("reloading an active personal session hydrates its next workspace without r
 
 test("active focus uses the quiet canvas without moving the session controls or clock ownership", async () => {
   const app = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/AdventureApp.tsx"), "utf8"));
+  const focusView = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/FocusSessionView.tsx"), "utf8"));
   const focusStart = app.indexOf("{view === \"focus\" &&");
   const focusEnd = app.indexOf("{view === \"map\" &&", focusStart);
-  const focus = app.slice(focusStart, focusEnd);
+  const focus = app.slice(focusStart, focusEnd) + focusView;
 
-  assert.match(app, /import \{ QuietFocusCanvas \} from "\.\/QuietFocusCanvas"/u);
+  assert.match(focus, /<FocusSessionView\b/u);
+  assert.match(focusView, /import \{ QuietFocusCanvas \} from "\.\/QuietFocusCanvas"/u);
   assert.match(focus, /className="focus-card quiet-focus-shell"/u);
   assert.match(focus, /<QuietFocusCanvas[\s\S]*?goal=\{active\.goal\}/u);
   assert.match(focus, /clockSeconds=\{rest \? rest\.remainingSeconds : studyStage\?\.remainingSeconds \?\? active\.target - elapsedSeconds\(active, displayAt\)\}/u);
@@ -742,9 +747,8 @@ test("retired group setup is not rendered while active group sessions retain the
   const mapEnd = app.indexOf("{view === \"journal\" && (", mapStart);
   const workspace = app.slice(workspaceStart, focusStart);
   const map = app.slice(mapStart, mapEnd);
-  const focusStartBody = app.indexOf("<QuietFocusCanvas", focusStart);
-  const focusEnd = app.indexOf("{view === \"map\" && (", focusStartBody);
-  const focus = app.slice(focusStartBody, focusEnd);
+  const focusView = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/FocusSessionView.tsx"), "utf8"));
+  const focus = focusView.slice(focusView.indexOf("<QuietFocusCanvas"));
 
   assert.doesNotMatch(app, /view === "group"\s*&&/u);
   assert.doesNotMatch(workspace, /Cùng chuyến|Khởi hành cùng lúc|Sẵn sàng →|prepareGroupTripTicket|markSynchronizedTripReady|Lập chuyến đi chung|Tham gia chuyến/u);

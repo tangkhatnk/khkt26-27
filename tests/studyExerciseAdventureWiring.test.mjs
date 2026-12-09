@@ -9,6 +9,7 @@ const projectRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 test("AdventureApp gates pending exercise starts and keeps the focus viewer question-only", async () => {
   const adventure = await readFile(resolve(projectRoot, "src/adventure/AdventureApp.tsx"), "utf8");
   const flow = await readFile(resolve(projectRoot, "src/adventure/useStudyExerciseFlow.ts"), "utf8");
+  const focusView = await readFile(resolve(projectRoot, "src/adventure/FocusSessionView.tsx"), "utf8");
 
   assert.match(adventure, /startStudyExerciseFocusIfAllowed\(/u);
   assert.match(adventure, /startResult === "needs-skip-choice"/u);
@@ -16,8 +17,9 @@ test("AdventureApp gates pending exercise starts and keeps the focus viewer ques
   assert.match(adventure, /Bỏ qua bài tập và bắt đầu phiên học/u);
   assert.match(adventure, /onStudyExerciseFocusStarted\(trip\.id\)/u);
   assert.match(flow, /bindStudyExercises\(sessionId, controller\.signal\)/u);
-  assert.match(adventure, /StudyExerciseQuestionViewer preparation=\{studyExercisePreparation\} phase="focus"/u);
-  assert.match(adventure, /StudyExerciseQuestionViewer preparation=\{studyExercisePreparation\} phase="focus"\s*\/>/u);
+  assert.match(adventure, /<FocusSessionView[\s\S]*?studyExercisePreparation=\{studyExercisePreparation\}/u);
+  assert.match(focusView, /StudyExerciseQuestionViewer preparation=\{studyExercisePreparation\} phase="focus"/u);
+  assert.match(focusView, /StudyExerciseQuestionViewer preparation=\{studyExercisePreparation\} phase="focus"\s*\/>/u);
 });
 
 test("summary solution loading awaits sync and rechecks persisted completion and live scope", async () => {
