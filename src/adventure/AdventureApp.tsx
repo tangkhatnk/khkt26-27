@@ -10,7 +10,6 @@ import { AdminPanel } from "./AdminPanel";
 import { ProfilePanel } from "./ProfilePanel";
 import { profileStats } from "./profileStats";
 import { useAdminAccess } from "./useAdminAccess";
-import { SceneFallback } from "./SceneFallback";
 import { BoardingTicket } from "./BoardingTicket";
 import { StudyNotesInput } from "./StudyNotesInput";
 import { StudyGuideComposer, type StudyGuideUseMode } from "./StudyGuideComposer";
@@ -20,7 +19,6 @@ import { PublicMaterialSummaryControl, type PublicMaterialSummaryScope } from ".
 import { studyGuideDownload, studyGuideSource, type StudyGuideDraft } from "./studyGuide";
 import { createStudyGuideReviewState, hasPendingStudyGuide as hasPendingGuideReview, reduceStudyGuideReview } from "./studyGuideReview";
 import { useStudyFullscreen } from "./useStudyFullscreen";
-import { JourneyView } from "./JourneyView";
 import { SessionSummaryCompanion } from "./StudySessionPresentation";
 import { detectDeviceCategory } from "./device";
 import { explorationProgress } from "./exploration";
@@ -184,16 +182,11 @@ import { clock, date, stations } from "./adventureFormat";
 import { Empty, Heading, Stat } from "./AdventurePageParts";
 import { AdventureSidebar, AdventureTopbar } from "./AdventureFrame";
 import { FocusSessionView } from "./FocusSessionView";
+import { CarriageView } from "./CarriageView";
+import { JourneyMapView } from "./JourneyMapView";
 import "./adventure.css";
 import "./departure.css";
 import "./studyGuide.css";
-const stories = [
-  "Một tấm vé nhỏ, một hành trình lớn. Toa của bạn đã sẵn sàng.",
-  "Gió mang theo hương cỏ mới. Mỗi phút tập trung là một bước đến chân trời.",
-  "Trong làn sương, bạn tìm thấy một mảnh bản đồ. Núi cao hay bờ biển đang chờ phía trước?",
-  "Những vì sao soi đường. Bạn đã đi xa hơn chính mình của ngày hôm qua.",
-  "Bình minh lên trên những mái nhà. Mỗi nỗ lực nhỏ đã góp thành chuyến đi này.",
-];
 type MaterialInfo = { sourceId?: string; name: string; size: number; type: string; status: string; message: string };
 type QuizPrefetchUiState = {
   ownerId: string;
@@ -1712,6 +1705,32 @@ function AdventureWorkspace() {
 
   }, [view, activeTripId, activeQuizPrefetchKey, activeQuizPrefetch, activeQuizCount, owner, user, needsLogin, authOffline, online, loaded, exclusive, quizPrefetch, requestQuizQuestions, recordQuizPrefetchFailure, recordQuizPrefetchResult]);
   const minutesTotal = Math.floor((carriage?.seconds ?? 0) / 60);
+  function voteBranch(branch: "mountain" | "coast") {
+    void run(async () => {
+      if (user)
+        await mutation("vote", { mode, branch });
+      else {
+        const local = structuredClone(
+          current.current.local,
+        );
+        person(local, owner).journey.votes[owner] =
+          branch;
+        commit({
+          ...current.current,
+          local,
+          snapshot: snapshot(
+            local,
+            owner,
+            Date.now(),
+          ),
+        });
+      }
+    });
+  }
+  function customizeCarriage(color?: string, decor?: string) {
+    const at = Date.now();
+    void run(() => customize(color, decor, at));
+  }
   const go = (next: string, options: { preserveTicketPlan?: boolean } = {}) => {
     if (next === "focus" && current.current.active) studyFullscreen.request();
     else if (next !== "focus") studyFullscreen.leave();
@@ -4124,221 +4143,29 @@ function AdventureWorkspace() {
                   />
                 ))}
               {view === "map" && (
-                <>
-                  <Heading
-                    kicker="BẢN ĐỒ KHÁM PHÁ"
-                    title="Theo dấu bình minh"
-                    text="Năm trạm dừng. Vô vàn điều nhỏ bé để khám phá."
-                  />
-                  <JourneyView
-                    journey={journey}
-                    carriages={trainCars}
-                    ownId={owner}
-                    draftSeconds={mapActive ? focused(mapActive) : 0}
-                    targetSeconds={mapActive?.target}
-                  />
-                  {mode === "solo" && pendingSoloSeconds > 0 && <p className="overhead-hint">Vùng đã học được giữ trên thiết bị; các phiên đang chờ đồng bộ sẽ được máy chủ xác nhận khi có mạng.</p>}
-                  <div className="station-list">
-                    {stations.map((s, i) => (
-                      <article
-                        key={s}
-                        className={`station-stop ${i <= mapProgress.station ? "unlocked" : ""}`}
-                      >
-                        <span className="station-number">
-                          {i <= mapProgress.station ? "✓" : "?"}
-                        </span>
-                        <div>
-                          <small>
-                            {i === mapProgress.station
-                              ? "BẠN ĐANG Ở ĐÂY"
-                              : i < mapProgress.station
-                                ? "ĐÃ KHÁM PHÁ"
-                                : "CHƯA MỞ"}
-                          </small>
-                          <h2>{i <= mapProgress.station ? s : "Vùng chưa khám phá"}</h2>
-                          <p>
-                            {i <= mapProgress.station
-                              ? stories[i]
-                              : "Học thêm để mở cảnh quan và câu chuyện ở trạm này."}
-                          </p>
-                        </div>
-                        {i === mapProgress.station && (
-                          <strong>
-                            {Math.floor(mapProgress.remainingSeconds / 60)} phút
-                            tích lũy
-                          </strong>
-                        )}
-                      </article>
-                    ))}
-                  </div>
-                  {journey?.voteUntil && (
-                    <section className="panel">
-                      <h2>Chọn ngã rẽ của hành trình</h2>
-                      <p>
-                        Hết hạn {date(journey.voteUntil)}. Hòa phiếu hoặc không
-                        có phiếu: qua núi.
-                      </p>
-                      <div className="choice-row">
-                        {(["mountain", "coast"] as const).map((branch) => (
-                          <button
-                            key={branch}
-                            aria-pressed={journey.votes[owner] === branch}
-                            className={
-                              journey.votes[owner] === branch ? "selected" : ""
-                            }
-                            disabled={busy || needsLogin}
-                            onClick={() =>
-                              void run(async () => {
-                                if (user)
-                                  await mutation("vote", { mode, branch });
-                                else {
-                                  const local = structuredClone(
-                                    current.current.local,
-                                  );
-                                  person(local, owner).journey.votes[owner] =
-                                    branch;
-                                  commit({
-                                    ...current.current,
-                                    local,
-                                    snapshot: snapshot(
-                                      local,
-                                      owner,
-                                      Date.now(),
-                                    ),
-                                  });
-                                }
-                              })
-                            }
-                          >
-                            {branch === "mountain" ? "△ Qua núi" : "≈ Ven biển"}
-                          </button>
-                        ))}
-                      </div>
-                    </section>
-                  )}
-                  <p className="muted">
-                    Tuyến hiện tại:{" "}
-                    {journey?.branch === "coast" ? "Ven biển" : "Qua núi"} · Mỗi
-                    phút học hợp lệ tương ứng một đơn vị. Phần dư ở đích được
-                    giữ lại.
-                  </p>
-                </>
+                <JourneyMapView
+                  journey={journey}
+                  trainCars={trainCars}
+                  owner={owner}
+                  mapActive={mapActive}
+                  mode={mode}
+                  pendingSoloSeconds={pendingSoloSeconds}
+                  mapProgress={mapProgress}
+                  busy={busy}
+                  needsLogin={needsLogin}
+                  onVote={voteBranch}
+                />
               )}
               {view === "carriage" && (
-                <>
-                  <Heading
-                    kicker="GÓC NHỎ CỦA RIÊNG BẠN"
-                    title={carriage?.name ?? "Toa của tôi"}
-                    text="Toa tàu luôn đi cùng bạn, kể cả khi bạn chuyển hoặc rời đoàn."
-                  />
-                  <SceneFallback
-                    color={carriage?.color}
-                    decor={carriage?.decor}
-                  />
-                  <div className="two-columns">
-                    <section className="panel form">
-                      <h2>Đặt dấu ấn của bạn</h2>
-                      <label>
-                        Tên toa
-                        <input
-                          maxLength={60}
-                          placeholder={carriage?.name}
-                          value={carriageName}
-                          onChange={(e) => setCarriageName(e.target.value)}
-                        />
-                      </label>
-                      <button
-                        disabled={busy}
-                        onClick={() => {
-                          const at = Date.now();
-                          void run(() => customize(undefined, undefined, at));
-                        }}
-                      >
-                        Lưu tên toa
-                      </button>
-                      <h3>Màu toa</h3>
-                      <div className="swatches">
-                        {["#398575", "#d98b55", "#7384b3", "#b97186"].map(
-                          (color, i) => (
-                            <button
-                              key={color}
-                              style={{ background: color }}
-                              aria-label={
-                                ["Xanh lá", "Cam đất", "Xanh tím", "Hồng"][i]
-                              }
-                              aria-pressed={carriage?.color === color}
-                              disabled={busy}
-                              onClick={() => {
-                                const at = Date.now();
-                                void run(() => customize(color, undefined, at));
-                              }}
-                            >
-                              {carriage?.color === color ? "✓" : ""}
-                            </button>
-                          ),
-                        )}
-                      </div>
-                      <h3>Góc cửa sổ</h3>
-                      <div className="choice-row">
-                        {["plant", "books", "stars"].map((decor, i) => (
-                          <button
-                            key={decor}
-                            className={
-                              carriage?.decor === decor ? "selected" : ""
-                            }
-                            disabled={busy}
-                            onClick={() =>
-                              {
-                                const at = Date.now();
-                                void run(() => customize(undefined, decor, at));
-                              }
-                            }
-                          >
-                            {["♣ Chậu cây", "▤ Sách", "✦ Ngôi sao"][i]}
-                          </button>
-                        ))}
-                      </div>
-                    </section>
-                    <section className="panel">
-                      <h2>Kệ kỷ niệm</h2>
-                      <p>
-                        Trang trí không tăng điểm học. Thành quả đến từ thời
-                        gian bạn dành cho bản thân.
-                      </p>
-                      <div className="souvenirs">
-                        <div>
-                          ⚑<h3>Biển tên lữ hành</h3>
-                          <p>
-                            {sessions.length
-                              ? "Đã có chuyến đầu tiên"
-                              : "Hoàn thành một phiên để nhận"}
-                          </p>
-                        </div>
-                        <div>
-                          ✦<h3>Dấu ấn hiểu bài</h3>
-                          <p>
-                            {sessions.filter((s) => s.quiz).length} phiên đã làm
-                            quiz
-                          </p>
-                        </div>
-                        <div>
-                          ♧<h3>Người khám phá</h3>
-                          <p>
-                            {(carriage?.journey.station ?? 0) + 1} trạm cá nhân
-                          </p>
-                        </div>
-                      </div>
-                      <h3>
-                        {minutesTotal} XP · {Math.floor(minutesTotal / 60) + 1}{" "}
-                        cấp toa
-                      </h3>
-                      <p>
-                        1 phút học hợp lệ = 1 XP. Không mất XP vì nghỉ hoặc xao
-                        nhãng.
-                      </p>
-                    </section>
-                  </div>
-                </>
+                <CarriageView
+                  carriage={carriage}
+                  carriageName={carriageName}
+                  setCarriageName={setCarriageName}
+                  sessions={sessions}
+                  minutesTotal={minutesTotal}
+                  busy={busy}
+                  onCustomize={customizeCarriage}
+                />
               )}
               {view === "library" && <>
                 <RevisionMaterialsLibrary

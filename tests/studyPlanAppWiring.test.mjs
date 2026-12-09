@@ -746,12 +746,14 @@ test("retired group setup is not rendered while active group sessions retain the
   const mapStart = app.indexOf("{view === \"map\" && (");
   const mapEnd = app.indexOf("{view === \"journal\" && (", mapStart);
   const workspace = app.slice(workspaceStart, focusStart);
-  const map = app.slice(mapStart, mapEnd);
+  const mapView = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/JourneyMapView.tsx"), "utf8"));
+  const map = app.slice(mapStart, mapEnd) + mapView;
   const focusView = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/FocusSessionView.tsx"), "utf8"));
   const focus = focusView.slice(focusView.indexOf("<QuietFocusCanvas"));
 
   assert.doesNotMatch(app, /view === "group"\s*&&/u);
   assert.doesNotMatch(workspace, /Cùng chuyến|Khởi hành cùng lúc|Sẵn sàng →|prepareGroupTripTicket|markSynchronizedTripReady|Lập chuyến đi chung|Tham gia chuyến/u);
+  assert.match(map, /<JourneyMapView\b/u);
   assert.doesNotMatch(map, /setMode\("group"\)|Bản đồ đoàn|Bản đồ chuyến đi chung/u);
   assert.match(focus, /active\.groupId && <p className="overhead-hint">Tiến độ nhóm cập nhật/u);
   assert.match(app, /canOfferLegacyGroupCleanup\(\{/u);
