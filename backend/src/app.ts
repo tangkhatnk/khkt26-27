@@ -60,6 +60,7 @@ import {
   type MaterialReadInput,
 } from "./materialReadingSchemas.js";
 import { readMaterialDocument, summarizeMaterialText } from "./materialReading.js";
+import { isMaterialUploadRead, issueMaterialUploadToken, loadUploadedMaterial } from "./materialBlob.js";
 import { STUDY_GUIDE_BODY_LIMIT_BYTES, studyGuideRequestSchema } from "./studyGuideSchemas.js";
 import { generateStudyGuide } from "./studyGuide.js";
 import { STUDY_PLAN_REQUEST_BODY_LIMIT_BYTES, studyPlanRequestSchema } from "./studyPlanSchemas.js";
@@ -683,6 +684,13 @@ export async function buildApp(deps?: {
         });
         return reply.code(201).send(answer);
       });
+      api.post("/materials/upload-token", {
+        bodyLimit: 1024,
+        config: { rateLimit: { max: 3, timeWindow: "1 minute" } },
+      }, async (req, reply) => {
+        reply.header("Cache-Control", "no-store");
+        return issueMaterialUploadToken(`account:${req.userId}`);
+      });
       api.post("/materials/read", {
         bodyLimit: MATERIAL_READ_BODY_LIMIT_BYTES,
         config: { rateLimit: { max: 3, timeWindow: "1 minute" } },
@@ -693,7 +701,9 @@ export async function buildApp(deps?: {
         req.raw.once("aborted", abort);
         reply.raw.once("close", closed);
         try {
-          const body = req.body as MaterialReadInput;
+          const body = isMaterialUploadRead(req.body)
+            ? await loadUploadedMaterial(req.body, `account:${req.userId}`, controller.signal)
+            : req.body as MaterialReadInput;
           materialReadRequestSchema.parse(body);
           return await readMaterialDocument(body, controller.signal);
         }

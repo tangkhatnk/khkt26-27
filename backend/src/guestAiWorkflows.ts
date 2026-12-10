@@ -21,6 +21,7 @@ import {
   requireCompletedGuestAiSession,
 } from "./guestAiSessions.js";
 import { readMaterialDocument, summarizeMaterialText } from "./materialReading.js";
+import { isMaterialUploadRead, issueMaterialUploadToken, loadUploadedMaterial, materialUploadReadRequestSchema } from "./materialBlob.js";
 import {
   materialReadRequestSchema,
   materialSummaryRequestSchema,
@@ -236,16 +237,32 @@ export function guestAiWorkflowRoutes(
 ) {
   const authenticated = { preHandler: authenticate };
 
+  app.post("/api/v1/ai/guest/materials/upload-token", {
+    ...authenticated,
+    bodyLimit: 1024,
+    config: { rateLimit: { max: 3, timeWindow: "1 minute" } },
+  }, async (request, reply) => {
+    reply.header("Cache-Control", "no-store");
+    return issueMaterialUploadToken(`guest:${request.guestAiPrincipal!}`);
+  });
+
   app.post("/api/v1/ai/guest/materials/read", {
     ...authenticated,
     bodyLimit: MATERIAL_READ_BODY_LIMIT_BYTES,
     config: { rateLimit: { max: 3, timeWindow: "1 minute" } },
   }, async (request, reply) => {
     reply.header("Cache-Control", "no-store");
-    const input = materialReadRequestSchema.parse(request.body);
+    const uploaded = isMaterialUploadRead(request.body);
+    // Validate before reserving quota so a malformed request costs the guest nothing.
+    const input = uploaded ? (materialUploadReadRequestSchema.parse(request.body), null) : materialReadRequestSchema.parse(request.body);
     await reserve(redis, request, "document", estimateGuestAiProviderUnits({ task: "document", operation: "read" }));
     const signal = signalForRequest(request, reply);
-    try { return await providers.readMaterialDocument(input, signal.signal); }
+    try {
+      return await providers.readMaterialDocument(
+        input ?? await loadUploadedMaterial(request.body, `guest:${request.guestAiPrincipal!}`, signal.signal),
+        signal.signal,
+      );
+    }
     finally { signal.dispose(); }
   });
 

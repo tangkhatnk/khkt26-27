@@ -3,6 +3,7 @@ import { canonicalStudyView, isStudyWorkspaceView, replaceBrowserView, useBrowse
 import { useAuthStore } from "@/store/authStore";
 import { getAuthGeneration, post, request } from "@/services/api";
 import { postGuestAi, startGuestAiSession } from "@/services/guestAiApi";
+import { INLINE_MATERIAL_MAX_BYTES, uploadMaterialForReading } from "@/services/materialUpload";
 import { summarizeReviewedMaterial } from "@/services/materialSummary";
 import { bindStudyExercises } from "@/services/studyExercisesApi";
 import { AuthForm } from "./AuthForm";
@@ -2612,7 +2613,16 @@ function AdventureWorkspace() {
     const isCurrent = () => workspaceLive.current && ownerRef.current === id && materialRequest.current === controller && !controller.signal.aborted;
     setBusy(true); setError(""); setMaterialProgress({file:file.name,phase:"recognizing",progress:0});
     try {
-      const data = await new Promise<string>((resolve,reject) => {
+      const extension = file.name.split(".").pop()?.toLowerCase();
+      const mimeType = extension === "pdf" ? "application/pdf" : extension === "png" ? "image/png" : extension === "webp" ? "image/webp" : "image/jpeg";
+      const context = `${availableTopics.find(item => item.id === topic)?.name ?? topic}. Mục tiêu học: ${goal}`.slice(0, 1000);
+      const upload = file.size > INLINE_MATERIAL_MAX_BYTES
+        ? await uploadMaterialForReading(file, mimeType, guest
+          ? postGuestAi
+          : (path, body, signal) => request(path, {method:"POST",body:JSON.stringify(body),signal}), controller.signal)
+        : null;
+      if (!isCurrent()) return;
+      const data = upload ? "" : await new Promise<string>((resolve,reject) => {
         const reader = new FileReader();
         const abort = () => { reader.abort(); reject(new Error("Đã hủy đọc tài liệu.")); };
         controller.signal.addEventListener("abort",abort,{once:true});
@@ -2621,10 +2631,9 @@ function AdventureWorkspace() {
         reader.readAsDataURL(file);
       });
       if (!isCurrent()) return;
-      const extension = file.name.split(".").pop()?.toLowerCase();
-      const mimeType = extension === "pdf" ? "application/pdf" : extension === "png" ? "image/png" : extension === "webp" ? "image/webp" : "image/jpeg";
-      const context = `${availableTopics.find(item => item.id === topic)?.name ?? topic}. Mục tiêu học: ${goal}`.slice(0, 1000);
-      const requestBody = { mimeType, data, recoverContext: true, context };
+      const requestBody = upload
+        ? { mimeType, upload, recoverContext: true, context }
+        : { mimeType, data, recoverContext: true, context };
       const result = guest
         ? await postGuestAi<{text:string;message?:string}>("/materials/read", requestBody, controller.signal)
         : await request<{text:string;message?:string}>("/materials/read", {method:"POST",body:JSON.stringify(requestBody),signal:controller.signal});
@@ -3914,7 +3923,7 @@ function AdventureWorkspace() {
                           <input type="checkbox" checked={preferAiReading} disabled={busy || !!active || studyGuideNeedsConfirmation || privateTripDraftLocked} onChange={(e) => setPreferAiReading(e.target.checked)} aria-describedby="material-ai-help" />
                         <span>Ưu tiên dùng AI để đọc PDF/ảnh</span>
                       </label>
-                      <p id="material-ai-help" className="material-hint">Thông thường, ứng dụng đọc chữ trên thiết bị. Với ảnh/PDF khó đọc, AI dùng chính API Google AI Studio (Gemini) đã tích hợp. Tệp chỉ được gửi khi bạn bấm “Đọc bằng AI”; phiên khách không cần tài khoản.</p>
+                      <p id="material-ai-help" className="material-hint">Thông thường, ứng dụng đọc chữ trên thiết bị. Với ảnh/PDF khó đọc, AI dùng chính API Google AI Studio (Gemini) đã tích hợp. Tệp chỉ được gửi khi bạn bấm “Đọc bằng AI”; tệp trên 3 MiB được lưu tạm trên máy chủ và xóa ngay sau khi đọc. Phiên khách không cần tài khoản.</p>
                       <label className="file-label">
                         Chọn tệp tài liệu
                         <input
