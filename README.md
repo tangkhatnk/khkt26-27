@@ -84,7 +84,7 @@ npm run preview
 
 The production files are written to `dist/`. See [web and Windows operations](docs/WEB_DESKTOP.md) for production hosting details.
 
-To host the web app and API on Vercel, follow the [Vercel setup guide](docs/VERCEL.md). The [Railway setup guide](docs/RAILWAY.md) covers the single-service Docker deployment that installed Windows builds still use during the transition.
+Production runs on Vercel at `https://viendu.vercel.app`; see the [Vercel setup guide](docs/VERCEL.md). The root Dockerfile still builds a single service that serves the web app and API, described in the [Railway setup guide](docs/RAILWAY.md), but Railway no longer hosts production.
 
 ## Package the Windows app
 
@@ -94,7 +94,7 @@ npm --prefix desktop ci
 npm --prefix desktop run package:win
 ```
 
-The Windows installer is in `desktop/release/`. For a local desktop build, set `VITE_API_URL` in the root `.env` or build environment for an online backend. GitHub Actions defaults to `https://viendu.up.railway.app/api/v1`; the repository variable `VITE_API_URL` can override it. Actions builds the installer and a ZIP of the web app on pushes to `main`; download them from the `Vien-Du-Windows` artifact in the **Build Windows app** workflow.
+The Windows installer is in `desktop/release/`. For a local desktop build, set `VITE_API_URL` in the root `.env` or build environment for an online backend. GitHub Actions defaults to `https://viendu.vercel.app/api/v1`; the repository variable `VITE_API_URL` can override it. Actions builds the installer and a ZIP of the web app on pushes to `main`; download them from the `Vien-Du-Windows` artifact in the **Build Windows app** workflow.
 
 To launch the desktop build locally after creating `dist/` and installing desktop dependencies, run this separately. It stays open until you close the Electron app:
 

@@ -27,6 +27,8 @@ export function buildContentSecurityPolicy(apiOrigin?: string): string {
   const connectSources = new Set(["'self'"]);
   const normalizedOrigin = normalizeApiOrigin(apiOrigin);
   if (normalizedOrigin) connectSources.add(normalizedOrigin);
+  // AI reading uploads files over 3 MiB to private Vercel Blob storage; the client only calls this API path.
+  connectSources.add("https://vercel.com/api/blob/");
   connectSources.add("http://localhost:3000");
   connectSources.add("http://127.0.0.1:3000");
 
