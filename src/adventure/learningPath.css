@@ -86,7 +86,7 @@
 .learning-route { position: relative; display: grid; max-width: 970px; margin: 5px auto 2px; padding: 3px 0; }
 .learning-route__rail { position: absolute; inset: 0 0 0; width: 100%; height: 100%; z-index: 0; overflow: visible; }
 .learning-route__rail-shadow { fill: none; stroke: var(--line); stroke-width: 7; stroke-linecap: round; }
-.learning-route__rail-line { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 10; }
+.learning-route__rail-line { fill: none; stroke: var(--text-subtle); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 10; }
 .learning-route__row { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr); align-items: center; min-height: 140px; }
 .learning-route__node-wrap { --path-node-shift: 24px; position: relative; grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: center; }
 .learning-route__node-wrap--left { transform: translateX(calc(-1 * var(--path-node-shift))); }
@@ -102,7 +102,7 @@
 .learning-route__node.is-available { border-color: var(--accent-strong) !important; background: var(--accent) !important; color: var(--on-accent) !important; box-shadow: 0 0 0 6px var(--surface), 0 0 0 10px color-mix(in srgb, var(--accent) 35%, transparent), var(--shadow-md); }
 .learning-route__node.is-completed { border-color: var(--primary) !important; background: var(--primary) !important; color: var(--on-fill) !important; }
 .learning-route__node.is-locked { border-style: dashed !important; border-color: var(--line-strong) !important; background: var(--surface-inset) !important; color: var(--text-muted) !important; box-shadow: 0 0 0 6px var(--surface); }
-.learning-route__node.is-locked:disabled { cursor: not-allowed; opacity: .84; }
+.learning-route__node.is-locked:disabled { cursor: not-allowed; opacity: 1; }
 .learning-route__node.is-milestone { width: 90px; height: 90px; border-width: 5px !important; }
 .learning-route__node.is-milestone svg { width: 32px; height: 32px; }
 .learning-route__node.is-locked.is-milestone { width: 96px; height: 80px; border-radius: 24px !important; border-color: var(--line-strong) !important; background: var(--surface-inset) !important; color: var(--text-muted) !important; }
