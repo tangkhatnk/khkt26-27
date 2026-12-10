@@ -171,3 +171,22 @@ test("survey and tutorial show a clear progress hierarchy and each guide step ha
   assert.match(durationStep, /id="study-onboarding-step-heading" tabindex="-1">3\. Điều chỉnh thời lượng/u);
   assert.match(durationStep, /Đi tới thời lượng/u);
 });
+
+test("survey and tutorial stations share one line that ends at the learner's route", () => {
+  const listItems = (view, label) => {
+    const list = view.match(new RegExp(`<ol[^>]*aria-label="${label}">(.*?)</ol>`, "u"));
+    assert.ok(list, `missing ${label}`);
+    return [...list[1].matchAll(/<li([^>]*)>/gu)].map((match) => match[1]);
+  };
+  let progress = createStudyOnboardingProgress({ goal: "Ôn phản ứng hóa học", topicId: "chemistry", topicLabel: "Hóa học" });
+  const survey = markup(progress);
+  assert.match(survey, /class="study-onboarding__line"/u);
+  assert.match(survey, /Lộ trình của bạn/u);
+  assert.deepEqual(listItems(survey, "Tiến trình hướng dẫn"), ["", "", "", ""]);
+
+  progress = reduceStudyOnboardingProgress(progress, { type: "survey/next" });
+  progress = reduceStudyOnboardingProgress(progress, { type: "survey/next" });
+  const tutorial = markup(progress, { currentDraft: progress.survey, currentDuration: 25 });
+  assert.deepEqual(listItems(tutorial, "Tiến trình khảo sát"), [' data-complete="true"', ' data-complete="true"']);
+  assert.equal(listItems(tutorial, "Tiến trình hướng dẫn")[0], ' aria-current="step"');
+});
