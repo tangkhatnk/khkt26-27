@@ -29,7 +29,7 @@
 .profile-eyebrow,
 .profile-card-kicker {
   margin: 0;
-  color: #8d7759;
+  color: var(--accent-text);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.4px;
@@ -41,9 +41,9 @@
   padding: 23px;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: var(--surface, #fff);
+  background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 7px 20px #344e3e0a;
+  box-shadow: 0 7px 20px color-mix(in srgb, var(--shadow) 4%, transparent);
 }
 
 .profile-identity-card {
@@ -51,7 +51,7 @@
   grid-template-columns: auto minmax(0, 1fr) minmax(230px, 0.85fr);
   align-items: center;
   gap: 18px;
-  background: linear-gradient(120deg, #fffefa, #f3f4ec 90%);
+  background: linear-gradient(120deg, var(--surface), var(--surface-raised) 90%);
 }
 
 .profile-monogram {
@@ -59,10 +59,10 @@
   width: 62px;
   height: 62px;
   place-items: center;
-  border: 1px solid #d8dfd1;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: #e7ebdd;
-  color: #385c4c;
+  background: var(--surface-inset);
+  color: var(--text);
   font-size: 24px;
   font-weight: 700;
 }
@@ -97,10 +97,10 @@
   max-width: 100%;
   margin-top: 9px;
   padding: 4px 9px;
-  border: 1px solid #d8e3d7;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: #edf3ea;
-  color: #436650;
+  background: var(--surface-raised);
+  color: var(--primary-text);
   font-size: 10px;
   font-weight: 650;
   line-height: 1.4;
@@ -133,7 +133,7 @@
   padding: 8px 9px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--surface-inset, #f6f6f1);
+  background: var(--surface-raised);
   color: var(--ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
@@ -153,8 +153,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 22px;
-  border-color: #dfd6c1;
-  background: linear-gradient(110deg, #fcf7e9, #fffefa 72%);
+  border-color: var(--accent);
+  background: linear-gradient(110deg, var(--surface-raised), var(--surface) 72%);
 }
 
 .profile-admin-copy {
@@ -164,7 +164,7 @@
 .profile-admin-copy > p:last-child {
   max-width: 660px;
   margin: 5px 0 0;
-  color: #67736a;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -176,22 +176,22 @@
 }
 
 .profile-panel .profile-primary-button {
-  border-color: #2f6857;
-  background: #356f5d;
-  color: #fff;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-fill);
   font-size: 12px;
   font-weight: 650;
 }
 
 .profile-panel .profile-primary-button:hover:not(:disabled) {
-  background: #285b4b;
+  background: var(--bg-deep);
 }
 
 .profile-panel .profile-secondary-button {
   padding: 9px 12px;
-  border-color: #d7ded4;
-  background: var(--surface, #fff);
-  color: #385a4d;
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
@@ -217,14 +217,14 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 11px;
-  background: #f1f2e9;
-  color: #557465;
+  background: var(--surface-raised);
+  color: var(--primary-text);
   font-size: 22px;
 }
 
 .profile-carriage-name {
   margin: 20px 0 0;
-  color: #3b6958;
+  color: var(--primary-text);
   font-size: 23px;
   font-weight: 650;
   letter-spacing: -0.4px;
@@ -244,8 +244,8 @@
   margin: 0;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #eef2e8;
-  color: #456550;
+  background: var(--surface-inset);
+  color: var(--primary-text);
   font-size: 11px;
   font-weight: 650;
 }
@@ -262,7 +262,7 @@
   padding: 13px;
   border: 1px solid var(--border);
   border-radius: 11px;
-  background: var(--surface-inset, #f7f7f2);
+  background: var(--surface-raised);
 }
 
 .profile-stat-grid dt {
@@ -293,8 +293,8 @@
   flex: 0 0 auto;
   padding: 5px 9px;
   border-radius: 999px;
-  background: #f1f3ec;
-  color: #5e7063;
+  background: var(--surface-raised);
+  color: var(--text-muted);
   font-size: 10px;
   font-weight: 650;
 }
@@ -344,10 +344,10 @@
   width: fit-content;
   margin-top: 5px;
   padding: 3px 7px;
-  border: 1px solid #d8e3d7;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: #edf3ea;
-  color: #436650;
+  background: var(--surface-raised);
+  color: var(--primary-text);
   font-size: 10px;
   font-weight: 650;
   line-height: 1.3;
@@ -380,7 +380,7 @@
 }
 
 .profile-study-duration {
-  color: #4f6b5d;
+  color: var(--primary-text);
   font-size: 11px;
   font-weight: 650;
   white-space: nowrap;
@@ -426,72 +426,6 @@
 .profile-auth-slot > .panel,
 .profile-privacy-slot > .info-box {
   margin-bottom: 0;
-}
-
-html[data-theme="dark"] .profile-panel-card {
-  background: var(--surface);
-  border-color: var(--line);
-  color: var(--text);
-  box-shadow: none;
-}
-
-html[data-theme="dark"] .profile-page-heading h1,
-html[data-theme="dark"] .profile-identity-copy h2,
-html[data-theme="dark"] .profile-admin-copy h2,
-html[data-theme="dark"] .profile-section-heading h2,
-html[data-theme="dark"] .profile-account-actions-copy h2,
-html[data-theme="dark"] .profile-stat-grid dd,
-html[data-theme="dark"] .profile-study-copy h3 {
-  color: var(--text);
-}
-
-html[data-theme="dark"] .profile-identity-card {
-  background: linear-gradient(120deg, #1d2922, #24342b 90%);
-}
-
-html[data-theme="dark"] .profile-monogram,
-html[data-theme="dark"] .profile-card-icon,
-html[data-theme="dark"] .profile-station-count,
-html[data-theme="dark"] .profile-recent-count {
-  border-color: var(--line);
-  background: #2b4034;
-  color: #d8e7d8;
-}
-
-html[data-theme="dark"] .profile-connection-label {
-  border-color: #405847;
-  background: #293b2f;
-  color: #c9dec9;
-}
-
-html[data-theme="dark"] .profile-correction-badge,
-html[data-theme="dark"] .session-correction-badge {
-  border-color: #405847;
-  background: #293b2f;
-  color: #c9dec9;
-}
-
-html[data-theme="dark"] .profile-panel .profile-admin-card {
-  border-color: #574c38;
-  background: linear-gradient(110deg, #302c20, #1d2922 82%);
-}
-
-html[data-theme="dark"] .profile-admin-copy > p:last-child,
-html[data-theme="dark"] .profile-carriage-name,
-html[data-theme="dark"] .profile-study-duration {
-  color: #b4d0bb;
-}
-
-html[data-theme="dark"] .profile-id-row input,
-html[data-theme="dark"] .profile-stat-grid > div {
-  border-color: var(--line);
-  background: var(--surface-inset);
-  color: var(--text);
-}
-
-html[data-theme="dark"] .profile-panel .profile-secondary-button {
-  border-color: var(--line);
-  color: #d8e7d8;
 }
 
 @media (max-width: 760px) {

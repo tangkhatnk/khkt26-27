@@ -17,13 +17,13 @@
 .study-notes-input .study-notes-input__intro p,
 .study-notes-input .study-notes-input__help {
   margin: 0;
-  color: #6d756c;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1.55;
 }
 
 .study-notes-input .study-notes-input__intro .study-notes-input__example {
-  color: #526858;
+  color: var(--text-muted);
 }
 
 .study-notes-input .study-notes-input__field {
@@ -33,8 +33,8 @@
 
 .study-notes-input__help {
   padding: 10px 12px;
-  background: #f3efe6;
-  border-left: 3px solid #bd6b46;
+  background: var(--surface-inset);
+  border-left: 3px solid var(--accent);
   border-radius: 0 8px 8px 0;
 }
 

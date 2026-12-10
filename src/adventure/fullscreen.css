@@ -4,7 +4,7 @@
   min-height: 100vh;
   overflow-x: hidden;
   overflow-y: auto;
-  background: #f6f6f1;
+  background: var(--surface-raised);
 }
 
 .adventure:fullscreen .sidebar,
@@ -54,15 +54,15 @@
   min-height: 40px;
   height: auto;
   padding: 9px 16px !important;
-  border: 1px solid #9bb5a1;
+  border: 1px solid var(--primary);
   border-radius: 999px !important;
-  background: #e2eadd !important;
-  color: #355e4a !important;
+  background: var(--surface-inset) !important;
+  color: var(--text) !important;
   cursor: pointer;
 }
 
 .adventure .study-fullscreen-control button:hover:not(:disabled) {
-  background: #d8e4d8 !important;
+  background: var(--surface-inset) !important;
 }
 
 .adventure .study-fullscreen-control button:disabled {
@@ -72,7 +72,7 @@
 
 .adventure .study-fullscreen-status {
   max-width: 430px;
-  color: #627267;
+  color: var(--text-muted);
   font-size: 12px;
   text-align: center;
 }
@@ -85,10 +85,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border: 1px solid #a9c3a8;
+  border: 1px solid var(--primary);
   border-radius: 14px;
-  background: #e8efe4;
-  color: #263d30;
+  background: var(--surface-inset);
+  color: var(--text);
 }
 
 .adventure .focus-fullscreen-recovery h2 {
@@ -98,14 +98,14 @@
 
 .adventure .focus-fullscreen-recovery p {
   margin: 0;
-  color: #52685a;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1.5;
 }
 
 .adventure .focus-fullscreen-recovery .focus-fullscreen-recovery__status {
   margin-top: 5px;
-  color: #7a432c;
+  color: var(--accent-text);
 }
 
 .adventure .focus-fullscreen-recovery__actions {
@@ -125,15 +125,15 @@
   max-width: 520px;
   margin: auto;
   padding: clamp(22px, 4vw, 32px);
-  border: 1px solid #a9c3a8;
+  border: 1px solid var(--primary);
   border-radius: 18px;
-  background: #f9f8f1;
-  color: #263d30;
-  box-shadow: 0 24px 72px rgb(18 34 25 / 26%);
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: 0 24px 72px color-mix(in srgb, var(--shadow) 26%, transparent);
 }
 
 .adventure .focus-fullscreen-dialog::backdrop {
-  background: rgb(16 24 19 / 58%);
+  background: color-mix(in srgb, var(--bg-deep) 58%, transparent);
 }
 
 .adventure .focus-fullscreen-dialog h2 {
@@ -144,13 +144,13 @@
 
 .adventure .focus-fullscreen-dialog p {
   margin: 0;
-  color: #52685a;
+  color: var(--text-muted);
   line-height: 1.55;
 }
 
 .adventure .focus-fullscreen-dialog .focus-fullscreen-dialog__status {
   margin-top: 10px;
-  color: #7a432c;
+  color: var(--accent-text);
 }
 
 .adventure .focus-fullscreen-dialog__actions {
@@ -167,39 +167,14 @@
 }
 
 .adventure .focus-fullscreen-dialog__actions .primary {
-  background: #9f4d26;
-  border-color: #87411f;
-  color: #fffdf4;
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
 }
 
 .adventure .focus-fullscreen-dialog__actions .primary:hover:not(:disabled) {
-  background: #87411f;
-  border-color: #754126;
-}
-
-html[data-theme="dark"] .adventure .focus-fullscreen-dialog {
-  border-color: #5d7563;
-  background: #202922;
-  color: #edf2e9;
-}
-
-html[data-theme="dark"] .adventure .focus-fullscreen-dialog p {
-  color: #c0cdbf;
-}
-
-html[data-theme="dark"] .adventure .focus-fullscreen-dialog .focus-fullscreen-dialog__status {
-  color: #efb697;
-}
-
-html[data-theme="dark"] .adventure .focus-fullscreen-dialog__actions .primary {
-  background: #9f4d26;
-  border-color: #e4ad89;
-  color: #fff7ed;
-}
-
-html[data-theme="dark"] .adventure .focus-fullscreen-dialog__actions .primary:hover:not(:disabled) {
-  background: #87411f;
-  border-color: #f4c7a4;
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
 }
 
 @media (max-width: 620px) {
