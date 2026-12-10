@@ -16,7 +16,7 @@ const { fileURLToPath } = require('node:url');
 
 const projectRoot = resolve(__dirname, '../..');
 
-test('Electron serves its bundled shell with only the configured API origin in CSP', async (t) => {
+test('Electron serves its bundled shell with only the configured API origin and Blob upload path in CSP', async (t) => {
   const fixture = mkdtempSync(join(tmpdir(), 'viendu-electron-protocol-'));
   t.after(() => rmSync(fixture, { recursive: true, force: true }));
 
@@ -112,7 +112,9 @@ test('Electron serves its bundled shell with only the configured API origin in C
   assert.match(csp, /connect-src 'self' http:\/\/192\.168\.1\.50:3000/);
   assert.match(csp, /http:\/\/localhost:3000/);
   assert.match(csp, /http:\/\/127\.0\.0\.1:3000/);
-  assert.doesNotMatch(csp, /connect-src[^;]*\bhttps:/);
+  assert.match(csp, /connect-src[^;]* https:\/\/vercel\.com\/api\/blob\/[ ;]/);
+  assert.doesNotMatch(csp, /connect-src[^;]*\shttps:(?:[\s;]|$)/);
+  assert.doesNotMatch(csp, /connect-src[^;]*https:\/\/\*/);
   const workerResponse = await protocolHandler({ url: 'viendu://app/pdf.worker.min.mjs', method: 'GET' });
   assert.match(workerResponse.headers.get('content-type'), /javascript/);
   assert.match(csp, /worker-src 'self' blob:/);
