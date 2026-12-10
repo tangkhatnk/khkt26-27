@@ -1,0 +1,77 @@
+.journey-hub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.journey-hub__nav {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-inset);
+}
+
+.adventure .journey-hub__nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.adventure .journey-hub__nav button:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.adventure .journey-hub__nav button[aria-current="page"] {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+
+.journey-hub__nav svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.journey-hub__nav button[aria-current="page"] svg { color: var(--primary-text); }
+
+/* The finished or skipped guide sits at the start of the line as a station the learner can revisit. */
+.adventure .journey-hub .study-onboarding-reopen {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.journey-hub .study-onboarding-reopen::before {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--primary);
+  content: "";
+}
+
+.journey-hub .study-onboarding-reopen[data-guide="skipped"]::before {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  .journey-hub { margin-bottom: 14px; }
+  .journey-hub__nav { display: flex; width: 100%; }
+  .adventure .journey-hub__nav button { flex: 1 1 0; justify-content: center; padding: 7px 8px; }
+}
