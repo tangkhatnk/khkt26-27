@@ -2,13 +2,13 @@
 
 Vercel serves the built web app from its CDN and runs the Fastify API as one Vercel Function (`api/index.mjs`) on the same origin. `vercel.json` routes `/api/*`, `/health`, `/metrics` and `/files/*` to the function and every other extensionless path to `index.html`.
 
-The build (`scripts/vercel-build.mjs`) builds the web app and the backend. Only production deployments (`VERCEL_ENV=production`) run `prisma migrate deploy` and the topic seed, and they use `DATABASE_URL_UNPOOLED` when it is set. Preview deployments never migrate, so give the Preview environment its own Neon branch, migrated once by hand, and set its `DATABASE_URL` and `DATABASE_URL_UNPOOLED` for Preview only. Otherwise previews read and write production data.
+The build (`scripts/vercel-build.mjs`) builds the web app and the backend. Only production deployments (`VERCEL_ENV=production`) run `prisma migrate deploy` and the topic seed, and they use `DATABASE_URL_UNPOOLED` when it is set. Preview deployments never migrate; see [Preview database](#preview-database).
 
 ## Services
 
 Create these from the Vercel Marketplace and connect them to the project:
 
-- **Neon** (Postgres). The integration sets `DATABASE_URL` (pooled, used at runtime) and `DATABASE_URL_UNPOOLED` (used for migrations).
+- **Neon** (Postgres). The integration is connected to Production and Development only, and sets `DATABASE_URL` (pooled, used at runtime) and `DATABASE_URL_UNPOOLED` (used for migrations).
 - **Upstash Redis.** Set `REDIS_URL` to its `rediss://` URL if the integration names it differently.
 - **Vercel Blob** (private store), for AI document reading of files larger than the function request limit.
 
@@ -31,6 +31,18 @@ Production is `https://viendu.vercel.app`, and Windows builds call `https://vien
 Production started with an empty Neon database on 2026-12-10. The earlier Railway deployment had been down since October 2026, and its data was not copied. Railway is no longer used.
 
 Every production build applies pending Prisma migrations and the topic seed to Neon, so don't migrate the production database by hand. To pause that during maintenance, set the Ignored Build Step to `[ "$VERCEL_ENV" = "production" ]` and clear it afterwards.
+
+## Preview database
+
+Previews use a separate database, `viendu_preview`, on the same Neon project. Preview's `DATABASE_URL` and `DATABASE_URL_UNPOOLED` are project variables scoped to Preview: the same Neon host and role as production, with the database name changed. Don't connect the Neon integration to Preview again, or previews will share the production database.
+
+The preview build never migrates, so the preview schema stays where it was last migrated. When a pull request adds a migration, apply it to `viendu_preview` before checking the preview. The Preview variables are sensitive and can't be pulled, so start from production's `DATABASE_URL_UNPOOLED` (`vercel env pull --environment production`) and change the database name at the end of the URL to `viendu_preview`:
+
+```bash
+DATABASE_URL="<production DATABASE_URL_UNPOOLED, database viendu_preview>" npm --prefix backend run db:migrate
+```
+
+Keep the `VERCEL_ENV=production` guard in `scripts/vercel-build.mjs`, so a preview build never migrates any database.
 
 ## Limits
 
