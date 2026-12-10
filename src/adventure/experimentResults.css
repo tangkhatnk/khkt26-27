@@ -203,14 +203,14 @@
   border: 1px solid var(--border);
   border-radius: 7px;
   background: var(--surface);
-  color: var(--green);
+  color: var(--primary-text);
   font-size: 11px;
   font-weight: 650;
   cursor: pointer;
 }
 
 .experiment-results .experiment-details-toggle:hover {
-  border-color: var(--green);
+  border-color: var(--primary-text);
 }
 
 .experiment-results .experiment-details-toggle:focus-visible {

@@ -184,7 +184,7 @@
 }
 
 .profile-panel .profile-primary-button:hover:not(:disabled) {
-  background: var(--bg-deep);
+  background: var(--primary-strong);
 }
 
 .profile-panel .profile-secondary-button {

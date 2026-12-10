@@ -57,7 +57,7 @@
   bottom: 14px;
   left: 50%;
   width: 1px;
-  background: var(--accent);
+  background: var(--line-strong);
   content: "";
   pointer-events: none;
 }

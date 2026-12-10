@@ -75,7 +75,7 @@
 
 .revision-materials-library__entry-action--use:hover:not(:disabled) {
   border-color: var(--primary);
-  background: var(--bg-deep);
+  background: var(--primary-strong);
 }
 
 .revision-materials-library__entry-action--use:focus-visible {
