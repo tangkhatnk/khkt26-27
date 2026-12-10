@@ -789,6 +789,7 @@ test("goal-first workspace shares one desktop editing surface and quiet focus ce
   const adventureCss = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/adventure.css"), "utf8"));
   const departureCss = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/departure.css"), "utf8"));
   const fullscreenCss = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/fullscreen.css"), "utf8"));
+  const shellCss = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/shell.css"), "utf8"));
   const themeCss = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/theme.css"), "utf8"));
 
   assert.match(app, /className=\{`adventure\$\{firstUseNeedsWorkspace \? " adventure--onboarding" : ""\}\$\{view === "focus" && active \? " adventure--quiet-focus" : ""\}`\}/u);
@@ -796,10 +797,9 @@ test("goal-first workspace shares one desktop editing surface and quiet focus ce
   assert.match(departureCss, /\.boarding-preparation\s*\{[^}]*border-radius:[^;}]+;[^}]*overflow:\s*hidden/u);
   assert.match(departureCss, /\.boarding-preparation\s*>\s*\.panel\s*\{[^}]*background:\s*transparent/u);
   assert.match(departureCss, /@media \(max-width:\s*1100px\)\s*\{\s*\.boarding-preparation\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/u);
-  assert.match(departureCss, /html\[data-theme="dark"\] \.adventure \.boarding-preparation > \.panel:not\(\.departure-settings\)/u);
-  assert.match(departureCss, /html\[data-theme="dark"\] \.adventure \.boarding-preparation > \.departure-settings\s*\{[^}]*background:\s*var\(--surface-raised\)/u);
-  assert.match(adventureCss, /\.adventure--quiet-focus\s+\.sidebar\s*,\s*\.adventure--quiet-focus\s+\.topbar\s*\{\s*display:\s*none/u);
-  assert.match(adventureCss, /\.adventure--quiet-focus\s+\.main-area\s*\{[^}]*margin-left:\s*0/u);
+  assert.match(departureCss, /\.boarding-preparation > \.departure-settings\s*\{[^}]*background:\s*var\(--surface-raised\)/u);
+  assert.match(shellCss, /\.adventure--quiet-focus\s+\.sidebar\s*,\s*\.adventure--quiet-focus\s+\.topbar\s*\{\s*display:\s*none/u);
+  assert.match(shellCss, /\.adventure--quiet-focus\s+\.main-area\s*\{[^}]*margin-left:\s*0/u);
   assert.match(adventureCss, /\.adventure\.adventure--quiet-focus main\.view-entrance\s*\{[^}]*display:\s*grid;[^}]*align-content:\s*center/u);
   assert.match(adventureCss, /\.adventure--quiet-focus\s+\.page-footer\s*\{\s*display:\s*none/u);
   assert.match(adventureCss, /\.adventure--quiet-focus \.quiet-focus-canvas\s*\{[^}]*min-height:\s*calc\(100dvh - 24px\)/u);
@@ -807,9 +807,9 @@ test("goal-first workspace shares one desktop editing surface and quiet focus ce
   const quietFocusCard = adventureCss.match(/\.adventure--quiet-focus\s+\.focus-card\.quiet-focus-shell\s*\{[^}]*\}/u)?.[0] ?? "";
   assert.match(quietFocusCard, /background:\s*transparent/u);
   assert.match(quietFocusCard, /border:\s*0/u);
-  assert.match(adventureCss, /html\[data-theme="dark"\]\s+\.adventure\.adventure--quiet-focus,[\s\S]*?background:\s*#0b100d/u);
+  assert.match(adventureCss, /\.adventure--quiet-focus,\s*\.adventure--quiet-focus \.main-area\s*\{[^}]*background:\s*var\(--quiet-bg\)/u);
+  assert.match(themeCss, /:root\[data-theme="dark"\]\s*\{[^}]*--quiet-bg:\s*#0b1424/u);
   assert.match(fullscreenCss, /\.adventure:fullscreen \.sidebar,[\s\S]*?\.adventure:fullscreen \.topbar\s*\{\s*display:\s*none/u);
-  assert.match(themeCss, /html\[data-theme="dark"\] \.adventure \.main-area[\s\S]*?background:\s*var\(--page-bg\)/u);
 });
 
 test("mandatory onboarding disables unavailable navigation while the guide remains skippable", async () => {
@@ -861,15 +861,16 @@ test("retrieval tutorial slot keeps local preferences separate from explicit Con
 });
 
 test("mobile workspace header keeps the full connection label and separates the breadcrumb from controls", async () => {
-  const css = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/adventure.css"), "utf8"));
-  const phone = css.slice(css.lastIndexOf("@media (max-width: 600px)"));
+  const css = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/shell.css"), "utf8"));
+  const phone = css.slice(css.indexOf("@media (max-width: 600px)"));
+  const hiddenOnPhone = phone.match(/([^{}]+)\{\s*display:\s*none;?\s*\}/gu)?.join(" ") ?? "";
 
   assert.notEqual(phone, css);
-  assert.doesNotMatch(css, /\.connection\s*\{\s*font-size:\s*0/u);
-  assert.match(phone, /\.topbar\s*\{[^}]*height:\s*auto;[^}]*min-height:\s*59px;[^}]*padding:\s*8px 12px;[^}]*gap:\s*10px/u);
-  assert.match(css, /\.topbar > span\s*\{[^}]*flex:\s*1 1 auto;[^}]*min-width:\s*0/u);
-  assert.match(phone, /\.topbar > span\s*\{[^}]*line-height:\s*1\.3/u);
-  assert.match(css, /\.top-actions\s*\{[^}]*flex:\s*0 0 auto;[^}]*gap:\s*12px/u);
-  assert.match(phone, /\.top-actions\s*\{[^}]*gap:\s*8px/u);
-  assert.match(phone, /\.top-actions \.connection\s*\{[^}]*font-size:\s*10px;[^}]*white-space:\s*nowrap/u);
+  assert.doesNotMatch(css, /\.connection\s*\{[^}]*font-size:\s*0/u);
+  assert.doesNotMatch(hiddenOnPhone, /\.connection\b/u);
+  assert.match(css, /\.topbar__trail\s*\{[^}]*min-width:\s*0/u);
+  assert.match(phone, /\.topbar__trail\s*\{[^}]*flex:\s*1 1 auto/u);
+  assert.match(phone, /\.top-actions\s*\{[^}]*flex:\s*0 0 auto/u);
+  assert.match(phone, /\.top-actions \.connection\s*\{[^}]*font-size:\s*12px/u);
+  assert.match(css, /\.connection\s*\{[^}]*white-space:\s*nowrap/u);
 });

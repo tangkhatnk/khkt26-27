@@ -170,13 +170,11 @@ test("staggered route wraps long Vietnamese titles and becomes a vertical mobile
   assert.doesNotMatch(css, /\.study-plan-workspace__step-route[^}]*overflow-x:\s*(?:auto|scroll)/su);
 });
 
-test("route node dimensions and dark-theme exclusions survive generic button styles", async () => {
+test("route node dimensions survive generic button styles in both themes", async () => {
   const css = await readFile(resolve(projectRoot, "src/adventure/studyPlanWorkspace.css"), "utf8");
   const theme = await readFile(resolve(projectRoot, "src/adventure/theme.css"), "utf8");
-  const genericDarkButtonSelectors = (theme.match(/html\[data-theme="dark"\] \.adventure button[^{]+/gu) ?? [])
-    .filter((selector) => selector.includes(":not(.primary)"));
 
   assert.match(css, /\.adventure button\.study-plan-workspace__route-node\s*\{[^}]*padding:\s*0;[^}]*border-radius:\s*50%/su);
-  assert.equal(genericDarkButtonSelectors.length, 2);
-  assert.equal(genericDarkButtonSelectors.every((selector) => selector.includes(":not(.study-plan-workspace__route-node)")), true);
+  // Themes only swap token values; no dark-only button rule can override route nodes.
+  assert.doesNotMatch(theme, /html\[data-theme="dark"\][^{]*button/u);
 });

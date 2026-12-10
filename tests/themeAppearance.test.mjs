@@ -1,71 +1,100 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
-const themeCssUrl = new URL("../src/adventure/theme.css", import.meta.url);
-const css = await readFile(themeCssUrl, "utf8");
-const experimentCssUrl = new URL("../src/adventure/experimentResults.css", import.meta.url);
-const experimentCss = await readFile(experimentCssUrl, "utf8");
-const adventureCssUrl = new URL("../src/adventure/adventure.css", import.meta.url);
-const adventureCss = await readFile(adventureCssUrl, "utf8");
-const boardingCssUrl = new URL("../src/adventure/boarding.css", import.meta.url);
-const boardingCss = await readFile(boardingCssUrl, "utf8");
+const adventureDir = new URL("../src/adventure/", import.meta.url);
+const css = await readFile(new URL("theme.css", adventureDir), "utf8");
+const experimentCss = await readFile(new URL("experimentResults.css", adventureDir), "utf8");
+const adventureCss = await readFile(new URL("adventure.css", adventureDir), "utf8");
+const boardingCss = await readFile(new URL("boarding.css", adventureDir), "utf8");
 
-function rule(selector) {
-  const exact = css.indexOf(`${selector} {`);
-  const start = exact >= 0 ? exact : css.indexOf(`${selector},`);
-  assert.notEqual(start, -1, `expected theme rule: ${selector}`);
-  const bodyStart = css.indexOf("{", start) + 1;
-  const end = css.indexOf("}", bodyStart);
-  return css.slice(bodyStart, end);
+function block(selector) {
+  const start = css.indexOf(`${selector} {`);
+  assert.notEqual(start, -1, `expected theme block: ${selector}`);
+  return css.slice(css.indexOf("{", start) + 1, css.indexOf("}", start));
 }
 
-test("dark history surfaces and ordinary rows stay on night colors", () => {
-  assert.match(rule('html[data-theme="dark"] .adventure .experiment-table-wrap'), /background:\s*#1d2922/u);
-  assert.match(rule('html[data-theme="dark"] .adventure .experiment-results .experiment-table'), /background:\s*#1d2922/u);
-  assert.match(rule('html[data-theme="dark"] .adventure .experiment-results .experiment-table tbody tr'), /background:\s*#1d2922/u);
-  assert.match(rule('html[data-theme="dark"] .adventure .experiment-results .experiment-table tbody tr:nth-child(even)'), /background:\s*#202c24/u);
-  assert.match(rule('html[data-theme="dark"] .adventure .experiment-results .experiment-table caption'), /background:\s*#1d2922/u);
-});
+function tokens(body) {
+  return Object.fromEntries([...body.matchAll(/(--[a-z0-9-]+):\s*(#[0-9a-f]{6})\b/gu)].map((m) => [m[1], m[2]]));
+}
 
-test("dark base button styling leaves selected duration and mode choices distinct", () => {
-  const base = rule('html[data-theme="dark"] .adventure button:not(.primary):not(.nav):not(.account):not(.selected):not([aria-pressed="true"]):not(.study-plan-workspace__route-node)');
-  assert.match(base, /background:\s*var\(--surface-raised\)/u);
-  const selected = rule('html[data-theme="dark"] .adventure button.selected');
-  assert.match(selected, /background:\s*#30483a/u);
-  assert.match(selected, /color:\s*#d9edda/u);
-});
+const light = tokens(block(":root"));
+const dark = { ...light, ...tokens(block(':root[data-theme="dark"]')) };
 
-test("dark skipped quiz toggle keeps selected contrast and visible hover and focus", () => {
-  const selectedSource = rule('html[data-theme="dark"] .adventure .departure-source-options button[aria-pressed="true"]');
-  const skippedQuiz = rule('html[data-theme="dark"] .adventure .departure-quiz-skip[aria-pressed="true"]');
-  const quizHover = rule('html[data-theme="dark"] .adventure .departure-quiz-skip[aria-pressed="true"]:hover:not(:disabled)');
-  const quizFocus = rule('html[data-theme="dark"] .adventure .departure-quiz-skip[aria-pressed="true"]:focus-visible');
-  const value = (body, property) => body.match(new RegExp(`${property}:\\s*([^;]+);`, "u"))?.[1].trim();
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
 
-  for (const property of ["background", "border-color", "color"]) {
-    assert.equal(value(skippedQuiz, property), value(selectedSource, property), `${property} should match the dark selected source option`);
+function contrast(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const readablePairs = [
+  ["--text", "--bg", 7],
+  ["--text", "--surface", 7],
+  ["--text-muted", "--surface", 4.5],
+  ["--text-muted", "--surface-raised", 4.5],
+  ["--text-subtle", "--surface", 4.5],
+  ["--primary-text", "--surface", 4.5],
+  ["--primary-text", "--primary-soft", 4.5],
+  ["--accent-text", "--surface", 4.5],
+  ["--on-accent", "--accent", 4.5],
+  ["--on-accent", "--accent-strong", 4.5],
+  ["--on-fill", "--primary", 4.5],
+  ["--danger", "--surface", 4.5],
+  ["--success", "--surface", 4.5],
+  ["--focus", "--bg", 3],
+  ["--rail-text", "--rail-bg", 7],
+  ["--rail-muted", "--rail-bg", 4.5],
+];
+
+for (const [name, palette] of [["light", light], ["dark", dark]]) {
+  test(`${name} theme text and controls meet WCAG contrast`, () => {
+    for (const [fg, bg, min] of readablePairs) {
+      assert.ok(palette[fg] && palette[bg], `${name} defines ${fg} and ${bg}`);
+      const ratio = contrast(palette[fg], palette[bg]);
+      assert.ok(ratio >= min, `${name} ${fg} on ${bg} is ${ratio.toFixed(2)}:1, needs ${min}:1`);
+    }
+  });
+}
+
+test("both themes swap the same color roles", () => {
+  const darkOnly = tokens(block(':root[data-theme="dark"]'));
+  for (const role of ["--bg", "--surface", "--surface-raised", "--surface-inset", "--line", "--text", "--text-muted",
+    "--primary-soft", "--primary-text", "--accent-soft", "--accent-text", "--danger", "--success", "--focus", "--quiet-bg"]) {
+    assert.ok(light[role], `light theme defines ${role}`);
+    assert.ok(darkOnly[role], `dark theme overrides ${role}`);
   }
-  assert.match(quizHover, /background:\s*#304438/u);
-  assert.match(quizFocus, /outline:\s*3px solid #ffd6b7/u);
 });
 
-test("dark primary actions keep a clear border and focus treatment", () => {
-  const primary = rule('html[data-theme="dark"] .adventure .primary');
-  const hover = rule('html[data-theme="dark"] .adventure .primary:hover:not(:disabled)');
-  const focus = rule('html[data-theme="dark"] .adventure .primary:focus-visible');
-
-  assert.match(primary, /border-color:\s*#e4ad89/u);
-  assert.match(hover, /border-color:\s*#f4c7a4/u);
-  assert.match(focus, /outline:\s*3px solid #ffd6b7/u);
-  assert.match(focus, /box-shadow:/u);
+test("component styles read tokens instead of dark-only color overrides", async () => {
+  // Illustrations keep their own painted palettes.
+  const artwork = new Set(["mapScenery.css", "fog.css", "travelScene.css", "theme.css"]);
+  const files = (await readdir(adventureDir)).filter((file) => file.endsWith(".css") && !artwork.has(file));
+  for (const file of files) {
+    const source = await readFile(new URL(file, adventureDir), "utf8");
+    assert.doesNotMatch(source, /\[data-theme="dark"\]/u, `${file} has a dark-only override`);
+    assert.doesNotMatch(source, /#[0-9a-f]{3,8}\b/iu, `${file} hard-codes a color`);
+  }
 });
 
-test("light primary actions keep a clear border and focus treatment", () => {
-  assert.match(adventureCss, /\.adventure \.primary \{[^}]*border-color:\s*#9f4d26/u);
-  assert.match(adventureCss, /\.adventure \.primary:hover:not\(:disabled\) \{[^}]*border-color:\s*#87411f/u);
-  assert.match(adventureCss, /\.adventure \.primary:focus-visible \{[^}]*outline:\s*3px solid #31583f/u);
-  assert.match(adventureCss, /\.adventure \.primary:focus-visible \{[^}]*box-shadow:/u);
+test("primary actions keep a visible border, readable label and focus ring", () => {
+  assert.match(adventureCss, /\.adventure \.primary \{[^}]*background:\s*var\(--accent\)[^}]*border-color:\s*var\(--accent-strong\)[^}]*color:\s*var\(--on-accent\)/u);
+  assert.match(adventureCss, /\.adventure \.primary:hover:not\(:disabled\) \{[^}]*background:\s*var\(--accent-strong\)/u);
+  assert.match(adventureCss, /\.adventure \.primary:focus-visible \{[^}]*outline:\s*2px solid var\(--focus\)/u);
+  assert.match(adventureCss, /\.adventure :focus-visible \{[^}]*outline:\s*2px solid var\(--focus\)/u);
+});
+
+test("selected choices stay distinct from ordinary buttons", () => {
+  const base = adventureCss.match(/\.adventure button \{([^}]*)\}/u)?.[1] ?? "";
+  const selected = adventureCss.match(/\.adventure button\.selected,\s*\.adventure button\[aria-pressed="true"\]:not\(\.theme-toggle\) \{([^}]*)\}/u)?.[1] ?? "";
+  assert.match(base, /background:\s*var\(--surface\)/u);
+  assert.match(selected, /background:\s*var\(--primary-soft\)/u);
+  assert.match(selected, /border-color:\s*var\(--primary\)/u);
+  assert.match(selected, /color:\s*var\(--primary-text\)/u);
 });
 
 test("boarding ticket landscape stays behind readable content and scales for narrow tickets", () => {
@@ -79,33 +108,19 @@ test("boarding ticket landscape stays behind readable content and scales for nar
   assert.ok(phoneRule, "small phone tickets explicitly suppress the body motif to protect route text");
   assert.match(phoneRule, /\.boarding-ticket__landscape\s*\{[^}]*display:\s*none/u);
   assert.doesNotMatch(phoneRule, /boarding-ticket__ornament/u);
-  assert.match(boardingCss, /--ticket-route:\s*#bc704c/u);
-  assert.match(css, /--ticket-route:\s*#e0a178/u);
+  assert.match(boardingCss, /--ticket-route:\s*var\(--accent\)/u);
 });
 
-test("dark status and experiment metadata use readable muted colors", () => {
-  assert.match(rule('html[data-theme="dark"] .adventure .experiment-started-cell small'), /color:\s*#b4c9b5/u);
-  assert.match(rule('html[data-theme="dark"] .adventure .experiment-efficiency-summary strong'), /color:\s*#dce8db/u);
-  assert.match(rule('html[data-theme="dark"] .adventure .experiment-goal small'), /color:\s*#b4c9b5/u);
-  assert.match(rule('html[data-theme="dark"] .adventure .connection'), /color:\s*#b9d0bd/u);
-  assert.match(rule('html[data-theme="dark"] .adventure .connection.offline'), /color:\s*#f0c184/u);
-  assert.match(rule('html[data-theme="dark"] .adventure .chapter'), /color:\s*#b4cbb8/u);
-});
-
-test("single-span public goal summaries have readable light and dark colors", () => {
-  assert.match(experimentCss, /\.experiment-results \.experiment-goal-summary\s*\{[^}]*color:\s*#344b3e/u);
+test("single-span public goal summaries read the theme text color", () => {
+  assert.match(experimentCss, /\.experiment-results \.experiment-goal-summary\s*\{[^}]*color:\s*var\(--text\)/u);
   assert.doesNotMatch(experimentCss, /experiment-goal-summary span:(?:first|last)-child/u);
-  assert.match(css, /html\[data-theme="dark"\] \.adventure \.experiment-goal-summary\s*\{[^}]*color:\s*var\(--text\)/u);
-  assert.doesNotMatch(css, /experiment-goal-summary span:/u);
 });
 
-test("expanded trip details fit the table row and use readable light and dark controls", () => {
+test("expanded trip details fit the table row and use readable controls", () => {
   assert.match(experimentCss, /\.experiment-details-row\s*>\s*td\s*\{[^}]*background:\s*var\(--surface-raised/u);
   assert.match(experimentCss, /\.experiment-trip-code\s*\{[^}]*overflow-wrap:\s*anywhere/u);
   assert.match(experimentCss, /\.experiment-trip-code\s*\{[^}]*white-space:\s*normal/u);
   assert.match(experimentCss, /\.experiment-details-toggle:focus-visible\s*\{[^}]*outline:/u);
-  assert.match(rule('html[data-theme="dark"] .adventure .experiment-details-toggle'), /background:\s*var\(--surface\)/u);
-  assert.match(rule('html[data-theme="dark"] .adventure .experiment-details-row > td'), /background:\s*var\(--surface-raised\)/u);
   assert.match(experimentCss, /@media \(max-width:\s*820px\)[\s\S]*?\.experiment-results \.experiment-table-wrap\s*\{[^}]*display:\s*none/u);
   assert.match(experimentCss, /@media \(max-width:\s*820px\)[\s\S]*?\.experiment-results \.experiment-run-cards\s*\{[^}]*display:\s*grid/u);
   assert.match(experimentCss, /\.experiment-results \.experiment-details\s*\{[^}]*font-size:\s*13px/u);

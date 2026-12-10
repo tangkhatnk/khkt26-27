@@ -139,8 +139,9 @@ test('DurationPicker summarizes valid plans and keeps exact intervals behind a d
     assert.match(styles, /\.duration-slider:focus-visible/u);
     assert.match(styles, /\.custom-duration input:focus-visible/u);
     assert.match(styles, /\.quick-times button:focus-visible/u);
-    assert.match(styles, /html\[data-theme="dark"\] \.adventure \.duration-slider/u);
-    assert.match(styles, /html\[data-theme="dark"\] \.adventure \.duration-current-value\.is-invalid/u);
+    // Slider and error colors come from theme tokens, so both themes stay readable.
+    assert.match(styles, /\.duration-slider\s*\{[^}]*accent-color:\s*var\(--/u);
+    assert.match(styles, /\.duration-current-value\.is-invalid\s*\{[^}]*color:\s*var\(--danger\)/u);
   });
 
   await t.test('zero breaks reads as continuous study without an empty disclosure', () => {
