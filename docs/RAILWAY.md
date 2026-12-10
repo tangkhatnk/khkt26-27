@@ -1,6 +1,6 @@
 # Deploy Viễn Du to Railway
 
-> Production is moving to Vercel ([docs/VERCEL.md](VERCEL.md)). Keep this service running, pointed at the same Neon and Upstash databases, until installed Windows builds use the new API address.
+> Production runs on Vercel ([docs/VERCEL.md](VERCEL.md)) and Railway no longer hosts Viễn Du. This guide remains for running the Docker image on Railway or a similar container host.
 
 The root Dockerfile builds the Vite web app and Fastify API into one service. Railway can detect this Dockerfile at the repository root without a Config-as-code file. The API serves the built web files, binds to `PORT` on `0.0.0.0`, and exposes `/health`. The image runs database migrations and seeds the topic bank before starting the API.
 

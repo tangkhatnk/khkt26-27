@@ -16,23 +16,21 @@ Create these from the Vercel Marketplace and connect them to the project:
 
 | Variable | Value |
 | --- | --- |
-| `JWT_SECRET` | Same value as the Railway service while both run, so existing sessions stay valid |
+| `JWT_SECRET` | Random, at least 32 characters. Use a different value for Preview |
 | `STORAGE_DRIVER` | `disabled` (the backend default is `s3`) |
 | `TRUST_PROXY` | `true`. Vercel overwrites `X-Forwarded-For`, so guest quotas key on the real client IP |
-| `ADMIN_USER_IDS`, `METRICS_TOKEN`, `GEMINI_*`, `GUEST_AI_*` | Copy from Railway |
+| `GEMINI_API_KEY` | Google AI Studio key, for Production and Preview |
+| `ADMIN_USER_IDS`, `METRICS_TOKEN`, other `GEMINI_*` and `GUEST_AI_*` | Optional; see `backend/.env.example` |
 
 `NODE_ENV` is `production` on Vercel. Leave `WEB_DIST_DIR`, `HOST` and `PORT` unset.
 
-## Moving data from Railway
+## Production
 
-Copy the data before the first production deployment runs migrations against Neon. Until then the project's Ignored Build Step is `[ "$VERCEL_ENV" = "production" ]`, so merges to `main` don't deploy or migrate.
+Production is `https://viendu.vercel.app`, and Windows builds call `https://viendu.vercel.app/api/v1`. Deployment Protection covers previews and per-deployment URLs only, so the production domain is public.
 
-1. Stop the Railway service so no writes land during the copy.
-2. Import the Railway database into Neon with Neon's import tool, or `pg_dump --no-owner --no-acl` and `pg_restore` into `DATABASE_URL_UNPOOLED`. The dump includes `_prisma_migrations`, so the next `migrate deploy` only applies newer migrations.
-3. Point Railway's `DATABASE_URL` at Neon's **unpooled** URL (`DATABASE_URL_UNPOOLED`) and `REDIS_URL` at Upstash, then start it again. Railway migrates on startup, and the migration lock needs a direct connection. Installed Windows builds call `viendu.up.railway.app` and keep working.
-4. Clear the Ignored Build Step (`vercel project update viendu --ignore-command ""`), deploy production on Vercel and check `/health`.
+Production started with an empty Neon database on 2026-12-10. The earlier Railway deployment had been down since October 2026, and its data was not copied. Railway is no longer used.
 
-Keep the old Railway Postgres until the Vercel deployment has been checked, so it can serve as a rollback. Redis data is not copied: guest AI credentials and decks in progress expire, and guests get a new credential on their next AI request.
+Every production build applies pending Prisma migrations and the topic seed to Neon, so don't migrate the production database by hand. To pause that during maintenance, set the Ignored Build Step to `[ "$VERCEL_ENV" = "production" ]` and clear it afterwards.
 
 ## Limits
 
