@@ -42,6 +42,7 @@ import {
 } from "./StudyExercisePreparation";
 import { StudyOnboarding } from "./StudyOnboarding";
 import { JourneyHubNav } from "./JourneyHubNav";
+import { ClockIcon, CloseIcon, DetourIcon, FlagIcon, SparkIcon, TrainIcon } from "./icons";
 import { StudyJournal } from "./StudyJournal.tsx";
 import { buildStudyJournalEntries, buildStudyJournalSources } from "./studyJournal.ts";
 import { canOpenStudyWorkspace, canShowStudyOnboarding, reopenStudyOnboardingFromDraft, reduceStudyOnboardingProgress, syncStudySurveyWithCurrentDraft, type StudyOnboardingProgress } from "./studyOnboardingModel.ts";
@@ -3767,7 +3768,7 @@ function AdventureWorkspace() {
                 aria-label="Đóng thông báo lỗi"
                 onClick={() => setError("")}
               >
-                ×
+                <CloseIcon />
               </button>
             </div>
           )}
@@ -3795,7 +3796,7 @@ function AdventureWorkspace() {
                 disabled={busy || !user || !online || needsLogin}
                 onClick={() => void run(sync)}
               >
-                Đồng bộ lại ↻
+                Đồng bộ lại
               </button>
             </div>
           )}
@@ -4091,7 +4092,7 @@ function AdventureWorkspace() {
                         }
                         onClick={() => start()}
                       >
-                        Bắt đầu buổi học · {Number.isFinite(minutes) ? minutes : "…"} phút →
+                        Bắt đầu buổi học · {Number.isFinite(minutes) ? minutes : "…"} phút
                       </button>
                       {mode === "solo" && !selectedStudyPlan && studyPlanStorage.freeStudyReturn && <button
                         type="button"
@@ -4289,25 +4290,25 @@ function AdventureWorkspace() {
                     />
                     <div className="stat-row summary-stats">
                       <Stat
-                        icon="◷"
+                        icon={<ClockIcon />}
                         label="THỜI GIAN TẬP TRUNG"
                         value={clock(summaryAnalysis!.focusedSeconds)}
                         detail="Đã loại khoảng xao nhãng"
                       />
                       <Stat
-                        icon="✦"
+                        icon={<SparkIcon />}
                         label="NỖ LỰC HỌC"
                         value={`${Math.floor(summaryAnalysis!.focusedSeconds / 60)} XP`}
                         detail="XP ghi nhận thời gian tập trung, không đo mức độ thành thạo"
                       />
                       <Stat
-                        icon="↗"
+                        icon={<DetourIcon />}
                         label="SỐ LẦN XAO NHÃNG"
                         value={`${summaryAnalysis!.distractions}`}
                         detail="Mỗi lần rời phiên được ghi nhận một lần"
                       />
                       <Stat
-                        icon="⚑"
+                        icon={<FlagIcon />}
                         label="TRẠNG THÁI"
                         value={
                           saved.pending.some((s) => s.id === summarySession.id)
@@ -4437,12 +4438,12 @@ function AdventureWorkspace() {
                               : "Phiên khách đã lưu trên thiết bị; lịch sử chung sẽ cập nhật sau khi đồng bộ."}</p>
                     </section>}
                     <div className="choice-row">
-                      <button onClick={() => go("experiments")}>Xem lịch sử phiên học →</button>
+                      <button onClick={() => go("experiments")}>Xem lịch sử phiên học</button>
                       {owner !== "guest" && saved.pending.some(session => session.id === summarySession.id) &&
                         <button disabled={busy || !online || needsLogin} onClick={() => void run(sync)}>Thử đồng bộ lại</button>}
                     </div>
                     <button className="primary" onClick={() => go("station")}>
-                      Về lộ trình →
+                      Về lộ trình
                     </button>
                   </>
                 ) : (
@@ -4533,7 +4534,7 @@ function AdventureWorkspace() {
       </div>
       {active && view !== "focus" && (
         <button className="active-trip" onClick={() => go("focus")}>
-          ▥ {rest ? `Giải lao ${rest.index}/${rest.count}` : `Chặng học ${(studyStage?.index ?? 0) + 1}/${studyStage?.count ?? 1}`} · {clock(rest ? rest.remainingSeconds : studyStage?.remainingSeconds ?? active.target - elapsedSeconds(active, displayAt))} →
+          <TrainIcon /> {rest ? `Giải lao ${rest.index}/${rest.count}` : `Chặng học ${(studyStage?.index ?? 0) + 1}/${studyStage?.count ?? 1}`} · {clock(rest ? rest.remainingSeconds : studyStage?.remainingSeconds ?? active.target - elapsedSeconds(active, displayAt))}
         </button>
       )}
       {confirm && (

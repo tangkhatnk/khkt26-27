@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { registrationPasswordChecks, validateAuthFields, type AuthFields, type AuthMode } from "./authFormModel";
 import "./authForm.css";
+import { CheckIcon, CircleIcon, SparkIcon } from "./icons";
 
 export type AuthSubmission = { email: string; password: string; name?: string };
 
@@ -35,11 +36,11 @@ export function AuthForm({ busy, blocked, disableRegistration, lockedEmail, onAu
   return <section className="panel auth-shell" aria-labelledby="auth-title">
     <div className="auth-intro">
       <span className="auth-eyebrow">TẤM VÉ CỦA RIÊNG BẠN</span>
-      <div className="auth-ticket-art" aria-hidden="true"><span>VIỄN DU</span><span>✦</span><span>HỌC MỘT CHÚT<br />ĐI THẬT XA</span></div>
+      <div className="auth-ticket-art" aria-hidden="true"><span>VIỄN DU</span><span><SparkIcon /></span><span>HỌC MỘT CHÚT<br />ĐI THẬT XA</span></div>
       <h2 id="auth-title">{lockedEmail ? "Tiếp nối hành trình." : registration ? "Chào bạn, người bạn đồng hành mới." : "Mừng bạn quay lại."}</h2>
       <p>{registration ? "Chỉ một phút để giữ lại những chặng đường đã đi và học cùng bạn bè." : "Đăng nhập để mở lại toa tàu, tài liệu và tiến độ của bạn."}</p>
       <ul className="auth-benefits"><li>Lưu tiến độ theo tài khoản</li><li>Cùng bạn bè lập đoàn tàu</li><li>Nhìn lại nhịp học của mình</li></ul>
-      <button type="button" className="auth-guest-link" onClick={onContinue}>Tiếp tục khám phá ga chính →</button>
+      <button type="button" className="auth-guest-link" onClick={onContinue}>Tiếp tục khám phá ga chính</button>
     </div>
     <form className="form auth-form" noValidate aria-busy={busy} onSubmit={event => {
       event.preventDefault();
@@ -79,7 +80,7 @@ export function AuthForm({ busy, blocked, disableRegistration, lockedEmail, onAu
       </div>
       {registration && <>
         <ul id="auth-password-checks" className="auth-password-checks" aria-label="Điều kiện mật khẩu">
-          {registrationPasswordChecks(fields.password).map(check => <li key={check.label} data-met={check.met}><span aria-hidden="true">{check.met ? "✓" : "○"}</span><span>{check.label}</span><span className="auth-sr-only">{check.met ? " — Đã đạt" : " — Chưa đạt"}</span></li>)}
+          {registrationPasswordChecks(fields.password).map(check => <li key={check.label} data-met={check.met}><span aria-hidden="true">{check.met ? <CheckIcon /> : <CircleIcon />}</span><span>{check.label}</span><span className="auth-sr-only">{check.met ? " — Đã đạt" : " — Chưa đạt"}</span></li>)}
         </ul>
         <label htmlFor="auth-confirmation">Nhập lại mật khẩu
           <input id="auth-confirmation" name="confirmation" type={showPassword ? "text" : "password"} autoComplete="new-password" required maxLength={72} disabled={disabled} value={fields.confirmation}
@@ -89,7 +90,7 @@ export function AuthForm({ busy, blocked, disableRegistration, lockedEmail, onAu
       </>}
       {blocked && <p className="auth-lock-note" role="status">Lưu phiên khách đang chạy trước khi đổi sang tài khoản. Hành trình hiện tại vẫn được giữ.</p>}
       {lockedEmail && <p className="auth-lock-note">Đăng nhập lại tài khoản này để tiếp tục đồng bộ phiên đang học.</p>}
-      <button className="primary auth-submit" type="submit" disabled={disabled}>{busy ? "Đang kết nối…" : registration ? "Tạo tài khoản và lên tàu →" : "Đăng nhập →"}</button>
+      <button className="primary auth-submit" type="submit" disabled={disabled}>{busy ? "Đang kết nối…" : registration ? "Tạo tài khoản và lên tàu" : "Đăng nhập"}</button>
       <p className="auth-privacy-note">Email và mật khẩu không xuất hiện trong lịch sử chuyến đi công khai. Chi tiết dữ liệu ở ngay bên dưới.</p>
     </form>
   </section>;

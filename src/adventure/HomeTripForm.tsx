@@ -66,10 +66,10 @@ function HomeTripFormView({ draftRef, topics, hasActiveTrip, onPrepare, onDraftC
         className="primary"
         onClick={() => onPrepare({ ...draftRef.current })}
       >
-        {hasActiveTrip ? "Tiếp tục chuyến đang học" : "Chuẩn bị buổi học"} <span>→</span>
+        {hasActiveTrip ? "Tiếp tục chuyến đang học" : "Chuẩn bị buổi học"}
       </button>
       <small className="ticket-footnote">
-        ♧ Đi một mình cũng là một hành trình đẹp.
+        Đi một mình cũng là một hành trình đẹp.
       </small>
     </section>
   );

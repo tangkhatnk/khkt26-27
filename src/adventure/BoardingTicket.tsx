@@ -3,6 +3,7 @@ import {
   totalDurationSeconds,
 } from "../../backend/src/adventure/domain.ts";
 import "./boarding.css";
+import { ArrowIcon } from "./icons";
 
 type BoardingTicketProps = {
   goal: string;
@@ -108,7 +109,7 @@ export function BoardingTicket({
               <span className="boarding-ticket__field-label">GA HIỆN TẠI</span>
               <strong>{safeStation}</strong>
             </div>
-            <span className="boarding-ticket__route-arrow" aria-hidden="true">→</span>
+            <span className="boarding-ticket__route-arrow" aria-hidden="true"><ArrowIcon /></span>
             <div className="boarding-ticket__route-stop">
               <span className="boarding-ticket__field-label">TUYẾN</span>
               <strong>{branchLabel}</strong>

@@ -3,6 +3,7 @@ import { date, stations } from "./adventureFormat";
 import { Heading } from "./AdventurePageParts";
 import { explorationProgress } from "./exploration";
 import { focused, type ActiveTrip } from "./focus";
+import { CheckIcon, MountainIcon, WaveIcon } from "./icons";
 import { JourneyView } from "./JourneyView";
 
 const stories = [
@@ -58,7 +59,7 @@ export function JourneyMapView({
             className={`station-stop ${i <= mapProgress.station ? "unlocked" : ""}`}
           >
             <span className="station-number">
-              {i <= mapProgress.station ? "✓" : "?"}
+              {i <= mapProgress.station ? <CheckIcon /> : "?"}
             </span>
             <div>
               <small>
@@ -102,7 +103,7 @@ export function JourneyMapView({
                 disabled={busy || needsLogin}
                 onClick={() => onVote(branch)}
               >
-                {branch === "mountain" ? "△ Qua núi" : "≈ Ven biển"}
+                {branch === "mountain" ? <><MountainIcon /> Qua núi</> : <><WaveIcon /> Ven biển</>}
               </button>
             ))}
           </div>

@@ -251,7 +251,7 @@ export function QuizPanel({
           ) : (
             <p>Kết quả được lưu trên máy chủ. Chi tiết câu hỏi của lượt cũ không có trong bản lưu.</p>
           )}
-          <button className="primary" onClick={onStartReview}>Bắt đầu phiên ôn tập →</button>
+          <button className="primary" onClick={onStartReview}>Bắt đầu phiên ôn tập</button>
         </div>
       ) : (
         <>

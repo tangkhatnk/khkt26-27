@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import type { ProfileStudySummary } from "./profileStats";
 import "./profile.css";
+import { ClockIcon, RouteIcon } from "./icons";
 
 export type ProfileAdminState = "checking" | "available" | "not-confirmed" | "offline" | "login-required";
 
@@ -147,7 +148,7 @@ export function ProfilePanel({ account, connectionLabel, journey, stats, admin, 
             <p className="profile-card-kicker">TIẾN ĐỘ CỦA RIÊNG BẠN</p>
             <h2 id="profile-journey-title">Hành trình cá nhân</h2>
           </div>
-          <span className="profile-card-icon" aria-hidden="true">⌁</span>
+          <span className="profile-card-icon" aria-hidden="true"><RouteIcon /></span>
         </div>
         {journey
           ? <>
@@ -164,7 +165,7 @@ export function ProfilePanel({ account, connectionLabel, journey, stats, admin, 
             <p className="profile-card-kicker">MỖI PHÚT ĐỀU CÓ Ý NGHĨA</p>
             <h2 id="profile-stats-title">Nhịp học tập</h2>
           </div>
-          <span className="profile-card-icon" aria-hidden="true">◷</span>
+          <span className="profile-card-icon" aria-hidden="true"><ClockIcon /></span>
         </div>
         <dl className="profile-stat-grid">
           <div>

@@ -404,10 +404,10 @@ export function LearningPathLessonDetail({
               : `Ước lượng ban đầu cho môn học; mới có ${duration.sampleCount}/3 phiên đủ điều kiện.`}
           </p>
           {active ? (
-            <button className="learning-primary-action" type="button" onClick={onResume}>Tiếp tục chặng <span aria-hidden="true">→</span></button>
+            <button className="learning-primary-action" type="button" onClick={onResume}>Tiếp tục chặng</button>
           ) : (
             <button className="learning-primary-action" type="button" disabled={!canStart} onClick={() => onStart(selectedMinutes)}>
-              {replay ? "Bắt đầu ôn lại" : "Chuẩn bị chặng học"}<span aria-hidden="true">→</span>
+              {replay ? "Bắt đầu ôn lại" : "Chuẩn bị chặng học"}
             </button>
           )}
           <small>Tiến độ bài chỉ hoàn thành sau khi bạn kết thúc phiên và gửi câu trả lời tự kiểm tra.</small>
@@ -541,7 +541,7 @@ export function CuratedEvaluation({ lesson, conceptId, savedAnswers, onSubmit }:
       </div>
       {!readOnly && !submitted && (
         <div className="curated-evaluation__submit">
-          <button className="learning-primary-action" type="button" disabled={!allAnswered} onClick={submit}>Gửi đáp án <span aria-hidden="true">→</span></button>
+          <button className="learning-primary-action" type="button" disabled={!allAnswered} onClick={submit}>Gửi đáp án</button>
           <small>{allAnswered ? "Câu trả lời sẽ được lưu riêng trên thiết bị." : `Đã chọn ${Object.keys(selected).length}/${lesson.questions.length} câu.`}</small>
         </div>
       )}

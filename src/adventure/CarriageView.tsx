@@ -1,5 +1,6 @@
 import type { Snapshot } from "../../backend/src/adventure/domain";
 import { Heading } from "./AdventurePageParts";
+import { BookIcon, CheckIcon, CompassIcon, FlagIcon, PlantIcon, SparkIcon, StarIcon } from "./icons";
 import { SceneFallback } from "./SceneFallback";
 import type { SessionHistoryEntry } from "./storage";
 
@@ -63,7 +64,7 @@ export function CarriageView({
                   disabled={busy}
                   onClick={() => onCustomize(color)}
                 >
-                  {carriage?.color === color ? "✓" : ""}
+                  {carriage?.color === color ? <CheckIcon /> : null}
                 </button>
               ),
             )}
@@ -79,7 +80,7 @@ export function CarriageView({
                 disabled={busy}
                 onClick={() => onCustomize(undefined, decor)}
               >
-                {["♣ Chậu cây", "▤ Sách", "✦ Ngôi sao"][i]}
+                {[<PlantIcon key="plant" />, <BookIcon key="book" />, <StarIcon key="star" />][i]} {["Chậu cây", "Sách", "Ngôi sao"][i]}
               </button>
             ))}
           </div>
@@ -92,7 +93,7 @@ export function CarriageView({
           </p>
           <div className="souvenirs">
             <div>
-              ⚑<h3>Biển tên lữ hành</h3>
+              <FlagIcon /><h3>Biển tên lữ hành</h3>
               <p>
                 {sessions.length
                   ? "Đã có chuyến đầu tiên"
@@ -100,14 +101,14 @@ export function CarriageView({
               </p>
             </div>
             <div>
-              ✦<h3>Dấu ấn hiểu bài</h3>
+              <SparkIcon /><h3>Dấu ấn hiểu bài</h3>
               <p>
                 {sessions.filter((s) => s.quiz).length} phiên đã làm
                 quiz
               </p>
             </div>
             <div>
-              ♧<h3>Người khám phá</h3>
+              <CompassIcon /><h3>Người khám phá</h3>
               <p>
                 {(carriage?.journey.station ?? 0) + 1} trạm cá nhân
               </p>

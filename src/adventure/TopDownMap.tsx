@@ -5,6 +5,7 @@ import { explorationProgress } from "./exploration";
 import { MapFog } from "./MapFog";
 import type { Journey } from "../../backend/src/adventure/domain";
 import "./fog.css";
+import { LocateIcon, TrainIcon } from "./icons";
 
 type Carriage = { id: string; name: string; color: string };
 const names = [
@@ -115,7 +116,7 @@ export const TopDownMap = memo(function TopDownMap({
           >
             +
           </button>
-          <button onClick={locate}>⌖ Tìm tàu</button>
+          <button onClick={locate}><LocateIcon /> Tìm tàu</button>
         </div>
       </div>
       <p className="overhead-hint">
@@ -438,7 +439,7 @@ export const TopDownMap = memo(function TopDownMap({
       </div>
       {current && (
         <p className="overhead-selected">
-          ▣ <strong>{current.name}</strong>
+          <TrainIcon /> <strong>{current.name}</strong>
           {current.id === ownId ? " · Toa của bạn" : " · Thành viên đoàn"}
           <span>
             Vị trí toa {carriages.indexOf(current) + 1} / {carriages.length}
