@@ -96,6 +96,12 @@ Lệnh này bỏ cả chỉnh sửa tài nguyên EXE, nên bản đóng gói ch�
 
 Electron dùng origin `viendu://app`, renderer sandbox, context isolation và CSP. Giao diện không có quyền Node hay IPC; cửa sổ ngoài bị chặn.
 
+## Màu và phông chữ
+
+Màu giao diện nằm trong `src/adventure/theme.css` dưới dạng token theo vai trò (`--bg`, `--surface`, `--text`, `--primary`, `--accent`…). Chế độ sáng và tối chỉ đổi giá trị token; tệp CSS của từng màn không viết mã màu cứng và không có luật riêng cho `[data-theme="dark"]`. Ngoại lệ là tranh minh họa bản đồ và cảnh tàu (`mapScenery.css`, `fog.css`, `travelScene.css`). `tests/themeAppearance.test.mjs` kiểm tra quy ước này và độ tương phản WCAG của các cặp màu chính ở cả hai chế độ.
+
+Phông Be Vietnam Pro được đóng gói từ `@fontsource/be-vietnam-pro` (400–700), nên web và bản Electron hiển thị đúng tiếng Việt khi offline; CSP `font-src 'self'` không cần nới.
+
 ## Luồng học cá nhân và tương thích dữ liệu
 
 - Việc học bắt đầu từ mục tiêu của người học. Nguồn ôn tập là tùy chọn. Kế hoạch AI là tùy chọn; người học có thể xem lại và chỉnh sửa bước đang mở hoặc đã hoàn thành trước khi dùng. Kế hoạch, ghi chú, văn bản trích xuất, thông tin tệp, trạng thái xem lại và đánh giá riêng được giữ trong workspace cục bộ theo chủ sở hữu.
