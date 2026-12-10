@@ -41,6 +41,7 @@ import {
   StudyExerciseQuestionViewer,
 } from "./StudyExercisePreparation";
 import { StudyOnboarding } from "./StudyOnboarding";
+import { JourneyHubNav } from "./JourneyHubNav";
 import { StudyJournal } from "./StudyJournal.tsx";
 import { buildStudyJournalEntries, buildStudyJournalSources } from "./studyJournal.ts";
 import { canOpenStudyWorkspace, canShowStudyOnboarding, reopenStudyOnboardingFromDraft, reduceStudyOnboardingProgress, syncStudySurveyWithCurrentDraft, type StudyOnboardingProgress } from "./studyOnboardingModel.ts";
@@ -3847,14 +3848,20 @@ function AdventureWorkspace() {
               ) : (
                 <Empty title="Bài học không còn trong lộ trình" text="Tiến độ cũ vẫn được giữ trong nhật ký. Hãy chọn một bài hiện có để tiếp tục." action="Mở lộ trình" onClick={() => go("station")} />
               ))}
-              {(view === "station" || view === "ticket") && (
-                <>
-                  {!saved.active && (saved.studyPlanStorage?.onboarding.phase === "complete" ||
+              {!firstUseNeedsWorkspace && (view === "station" || view === "ticket" || view === "map" || view === "carriage") && (
+                <JourneyHubNav view={view} go={go}>
+                  {(view === "station" || view === "ticket") && !saved.active &&
+                    (saved.studyPlanStorage?.onboarding.phase === "complete" ||
                     saved.studyPlanStorage?.onboarding.phase === "skipped") && (
-                      <button className="study-onboarding-reopen" type="button" onClick={reopenStudyOnboarding}>
+                      <button className="study-onboarding-reopen" type="button" onClick={reopenStudyOnboarding}
+                        data-guide={saved.studyPlanStorage.onboarding.phase}>
                         {saved.studyPlanStorage.onboarding.phase === "skipped" ? "Tiếp tục hướng dẫn" : "Mở lại hướng dẫn"}
                       </button>
                     )}
+                </JourneyHubNav>
+              )}
+              {(view === "station" || view === "ticket") && (
+                <>
                   <StudyPlanWorkspace
                     goal={goal}
                     subject={ticketTopicName}

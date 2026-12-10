@@ -51,18 +51,40 @@ const FALLBACK_TOPICS: Topic[] = [
   { id: "other", name: "Môn khác" },
 ];
 
-function ProgressTrail({ label, steps, currentStep }: {
+const SURVEY_STATIONS = ["Mục tiêu", "Thời lượng"] as const;
+const TUTORIAL_STATIONS = ["Mục tiêu", "Nội dung", "Thời lượng", "Tự kiểm tra"] as const;
+
+/** currentStep -1 marks a segment not reached yet; steps.length marks one already passed. */
+function ProgressTrail({ name, label, steps, currentStep }: {
+  name: string;
   label: string;
   steps: readonly string[];
   currentStep: number;
 }) {
-  return <ol className="study-onboarding__progress" aria-label={label}>
-    {steps.map((step, index) => <li key={step} aria-current={index === currentStep ? "step" : undefined}
-      data-complete={index < currentStep ? "true" : undefined}>
-      <span aria-hidden="true">{index + 1}</span>
-      <span>{step}</span>
-    </li>)}
-  </ol>;
+  return <div className="study-onboarding__segment" style={{ flexGrow: steps.length }}>
+    <span className="study-onboarding__segment-name" aria-hidden="true">{name}</span>
+    <ol className="study-onboarding__progress" aria-label={label}>
+      {steps.map((step, index) => <li key={step} aria-current={index === currentStep ? "step" : undefined}
+        data-complete={index < currentStep ? "true" : undefined}>
+        <span aria-hidden="true">{index + 1}</span>
+        <span>{step}</span>
+      </li>)}
+    </ol>
+  </div>;
+}
+
+/** The survey and the tutorial drawn as the first stations of one line that ends at the learner's own route. */
+function GuideLine({ phase, step }: { phase: "survey" | "tutorial"; step: number }) {
+  return <div className="study-onboarding__line">
+    <ProgressTrail name="Khảo sát" label="Tiến trình khảo sát" steps={SURVEY_STATIONS}
+      currentStep={phase === "survey" ? step : SURVEY_STATIONS.length} />
+    <ProgressTrail name="Hướng dẫn" label="Tiến trình hướng dẫn" steps={TUTORIAL_STATIONS}
+      currentStep={phase === "tutorial" ? step : -1} />
+    <div className="study-onboarding__terminus">
+      <span aria-hidden="true" />
+      <span>Lộ trình của bạn</span>
+    </div>
+  </div>;
 }
 
 function surveyValid(survey: StudySurvey, step: 0 | 1): boolean {
@@ -174,7 +196,7 @@ export function StudyOnboarding({ progress, currentDraft, currentDuration, topic
       {progress.surveyStep === 0 ? "Bắt đầu từ điều bạn muốn đạt được" : "Chọn thời lượng cho buổi học"}
     </h1>
     <p className="study-onboarding__intro">Thông tin này điền vào buổi học của bạn. Bạn có thể sửa lại bất cứ lúc nào.</p>
-    <ProgressTrail label="Tiến trình khảo sát" currentStep={progress.surveyStep} steps={["Mục tiêu", "Thời lượng"]} />
+    <GuideLine phase="survey" step={progress.surveyStep} />
     {progress.surveyStep === 0 ? renderGoalAndTopic(false) : <div className="study-onboarding__fields">
       <div>
         <h2>Thời lượng mỗi buổi</h2>
@@ -263,7 +285,7 @@ export function StudyOnboarding({ progress, currentDraft, currentDuration, topic
       {["1. Xem hoặc sửa mục tiêu", "2. Chọn cách bắt đầu với nội dung", "3. Điều chỉnh thời lượng", "4. Tự kiểm tra sau khi tập trung"][step]}
     </h1>
     <p className="study-onboarding__intro">Hướng dẫn không tự gửi yêu cầu AI. Bạn vẫn có thể chủ động dùng tính năng AI; từng tính năng sẽ nêu rõ nội dung cần gửi và điều kiện sử dụng.</p>
-    <ProgressTrail label="Tiến trình hướng dẫn" currentStep={step} steps={["Mục tiêu", "Nội dung", "Thời lượng", "Tự kiểm tra"]} />
+    <GuideLine phase="tutorial" step={step} />
     <div className="study-onboarding__step" key={step}>
     {step === 0 && <>
       {controlSpotlight("goal", "Mục tiêu buổi học", goalControl)}

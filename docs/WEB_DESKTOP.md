@@ -6,6 +6,8 @@ Ghi chú, kế hoạch, văn bản trích xuất, thông tin tệp, trạng thá
 
 Lần đầu sử dụng có một khảo sát ngắn về mục tiêu, môn học, thời lượng và một số thông tin tùy chọn, sau đó là hướng dẫn bốn bước cho các thao tác thật trong workspace. Mỗi màn chỉ tập trung vào một việc và hiển thị điều khiển tương ứng; người học có thể bỏ qua hoặc rời hướng dẫn rồi quay lại, khi đó hướng dẫn tiếp tục từ bước đã lưu. Tiến độ được lưu cục bộ. Khảo sát và hướng dẫn không phải điều kiện để bắt đầu phiên thủ công hay dùng tác vụ AI khách vốn đã đủ điều kiện; các yêu cầu thông thường về mạng, đồng ý gửi nội dung và hạn mức vẫn áp dụng. Hướng dẫn dùng được ngoại tuyến, không tự gửi yêu cầu AI, và không xuất hiện để chiếm chỗ phiên tập trung đang hoạt động hay làm thay đổi đồng hồ.
 
+Khảo sát và hướng dẫn hiện như các ga đầu tiên trên cùng một tuyến, kết thúc ở lộ trình của người học. Trên điện thoại chỉ ga hiện tại có nhãn; các nhãn còn lại vẫn đọc được bằng trình đọc màn hình. Sau khi hoàn thành hoặc bỏ qua, màn Hành trình có thanh chuyển giữa Lộ trình, Bản đồ (`?view=map`) và Toa tàu (`?view=carriage`), cùng nút mở lại hướng dẫn ở đầu hàng. Thanh này ẩn khi lần dùng đầu còn cần thiết lập workspace.
+
 Phiên tập trung thủ công dùng được khi không có tài khoản, mạng hoặc kế hoạch AI. Thời lượng từ 1 đến 240 phút. Focus ưu tiên sự yên tĩnh quanh bước đang học; đồng hồ lớn hơn và co giãn theo vùng hiển thị để MM:SS, kể cả 240:00, dễ đọc trên desktop, tablet và điện thoại mà không phóng to tiêu đề hay điều khiển. Chuyển động vẫn tôn trọng tùy chọn giảm chuyển động. Tài khoản vẫn dùng cho các chức năng đồng bộ hiện có; màn hình quản lý nhóm mới đã ngừng.
 
 ### AI khách không cần tài khoản

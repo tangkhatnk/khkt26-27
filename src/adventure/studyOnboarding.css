@@ -37,55 +37,108 @@
   line-height: 1.5;
 }
 
+/* Guide stations on one rail: survey, tutorial, then the learner's route. */
+.study-onboarding__line {
+  display: flex;
+  align-items: flex-start;
+  margin: 26px 0 8px;
+}
+
+.study-onboarding__segment { flex: 1 1 0; min-width: 0; }
+
+.study-onboarding__segment-name {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text-subtle);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 18px;
+}
+
 .study-onboarding__progress {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  gap: 8px;
-  margin: 22px 0 6px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .study-onboarding__progress li {
+  position: relative;
   display: flex;
   min-width: 0;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
+  padding-right: 10px;
   color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 650;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.3;
 }
 
+/* The rail runs behind each station to the next one; the passed part turns solid. */
+.study-onboarding__progress li::before {
+  position: absolute;
+  top: 13px;
+  right: 0;
+  left: 0;
+  border-top: 2px dashed var(--line-strong);
+  content: "";
+}
+
+.study-onboarding__progress li[data-complete="true"]::before { border-top-style: solid; border-color: var(--primary); }
+
 .study-onboarding__progress li > span:first-child {
+  position: relative;
   display: grid;
-  flex: 0 0 28px;
   width: 28px;
   height: 28px;
   place-items: center;
-  border: 1px solid var(--line);
+  border: 2px dashed var(--line-strong);
   border-radius: 50%;
   background: var(--surface);
   color: var(--text-muted);
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
-.study-onboarding__progress li[aria-current="step"] {
-  color: var(--text);
-}
+.study-onboarding__progress li[aria-current="step"] { color: var(--text); }
 
 .study-onboarding__progress li[aria-current="step"] > span:first-child {
-  border-color: var(--primary);
+  border: 2px solid var(--accent-strong);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.study-onboarding__progress li[data-complete="true"] > span:first-child {
+  border: 2px solid var(--primary);
   background: var(--primary);
   color: var(--on-fill);
 }
 
-.study-onboarding__progress li[data-complete="true"] > span:first-child {
-  border-color: var(--primary);
+.study-onboarding__terminus {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 28px;
+  color: var(--text-subtle);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.study-onboarding__terminus > span:first-child {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-sm);
   background: var(--surface-inset);
-  color: var(--text);
 }
 
 .study-onboarding__control-spotlight {
@@ -218,8 +271,14 @@
 
 @media (max-width: 600px) {
   .study-onboarding { margin: 8px 0; border-radius: 14px; padding: 17px; }
-  .study-onboarding__progress { gap: 6px; margin-top: 17px; }
-  .study-onboarding__progress li { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 11px; }
+  .study-onboarding__line { margin-top: 20px; }
+  .study-onboarding__progress li { padding-right: 4px; font-size: 12px; }
+  /* Too narrow for every label: keep the current one visible, the rest for screen readers only. */
+  .study-onboarding__progress li:not([aria-current="step"]) > span:last-child,
+  .study-onboarding__terminus > span:last-child {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .study-onboarding__progress li[aria-current="step"] > span:last-child { white-space: nowrap; }
   .study-onboarding__step { padding: 14px; }
   .study-onboarding__quiet-action { margin-left: 0; }
 }
