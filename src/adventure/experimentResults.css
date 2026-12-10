@@ -2,15 +2,15 @@
   max-width: 100%;
   margin: 20px 0;
   overflow-x: auto;
-  border: 1px solid #d8dfd4;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
   scrollbar-width: thin;
-  scrollbar-color: #8da58e #edf1e9;
+  scrollbar-color: var(--primary) var(--line);
 }
 
 .experiment-results .experiment-table-wrap:focus-visible {
-  outline: 3px solid #d88a54;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -18,13 +18,13 @@
   width: 100%;
   min-width: 1020px;
   border-collapse: collapse;
-  color: #30463f;
+  color: var(--text);
   font-size: 13px;
 }
 
 .experiment-results .experiment-table caption {
   padding: 14px 16px;
-  color: #30463f;
+  color: var(--text);
   font-size: 14px;
   font-weight: 700;
   text-align: left;
@@ -33,25 +33,25 @@
 .experiment-results .experiment-table th,
 .experiment-results .experiment-table td {
   padding: 13px 14px;
-  border-top: 1px solid #e1e7df;
+  border-top: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
 .experiment-results .experiment-table th {
-  background: #edf3e9;
-  color: #355342;
+  background: var(--surface-raised);
+  color: var(--text);
   font-size: 11px;
   line-height: 1.4;
   white-space: nowrap;
 }
 
 .experiment-results .experiment-table tbody tr:nth-child(even) {
-  background: #fafbf8;
+  background: var(--surface);
 }
 
 .experiment-results .experiment-table tbody tr:hover {
-  background: #f3f7ef;
+  background: var(--surface-raised);
 }
 
 .experiment-results .experiment-code-cell {
@@ -70,7 +70,7 @@
 .experiment-results .experiment-trip-code {
   display: inline-block;
   max-width: 100%;
-  color: #2e4b3b;
+  color: var(--text);
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 12px;
   font-weight: 700;
@@ -97,7 +97,7 @@
 }
 
 .experiment-results .experiment-started-cell small {
-  color: #5d6c60;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
@@ -117,14 +117,14 @@
   min-width: 190px;
   max-width: 320px;
   gap: 6px;
-  color: #344b3e;
+  color: var(--text);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
 .experiment-results .experiment-document-summary {
   margin: 0;
-  color: #5d6c60;
+  color: var(--text-muted);
   font-size: 12px;
   line-height: 1.55;
   white-space: pre-wrap;
@@ -142,12 +142,12 @@
 
 .experiment-results .experiment-time-summary strong,
 .experiment-results .experiment-efficiency-summary strong {
-  color: #2d4f3d;
+  color: var(--text);
   white-space: nowrap;
 }
 
 .experiment-results .experiment-run-card__meta {
-  color: #5d6c60;
+  color: var(--text-muted);
   font-size: 11px;
   line-height: 1.5;
 }
@@ -164,13 +164,13 @@
 }
 
 .experiment-results .experiment-quiz-badge--scored {
-  background: #e3f0e4;
-  color: #2f6242;
+  background: var(--surface-inset);
+  color: var(--text);
 }
 
 .experiment-results .experiment-quiz-badge--pending {
-  background: #f0f1eb;
-  color: #647064;
+  background: var(--surface-raised);
+  color: var(--text-muted);
 }
 
 .experiment-results .experiment-correction-badge {
@@ -179,10 +179,10 @@
   align-items: center;
   margin-top: 6px;
   padding: 4px 8px;
-  border: 1px solid #c48b56;
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  background: #fff2e4;
-  color: #77502d;
+  background: var(--surface-raised);
+  color: var(--accent-text);
   font-size: 10px;
   font-weight: 750;
   line-height: 1.2;
@@ -190,7 +190,7 @@
 
 .experiment-results .experiment-details {
   margin-top: 8px;
-  color: #455a4b;
+  color: var(--text);
   font-size: 13px;
 }
 
@@ -202,33 +202,33 @@
   padding: 5px 9px;
   border: 1px solid var(--border);
   border-radius: 7px;
-  background: var(--surface, #fff);
-  color: var(--green);
+  background: var(--surface);
+  color: var(--primary-text);
   font-size: 11px;
   font-weight: 650;
   cursor: pointer;
 }
 
 .experiment-results .experiment-details-toggle:hover {
-  border-color: var(--green);
+  border-color: var(--primary-text);
 }
 
 .experiment-results .experiment-details-toggle:focus-visible {
-  outline: 2px solid #d88a54;
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
 .experiment-results .experiment-details-row > td {
   padding: 16px 18px;
-  background: var(--surface-raised, #f4f7f1);
+  background: var(--surface-raised);
 }
 
 .experiment-results .experiment-details-content {
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--surface, #fff);
+  background: var(--surface);
   color: var(--ink);
 }
 
@@ -303,11 +303,11 @@
 .experiment-results .experiment-run-card {
   min-width: 0;
   padding: 17px;
-  border: 1px solid #d8dfd4;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
-  color: #30463f;
-  box-shadow: 0 5px 16px #263b3210;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--shadow) 6%, transparent);
 }
 
 .experiment-results .experiment-run-card__header {
@@ -327,7 +327,7 @@
 
 .experiment-results .experiment-run-card__header time {
   flex: 0 0 auto;
-  color: #4d6152;
+  color: var(--text);
   font-size: 11px;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -335,7 +335,7 @@
 
 .experiment-results .experiment-run-card__header time small {
   display: block;
-  color: #5d6c60;
+  color: var(--text-muted);
 }
 
 .experiment-results .experiment-run-card h3 {
@@ -351,7 +351,7 @@
 
 .experiment-results .experiment-run-card__topic {
   margin: 3px 0 14px;
-  color: #68786b;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -360,7 +360,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 13px;
   padding-top: 13px;
-  border-top: 1px solid #e1e7df;
+  border-top: 1px solid var(--line);
 }
 
 .experiment-results .experiment-run-card__metrics > div {
@@ -371,7 +371,7 @@
 }
 
 .experiment-results .experiment-run-card__metric-label {
-  color: #5d6c60;
+  color: var(--text-muted);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -389,7 +389,7 @@
 .experiment-results .experiment-run-card .experiment-details {
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid #e1e7df;
+  border-top: 1px solid var(--line);
 }
 
 @media (max-width: 820px) {

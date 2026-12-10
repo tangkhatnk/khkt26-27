@@ -6,7 +6,7 @@
   align-items: start;
   border: 1px solid var(--border);
   border-radius: 18px;
-  background: var(--surface, #fffefa);
+  background: var(--surface);
   overflow: hidden;
 }
 .study-companion.study-preparation-summary {
@@ -60,12 +60,12 @@
   position: static;
   min-height: 100%;
   border-left: 1px solid var(--border);
-  background: var(--surface-raised, #f7f8f2);
+  background: var(--surface-raised);
 }
-.departure-intro { color: #66756b; line-height: 1.65; }
-.departure-source-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 12px; background: #f0f1e9; }
+.departure-intro { color: var(--text-muted); line-height: 1.65; }
+.departure-source-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 12px; background: var(--surface-inset); }
 .departure-source-options button { padding: 11px 7px; font-size: 12px; border: 1px solid transparent; background: transparent; border-radius: 9px; }
-.departure-source-options button[aria-pressed="true"] { background: #fffdf7; border-color: #bccfbe; color: #28513c; box-shadow: 0 2px 6px #304c3410; }
+.departure-source-options button[aria-pressed="true"] { background: var(--surface); border-color: var(--line); color: var(--text); box-shadow: 0 2px 6px color-mix(in srgb, var(--shadow) 6%, transparent); }
 .departure-source-panel { min-width: 0; display: grid; gap: 14px; }
 .departure-source-panel[hidden] { display: none; }
 .departure-materials .study-notes-input { margin: 0; }
@@ -84,25 +84,25 @@
   justify-content: space-between;
   gap: 8px 12px;
   padding: 10px 12px;
-  border-left: 3px solid #6a9178;
+  border-left: 3px solid var(--primary);
   border-radius: 8px;
-  background: var(--surface-raised, #f0f3e9);
+  background: var(--surface-raised);
   color: var(--ink);
   font-size: 13px;
   line-height: 1.45;
 }
 .study-tutorial-return-cue button { min-height: 44px; }
-.material-formats summary { color: #52695a; cursor: pointer; font-size: 12px; }
+.material-formats summary { color: var(--primary-text); cursor: pointer; font-size: 12px; }
 .material-formats p { margin: 10px 0 0; }
 .quick-topic-field { display: grid; gap: 8px; }
 .quick-topic-field .field-label { margin: 0; }
 .quick-topic-field small { color: var(--muted); font-size: 11px; line-height: 1.5; }
 .adventure .ticket-editor {
   padding: 0;
-  border: 1px solid #adc8b9;
+  border: 1px solid var(--primary);
   border-radius: 14px;
   overflow: hidden;
-  background: #f3f7ef;
+  background: var(--surface-raised);
 }
 .adventure .ticket-editor > summary {
   display: flex;
@@ -111,16 +111,16 @@
   padding: 16px;
   list-style: none;
   color: var(--ink);
-  background: #eaf1e5;
+  background: var(--surface-inset);
 }
 .ticket-editor > summary::-webkit-details-marker { display: none; }
-.adventure .ticket-editor > summary:hover { background: #e1eddc; }
+.adventure .ticket-editor > summary:hover { background: var(--surface-inset); }
 .adventure .ticket-editor > summary:focus-visible { outline-offset: -4px; }
-.ticket-editor-icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 10px; background: #fffdf4; color: #377566; font-size: 24px; }
+.ticket-editor-icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 10px; background: var(--surface); color: var(--primary-text); font-size: 24px; }
 .ticket-editor-copy { display: grid; gap: 2px; min-width: 0; }
 .ticket-editor-copy strong { font-size: 15px; }
 .ticket-editor-copy small { color: var(--muted); font-size: 11px; font-weight: 400; }
-.ticket-editor-action { margin-left: auto; color: #36705e; font-size: 11px; white-space: nowrap; }
+.ticket-editor-action { margin-left: auto; color: var(--primary-text); font-size: 11px; white-space: nowrap; }
 .adventure .ticket-editor-fields { padding: 18px; }
 @media (max-width: 1100px) {
   .boarding-preparation { grid-template-columns: minmax(0, 1fr); }
@@ -134,25 +134,4 @@
   .boarding-preparation { margin-top: 18px; }
   .boarding-preparation > .panel { padding: 20px; }
   .departure-source-options button { font-size: 11px; padding: 10px 4px; }
-}
-
-html[data-theme="dark"] .adventure .boarding-preparation,
-html[data-theme="dark"] .adventure .study-tutorial-return-cue {
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--text);
-}
-
-html[data-theme="dark"] .adventure .boarding-preparation > .departure-settings {
-  border-left-color: var(--line);
-  border-top-color: var(--line);
-  background: var(--surface-raised);
-}
-
-html[data-theme="dark"] .adventure .boarding-preparation > .panel:not(.departure-settings) {
-  background: transparent;
-}
-
-html[data-theme="dark"] .adventure .study-tutorial-return-cue {
-  border-left-color: #91bc99;
 }

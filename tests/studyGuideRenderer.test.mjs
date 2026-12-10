@@ -128,11 +128,14 @@ test('renders typed study-guide illustrations as accessible app-owned primitives
 });
 
 test('gives each plot series a distinct dark-theme stroke and legend color', () => {
-  const palette = ['#6bc4df', '#d39be0', '#f0a978'];
+  const themeStyles = readFileSync(new URL('../src/adventure/theme.css', import.meta.url), 'utf8');
+  const dark = themeStyles.slice(themeStyles.indexOf(':root[data-theme="dark"]'));
+  const darkPalette = [1, 2, 3].map((n) => dark.match(new RegExp(`--chart-${n}:\\s*(#[0-9a-f]{6})`, 'u'))?.[1]);
 
-  palette.forEach((color, index) => {
-    assert.ok(studyGuideStyles.includes(`html[data-theme="dark"] .adventure .study-guide__plot-series--${index} { stroke: ${color}; }`));
-    assert.ok(studyGuideStyles.includes(`html[data-theme="dark"] .adventure .study-guide__legend-swatch--${index} { background: ${color}; }`));
+  assert.deepEqual(darkPalette, ['#6bc4df', '#d39be0', '#f0a978']);
+  [0, 1, 2].forEach((index) => {
+    assert.ok(studyGuideStyles.includes(`.adventure .study-guide__plot-series--${index} { stroke: var(--chart-${index + 1}); }`));
+    assert.ok(studyGuideStyles.includes(`.adventure .study-guide__legend-swatch--${index} { background: var(--chart-${index + 1}); }`));
   });
   const mobileStyles = studyGuideStyles.split('@media (max-width: 600px)')[1];
   assert.match(mobileStyles, /\.adventure \.study-guide__plot-label, \.adventure \.study-guide__plot-axis-label, \.adventure \.study-guide__plot-tick \{ font-size: 16px; \}/u);

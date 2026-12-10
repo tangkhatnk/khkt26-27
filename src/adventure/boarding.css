@@ -1,12 +1,12 @@
 .boarding-ticket {
-  --ticket-ink: #283d34;
-  --ticket-muted: #73786f;
-  --ticket-green: #355846;
-  --ticket-green-dark: #203a31;
-  --ticket-paper: #f1ede3;
-  --ticket-stub: #e8e2d7;
-  --ticket-line: #c9c8ba;
-  --ticket-route: #bc704c;
+  --ticket-ink: var(--text);
+  --ticket-muted: var(--text-muted);
+  --ticket-green: var(--bg-deep);
+  --ticket-green-dark: var(--bg-deep);
+  --ticket-paper: var(--surface-inset);
+  --ticket-stub: var(--surface-inset);
+  --ticket-line: var(--line);
+  --ticket-route: var(--accent);
   position: relative;
   display: grid;
   width: 100%;
@@ -19,9 +19,9 @@
   overflow: hidden;
   color: var(--ticket-ink);
   background: var(--ticket-paper);
-  border: 1px solid #c6c7ba;
+  border: 1px solid var(--line);
   border-radius: 15px;
-  box-shadow: 0 12px 26px rgb(39 61 53 / 10%);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--shadow) 10%, transparent);
 }
 
 .boarding-ticket__band {
@@ -33,7 +33,7 @@
   gap: 12px;
   min-width: 0;
   padding: 4px 18px;
-  color: #f5f1e7;
+  color: var(--on-fill);
   background: var(--ticket-green);
   font-size: 10px;
   font-weight: 800;
@@ -65,16 +65,16 @@
   max-width: 82px;
   height: 18px;
   margin: 0 auto;
-  color: #dfa77d;
+  color: var(--accent-text);
   opacity: 0.85;
 }
 
 .boarding-ticket__mode {
   flex: 0 0 auto;
   padding: 3px 8px;
-  color: #fff9ef;
-  background: rgb(255 255 255 / 12%);
-  border: 1px solid rgb(255 255 255 / 26%);
+  color: var(--on-fill);
+  background: color-mix(in srgb, var(--on-fill) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--on-fill) 26%, transparent);
   border-radius: 999px;
   font-size: 9px;
   font-weight: 700;
@@ -138,7 +138,7 @@
 .boarding-ticket__topic {
   overflow: hidden;
   margin: 0;
-  color: #687269;
+  color: var(--text-muted);
   font-size: 11px;
   line-height: 1.35;
   text-overflow: ellipsis;
@@ -162,7 +162,7 @@
 .boarding-ticket__route-stop strong,
 .boarding-ticket__carriage strong {
   overflow: hidden;
-  color: #344d40;
+  color: var(--text);
   font-size: 11px;
   font-weight: 750;
   line-height: 1.3;
@@ -171,7 +171,7 @@
 }
 
 .boarding-ticket__route-arrow {
-  color: #bd6b46;
+  color: var(--accent-text);
   font-size: 16px;
   font-weight: 800;
   text-align: center;
@@ -199,11 +199,11 @@
   opacity: 0.76;
   background: repeating-linear-gradient(
     0deg,
-    #304b3e 0 1px,
+    var(--bg-deep) 0 1px,
     transparent 1px 3px,
-    #304b3e 3px 5px,
+    var(--bg-deep) 3px 5px,
     transparent 5px 7px,
-    #304b3e 7px 8px,
+    var(--bg-deep) 7px 8px,
     transparent 8px 10px
   );
 }
@@ -218,7 +218,7 @@
   gap: 11px;
   padding: 13px 15px 13px 19px;
   background: var(--ticket-stub);
-  border-left: 1px dashed #aeb4a7;
+  border-left: 1px dashed var(--line-strong);
 }
 
 .boarding-ticket__trip-code {
@@ -237,7 +237,7 @@
 }
 
 .boarding-ticket__pending-code {
-  color: #686e66;
+  color: var(--text-muted);
   font-size: 9px;
   line-height: 1.3;
 }
@@ -247,7 +247,7 @@
   gap: 5px;
   margin: 0;
   padding-top: 8px;
-  border-top: 1px solid #c9c8ba;
+  border-top: 1px solid var(--line);
 }
 
 .boarding-ticket__stats div {
@@ -259,7 +259,7 @@
 }
 
 .boarding-ticket__stats dt {
-  color: #687269;
+  color: var(--text-muted);
   font-size: 9px;
   line-height: 1.3;
 }
@@ -268,7 +268,7 @@
   flex: 0 1 auto;
   min-width: 0;
   margin: 0;
-  color: #334b3f;
+  color: var(--text);
   font-size: 10px;
   font-weight: 750;
   line-height: 1.3;
@@ -284,11 +284,11 @@
 
 .boarding-ticket__stats .boarding-ticket__total {
   padding-top: 5px;
-  border-top: 1px solid #c9c8ba;
+  border-top: 1px solid var(--line);
 }
 
 .boarding-ticket__total dd {
-  color: #a95436;
+  color: var(--accent-text);
 }
 
 @media (max-width: 620px) {
@@ -381,7 +381,7 @@
     align-items: start;
     gap: 8px 12px;
     padding: 12px 18px 12px;
-    border-top: 1px dashed #aeb4a7;
+    border-top: 1px dashed var(--line-strong);
     border-left: 0;
   }
 

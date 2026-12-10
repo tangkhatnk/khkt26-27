@@ -5,7 +5,7 @@
   max-width: 100%;
   justify-content: center;
   margin: 0 auto;
-  color: #334b3b;
+  color: var(--text);
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
@@ -41,10 +41,10 @@
   justify-content: center;
   gap: 0.4rem;
   padding: clamp(0.65rem, 2.5vw, 1.25rem) clamp(0.75rem, 3vw, 1.5rem);
-  border: 1px solid #d5ddce;
+  border: 1px solid var(--line);
   border-radius: 0.8rem;
-  background: #f0f3eb;
-  color: #334b3b;
+  background: var(--surface-raised);
+  color: var(--text);
 }
 
 .flip-clock-panel--wide .flip-clock-digits {
@@ -94,7 +94,7 @@
 
 .flip-clock-upper {
   top: 0;
-  border-bottom: 1px solid #c5d0c2;
+  border-bottom: 1px solid var(--line);
 }
 
 .flip-clock-upper > span {
@@ -119,7 +119,7 @@
 .flip-clock-fold-top,
 .flip-clock-fold-bottom {
   z-index: 1;
-  background: #f0f3eb;
+  background: var(--surface-raised);
   backface-visibility: hidden;
 }
 
@@ -140,7 +140,7 @@
 }
 
 .flip-clock-unit {
-  color: #6e7c6d;
+  color: var(--text-muted);
   font-family: ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(0.65rem, 1vw, 0.82rem);
   font-weight: 750;
@@ -149,48 +149,11 @@
 }
 
 .flip-clock-separator {
-  color: #71816b;
+  color: var(--text-muted);
   font-family: ui-sans-serif, system-ui, sans-serif;
   font-size: 0.55em;
   font-weight: 500;
   line-height: 1;
-}
-
-html[data-theme="dark"] .adventure .focus-card .timer.flip-clock {
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  color: #eaf1e7;
-}
-
-html[data-theme="dark"] .adventure .focus-card .flip-clock-panel {
-  border-color: #405246;
-  background: #243229;
-  color: #eaf1e7;
-}
-
-html[data-theme="dark"] .adventure .focus-card .flip-clock-digit {
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-html[data-theme="dark"] .adventure .focus-card .flip-clock-half {
-  background: transparent;
-}
-
-html[data-theme="dark"] .adventure .focus-card .flip-clock-fold-top,
-html[data-theme="dark"] .adventure .focus-card .flip-clock-fold-bottom {
-  background: #243229;
-}
-
-html[data-theme="dark"] .adventure .focus-card .flip-clock-upper {
-  border-color: #526555;
-}
-
-html[data-theme="dark"] .adventure .focus-card .flip-clock-unit,
-html[data-theme="dark"] .adventure .focus-card .flip-clock-separator {
-  color: #b7c8b7;
 }
 
 @keyframes flip-clock-top-out {

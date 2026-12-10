@@ -33,7 +33,7 @@
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--surface, #fff);
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-size: 13px;
@@ -47,7 +47,7 @@
 
 .public-report__eyebrow {
   margin: 0 0 5px;
-  color: var(--green);
+  color: var(--primary-text);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -90,7 +90,7 @@
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--surface, #fff);
+  background: var(--surface);
 }
 
 .public-report__trend:last-child:nth-child(odd) {
@@ -155,8 +155,8 @@
 }
 
 .public-report__chart-point {
-  fill: #d28a59;
-  stroke: var(--surface, #fff);
+  fill: var(--accent);
+  stroke: var(--line);
   stroke-width: 1.5;
 }
 
@@ -173,7 +173,7 @@
   overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--surface, #fff);
+  background: var(--surface);
   scrollbar-width: thin;
 }
 
@@ -223,7 +223,7 @@
   padding: 9px 16px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--surface, #fff);
+  background: var(--surface);
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
@@ -231,8 +231,8 @@
 }
 
 .adventure .public-report__export:hover {
-  border-color: var(--green);
-  color: var(--green);
+  border-color: var(--primary-text);
+  color: var(--primary-text);
 }
 
 .adventure .public-report__export:focus-visible,
@@ -245,7 +245,7 @@
   margin: 0 0 20px;
   padding: 13px 16px;
   border-left: 3px solid var(--green);
-  background: var(--surface, #fff);
+  background: var(--surface);
   color: var(--muted);
   font-size: 13px;
   line-height: 1.6;
@@ -254,8 +254,8 @@
 .public-report__truncated {
   margin: 0 0 20px;
   padding: 13px 16px;
-  border-left: 3px solid #c48b56;
-  background: var(--surface, #fff);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
   color: var(--ink);
   font-size: 13px;
   line-height: 1.6;
@@ -273,7 +273,7 @@
   padding: 18px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--surface, #fff);
+  background: var(--surface);
 }
 
 .public-report__stats dt {
@@ -310,7 +310,7 @@
   overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--surface, #fff);
+  background: var(--surface);
   scrollbar-width: thin;
 }
 
@@ -355,7 +355,7 @@
   padding: 14px 16px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--surface, #fff);
+  background: var(--surface);
   color: var(--ink);
 }
 
@@ -364,7 +364,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-color: #d4a08d;
+  border-color: var(--accent);
 }
 
 .public-report__message p {

@@ -2,7 +2,7 @@ import type { User } from "@/services/contracts";
 import { ThemeToggle } from "./theme";
 
 export const nav = [
-  { id: "station", icon: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 7.5 10 3l6.5 4.5v9h-13v-9Z"/><path d="M8 16.5v-5h4v5"/></svg>, label: "Lộ trình", mobileLabel: "Lộ trình" },
+  { id: "station", icon: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 7.5 10 3l6.5 4.5v9h-13v-9Z"/><path d="M8 16.5v-5h4v5"/></svg>, label: "Hành trình", mobileLabel: "Hành trình" },
   { id: "library", icon: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4.5h8.5a3 3 0 0 1 3 3v8H6a3 3 0 0 1-3-3z"/><path d="M6 4.5v11m3-8h3m-3 3h3"/></svg>, label: "Thư viện ôn tập", mobileLabel: "Tài liệu" },
   { id: "journal", icon: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 2.5h12v15H5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z"/><path d="M7 7h7m-7 4h7m-7 4h4"/></svg>, label: "Nhật ký học tập", mobileLabel: "Nhật ký" },
   { id: "experiments", icon: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3v7l4 2.5M17 8a7.5 7.5 0 1 1-3-4"/><path d="M14 2.5h4v4"/></svg>, label: "Lịch sử phiên học", mobileLabel: "Lịch sử" },
@@ -10,6 +10,9 @@ export const nav = [
 ];
 
 type Go = (view: string) => void;
+
+const journeyViews = new Set(["station", "ticket", "lesson", "map", "carriage", "focus", "summary"]);
+const navSection = (view: string) => journeyViews.has(view) ? "station" : view;
 
 export function AdventureSidebar({ view, firstUseNeedsWorkspace, user, go }: {
   view: string;
@@ -30,41 +33,30 @@ export function AdventureSidebar({ view, firstUseNeedsWorkspace, user, go }: {
           go("station");
         }}
       >
-        <span className="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 27V6l11 11L27 6v21" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><path d="M10 22h12" stroke="#8fc09a" strokeWidth="2" strokeLinecap="round"/></svg></span>
-        <span>
-          viễn du<small>HỌC TẬP · KHÁM PHÁ</small>
-        </span>
+        <span className="brand-icon" aria-hidden="true"><svg viewBox="6 8 36 30" fill="none"><path d="M8 35h32" stroke="var(--rail-line)" strokeWidth="3" strokeLinecap="round"/><rect x="12" y="19" width="24" height="14" rx="4" fill="var(--primary)"/><path d="M13 18h23" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round"/><rect x="26" y="21" width="7" height="7" rx="1" fill="var(--rail-text)"/><rect x="16" y="12" width="4" height="7" rx="1" fill="var(--primary)"/><circle cx="17" cy="33" r="4" fill="var(--accent)" stroke="var(--rail-bg)" strokeWidth="2"/><circle cx="32" cy="33" r="4" fill="var(--accent)" stroke="var(--rail-bg)" strokeWidth="2"/></svg></span>
+        <span className="brand-name">Viễn Du</span>
       </a>
-        <div className="nav-heading">KHÔNG GIAN CỦA BẠN</div>
       <nav aria-label="Điều hướng chính">
         {nav.map((n) => {
           if (firstUseNeedsWorkspace && n.id !== "station") return null;
+          const current = navSection(view) === n.id;
           return (
             <button
               key={n.id}
-              className={view === n.id ? "nav active" : "nav"}
+              className={current ? "nav active" : "nav"}
               data-mobile-label={n.mobileLabel}
-              aria-current={view === n.id ? "page" : undefined}
+              aria-current={current ? "page" : undefined}
               aria-label={n.label}
               disabled={firstUseNeedsWorkspace}
               onClick={() => go(n.id)}
             >
               <span aria-hidden="true">{n.icon}</span>
               {n.label}
-              {n.id === "station" && <i />}
             </button>
           );
         })}
       </nav>
       <div className="sidebar-bottom">
-        <div className="little-ticket">
-          <span>✧ Mỗi ngày một chút</span>
-          <p>
-            Không cần đi thật nhanh.
-            <br />
-            Chỉ cần tiếp tục hành trình.
-          </p>
-        </div>
         <button className="account" disabled={firstUseNeedsWorkspace} onClick={() => go("account")}>
           <span className="avatar">{(user?.name ?? "B")[0]}</span>
           <span>
@@ -73,7 +65,7 @@ export function AdventureSidebar({ view, firstUseNeedsWorkspace, user, go }: {
               {user ? "Tài khoản của bạn" : "Đang học trên thiết bị này"}
             </small>
           </span>
-          <span>↗</span>
+          <svg className="account__chevron" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>
         </button>
       </div>
     </aside>
@@ -91,8 +83,11 @@ export function AdventureTopbar({ view, firstUseNeedsWorkspace, user, online, au
 }) {
   return (
     <header className="topbar">
-      <span>
-        Không gian học tập <span className="slash">/</span>{" "}
+      <span className="topbar__trail">
+        {navSection(view) !== view && <>
+          <span>{nav.find((n) => n.id === navSection(view))?.label}</span>
+          <span className="slash" aria-hidden="true">/</span>
+        </>}
         <strong>
           {nav.find((n) => n.id === view)?.label ??
             (
@@ -107,12 +102,13 @@ export function AdventureTopbar({ view, firstUseNeedsWorkspace, user, online, au
                 admin: "Quản trị",
               } as Record<string, string>
             )[view] ??
-            "Ga chính"}
+            "Hành trình"}
         </strong>
       </span>
       <div className="top-actions">
         <ThemeToggle />
         <span className={`connection ${online && !authOffline && !needsLogin ? "" : "offline"}`}>
+          <i aria-hidden="true" />
           {firstUseNeedsWorkspace
             ? "Hướng dẫn có thể bỏ qua"
             : online && !authOffline && !needsLogin

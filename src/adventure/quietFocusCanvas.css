@@ -5,7 +5,7 @@
   gap: clamp(1rem, 4vh, 2.25rem);
   margin-inline: auto;
   padding: clamp(1rem, 3vw, 2rem);
-  color: var(--ink, #263d34);
+  color: var(--text);
 }
 
 .quiet-focus-canvas__intro {
@@ -16,7 +16,7 @@
 
 .quiet-focus-canvas__eyebrow {
   margin: 0;
-  color: var(--muted, #707a72);
+  color: var(--text-muted);
   font-size: 0.875rem;
 }
 
@@ -30,7 +30,7 @@
 
 .quiet-focus-canvas__status {
   min-height: 1.5em;
-  color: var(--muted, #707a72);
+  color: var(--text-muted);
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -42,9 +42,9 @@
 }
 
 .quiet-focus-canvas__warnings {
-  border-inline-start: 3px solid #b98543;
+  border-inline-start: 3px solid var(--accent);
   padding: 0.2rem 0 0.2rem 0.85rem;
-  color: var(--ink, #263d34);
+  color: var(--text);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -64,14 +64,14 @@
 
 .quiet-focus-canvas__disclosure {
   min-width: 0;
-  border-block: 1px solid var(--border, #dce3d9);
-  color: var(--ink, #263d34);
+  border-block: 1px solid var(--line);
+  color: var(--text);
 }
 
 .quiet-focus-canvas__disclosure summary {
   width: fit-content;
   padding: 0.85rem 0;
-  color: var(--muted, #707a72);
+  color: var(--text-muted);
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 600;
@@ -79,7 +79,7 @@
 
 .quiet-focus-canvas__disclosure summary:focus-visible {
   border-radius: 0.25rem;
-  outline: 3px solid #6d936f;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 

@@ -4,7 +4,7 @@
   align-items: center;
   gap: 0.45rem 0.8rem;
   margin-top: 0.9rem;
-  color: var(--ink, #26352d);
+  color: var(--text);
   font-size: 0.88rem;
   font-weight: 600;
 }
@@ -14,7 +14,7 @@
   width: 100%;
   min-width: 0;
   margin: 0.2rem 0;
-  accent-color: #397652;
+  accent-color: var(--primary-text);
   cursor: pointer;
 }
 
@@ -25,46 +25,38 @@
 
 .duration-current-value {
   justify-self: end;
-  color: var(--muted, #59685e);
+  color: var(--text-muted);
   font-size: 0.84rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .duration-current-value.is-invalid {
-  color: #a34837;
+  color: var(--danger);
 }
 
 .duration-slider:focus-visible,
 .custom-duration input:focus-visible,
 .quick-times button:focus-visible {
-  outline: 3px solid #8ab7a0;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
-}
-
-html[data-theme="dark"] .adventure .duration-slider {
-  accent-color: #8ab7a0;
-}
-
-html[data-theme="dark"] .adventure .duration-current-value.is-invalid {
-  color: #f2a493;
 }
 
 .duration-breaks {
   margin: 1rem 0 0.7rem;
-  border: 1px solid #cbd9cb;
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 0.9rem 1rem 1rem;
   display: grid;
   gap: 0.75rem;
-  background: #f8fbf6;
+  background: var(--surface);
   min-width: 0;
 }
 
 .duration-breaks legend {
   padding: 0 0.35rem;
   font-weight: 650;
-  color: #365b4b;
+  color: var(--text);
 }
 
 .duration-break-grid {
@@ -80,39 +72,39 @@ html[data-theme="dark"] .adventure .duration-current-value.is-invalid {
   min-width: 0;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #344b3e;
+  color: var(--text);
 }
 
 .duration-break-field input {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  border: 1px solid #b9c9bb;
+  border: 1px solid var(--line);
   border-radius: 9px;
   padding: 0.6rem 0.7rem;
-  background: #fff;
-  color: var(--ink, #26352d);
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
 }
 
 .duration-break-field input:focus-visible {
-  outline: 3px solid #8ab7a0;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
 .duration-break-field input:disabled {
-  background: #edf1ec;
-  color: #68766d;
+  background: var(--surface-raised);
+  color: var(--text-muted);
 }
 
 .duration-break-field input[aria-invalid="true"] {
-  border-color: #a34837;
+  border-color: var(--danger);
 }
 
 .duration-breaks > small {
   display: block;
   line-height: 1.5;
-  color: #59685e;
+  color: var(--text-muted);
 }
 
 .duration-breaks .duration-error {
@@ -122,10 +114,10 @@ html[data-theme="dark"] .adventure .duration-current-value.is-invalid {
 .duration-total {
   margin: 0.7rem 0 1rem;
   padding: 0.9rem 1rem;
-  border: 1px solid #b7d2bd;
+  border: 1px solid var(--primary);
   border-radius: 14px;
-  background: linear-gradient(135deg, #edf7ed, #f3f8f0 65%, #eef5e8);
-  color: #294b3b;
+  background: linear-gradient(135deg, var(--surface-raised), var(--surface-raised) 65%, var(--surface-raised));
+  color: var(--text);
 }
 
 .duration-total-heading {
@@ -137,7 +129,7 @@ html[data-theme="dark"] .adventure .duration-current-value.is-invalid {
 }
 
 .duration-total-heading strong {
-  color: #246543;
+  color: var(--text);
   font-size: 1.12rem;
   white-space: nowrap;
 }
@@ -148,24 +140,24 @@ html[data-theme="dark"] .adventure .duration-current-value.is-invalid {
 
 .duration-total-detail {
   margin: 0.25rem 0 0;
-  color: #53665a;
+  color: var(--text-muted);
   font-size: 0.84rem;
 }
 
 .duration-total-explanation {
   margin: 0.25rem 0 0;
-  color: #53665a;
+  color: var(--text-muted);
   font-size: 0.84rem;
 }
 
 .duration-details {
   margin: 0.7rem 0 0;
   padding-top: 0.65rem;
-  border-top: 1px solid #d3e2d4;
+  border-top: 1px solid var(--line);
 }
 
 .duration-details summary {
-  color: #365b4b;
+  color: var(--text);
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.55;
@@ -173,13 +165,13 @@ html[data-theme="dark"] .adventure .duration-current-value.is-invalid {
 }
 
 .duration-details summary:focus-visible {
-  outline: 3px solid #8ab7a0;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
 .duration-timeline {
   margin: 0.55rem 0 0;
-  color: #365b4b;
+  color: var(--text);
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.55;
@@ -188,6 +180,6 @@ html[data-theme="dark"] .adventure .duration-current-value.is-invalid {
 
 .duration-total-invalid {
   margin: 0;
-  color: #80513d;
+  color: var(--accent-text);
   line-height: 1.5;
 }

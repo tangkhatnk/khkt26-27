@@ -187,6 +187,7 @@ import { CarriageView } from "./CarriageView";
 import { JourneyMapView } from "./JourneyMapView";
 import { AdventureConfirmDialog } from "./AdventureConfirmDialog";
 import "./adventure.css";
+import "./shell.css";
 import "./departure.css";
 import "./studyGuide.css";
 type MaterialInfo = { sourceId?: string; name: string; size: number; type: string; status: string; message: string };

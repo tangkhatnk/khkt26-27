@@ -122,7 +122,7 @@ test("step navigation and selected details stay compact while long Vietnamese te
   assert.match(css, /\.study-plan-workspace__selected-content\s*\{[^}]*grid-template-columns:\s*repeat\(3,/su);
   assert.match(css, /\.study-plan-workspace__goal h1\s*\{[^}]*overflow-wrap:\s*anywhere/su);
   assert.match(css, /\.study-plan-workspace__selected-content dd\s*\{[^}]*overflow-wrap:\s*anywhere/su);
-  assert.match(css, /\.adventure \.study-plan-workspace__generate\s*\{[^}]*border:\s*2px solid #59856a[^}]*font-weight:\s*700/su);
+  assert.match(css, /\.adventure \.study-plan-workspace__generate\s*\{[^}]*border:\s*2px solid var\(--primary\)[^}]*font-weight:\s*700/su);
   assert.match(css, /@media\s*\(max-width:\s*640px\)/u);
 });
 
