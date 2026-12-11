@@ -36,10 +36,10 @@ export function AuthForm({ busy, blocked, disableRegistration, lockedEmail, onAu
   return <section className="panel auth-shell" aria-labelledby="auth-title">
     <div className="auth-intro">
       <span className="auth-eyebrow">Tấm vé của riêng bạn</span>
-      <div className="auth-ticket-art" aria-hidden="true"><span>VIỄN DU</span><span><SparkIcon /></span><span>HỌC MỘT CHÚT<br />ĐI THẬT XA</span></div>
+      <div className="auth-ticket-art" aria-hidden="true"><span>Viễn Du</span><span><SparkIcon /></span><span>Học một chút,<br />đi thật xa</span></div>
       <h2 id="auth-title">{lockedEmail ? "Tiếp nối hành trình." : registration ? "Chào bạn, người bạn đồng hành mới." : "Mừng bạn quay lại."}</h2>
-      <p>{registration ? "Chỉ một phút để giữ lại những chặng đường đã đi và học cùng bạn bè." : "Đăng nhập để mở lại toa tàu, tài liệu và tiến độ của bạn."}</p>
-      <ul className="auth-benefits"><li>Lưu tiến độ theo tài khoản</li><li>Cùng bạn bè lập đoàn tàu</li><li>Nhìn lại nhịp học của mình</li></ul>
+      <p>{registration ? "Chỉ một phút để giữ lại những chặng đường đã đi." : "Đăng nhập để mở lại toa tàu, tài liệu và tiến độ của bạn."}</p>
+      <ul className="auth-benefits"><li>Lưu tiến độ theo tài khoản</li><li>Mở lại toa tàu trên thiết bị khác</li><li>Nhìn lại nhịp học của mình</li></ul>
       <button type="button" className="auth-guest-link" onClick={onContinue}>Tiếp tục khám phá ga chính</button>
     </div>
     <form className="form auth-form" noValidate aria-busy={busy} onSubmit={event => {
