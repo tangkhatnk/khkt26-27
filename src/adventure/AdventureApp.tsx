@@ -12,6 +12,7 @@ import { ProfilePanel } from "./ProfilePanel";
 import { profileStats } from "./profileStats";
 import { useAdminAccess } from "./useAdminAccess";
 import { BoardingTicket } from "./BoardingTicket";
+import { BoardingTicketDialog } from "./BoardingTicketDialog";
 import { StudyNotesInput } from "./StudyNotesInput";
 import { StudyGuideComposer, type StudyGuideUseMode } from "./StudyGuideComposer";
 import { MaterialSourceReader, MaterialSourceReviewButton } from "./MaterialSourceReader";
@@ -304,6 +305,8 @@ function AdventureWorkspace() {
   const adminAccess = useAdminAccess(owner, !!user && !needsLogin && online && !authOffline);
   const adminNoticeHeading = useRef<HTMLHeadingElement>(null);
   const fullscreenContinueRef = useRef<HTMLButtonElement>(null);
+  const boardingStartRef = useRef<HTMLButtonElement>(null);
+  const [boardingTicketOpen, setBoardingTicketOpen] = useState(false);
   useEffect(() => {
     if (view === "admin" && !adminAccess.allowed && !adminAccess.checking)
       adminNoticeHeading.current?.focus({ preventScroll: true });
@@ -3886,19 +3889,6 @@ function AdventureWorkspace() {
                     sourceReviewed={Boolean(sourceForStudyPlan?.reviewed)}
                     includeSource={includeStudyPlanSource}
                     onIncludeSourceChange={setIncludeStudyPlanSource}
-                    legacyDetails={<BoardingTicket
-                      goal={goal}
-                      topicName={ticketTopicName}
-                      minutes={minutes}
-                      breakCount={breakCount}
-                      breakMinutes={breakMinutes}
-                      station={stations[journey?.station ?? 0]}
-                      branch={journey?.branch}
-                      carriageName={carriage?.name ?? "Toa Mây"}
-                      mode={mode}
-                      synchronizedTrip={isSynchronizedTrip(selectedGroupTrip)}
-                      tripCode={ticketCode?.id === ticketId ? ticketCode.value : undefined}
-                    />}
                   >
                   <div className="boarding-preparation">
                     <section className="panel form departure-materials">
@@ -4082,6 +4072,7 @@ function AdventureWorkspace() {
                       />
                       <p className="material-hint">Mục tiêu có thể xuất hiện trong lịch sử phiên học. Tránh ghi thông tin riêng tư vào mục tiêu.</p>
                       <button
+                        ref={boardingStartRef}
                         className="primary"
                         aria-describedby={studyPlanStartBlockReason ? "study-plan-start-block-reason" : undefined}
                         disabled={
@@ -4090,7 +4081,7 @@ function AdventureWorkspace() {
                           !canStartSessionWithQuizReview(quizCount, skipQuizReview) || !exclusive ||
                           (mode !== "group" && !studyPlanStepStartAllowed)
                         }
-                        onClick={() => start()}
+                        onClick={() => setBoardingTicketOpen(true)}
                       >
                         Bắt đầu buổi học · {Number.isFinite(minutes) ? minutes : "…"} phút
                       </button>
@@ -4541,6 +4532,33 @@ function AdventureWorkspace() {
         <button className="active-trip" onClick={() => go("focus")}>
           <TrainIcon /> {rest ? `Giải lao ${rest.index}/${rest.count}` : `Chặng học ${(studyStage?.index ?? 0) + 1}/${studyStage?.count ?? 1}`} · {clock(rest ? rest.remainingSeconds : studyStage?.remainingSeconds ?? active.target - elapsedSeconds(active, displayAt))}
         </button>
+      )}
+      {boardingTicketOpen && !active && isStudyWorkspaceView(view) && (
+        <BoardingTicketDialog
+          busy={busy}
+          onCancel={() => {
+            setBoardingTicketOpen(false);
+            boardingStartRef.current?.focus();
+          }}
+          onBoard={() => {
+            setBoardingTicketOpen(false);
+            start();
+          }}
+        >
+          <BoardingTicket
+            goal={goal}
+            topicName={ticketTopicName}
+            minutes={minutes}
+            breakCount={breakCount}
+            breakMinutes={breakMinutes}
+            station={stations[journey?.station ?? 0]}
+            branch={journey?.branch}
+            carriageName={carriage?.name ?? "Toa Mây"}
+            mode={mode}
+            synchronizedTrip={isSynchronizedTrip(selectedGroupTrip)}
+            tripCode={ticketCode?.id === ticketId ? ticketCode.value : undefined}
+          />
+        </BoardingTicketDialog>
       )}
       {confirm && (
         <AdventureConfirmDialog

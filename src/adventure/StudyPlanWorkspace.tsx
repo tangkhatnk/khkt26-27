@@ -236,7 +236,6 @@ export function StudyPlanWorkspace({
   includeSource = false,
   onIncludeSourceChange,
   children,
-  legacyDetails,
 }: {
   goal: string;
   subject: string;
@@ -262,7 +261,6 @@ export function StudyPlanWorkspace({
   includeSource?: boolean;
   onIncludeSourceChange?: (include: boolean) => void;
   children?: ReactNode;
-  legacyDetails?: ReactNode;
 }) {
   const [editingPlanId, setEditingPlanId] = useState<string | null>(null);
   const [editingStepId, setEditingStepId] = useState<string | null>(null);
@@ -419,9 +417,5 @@ export function StudyPlanWorkspace({
     </section>
 
     <div className="study-plan-workspace__content">{children}</div>
-    {legacyDetails && <details className="study-plan-workspace__legacy">
-      <summary>Chi tiết hành trình cũ</summary>
-      {legacyDetails}
-    </details>}
   </section>;
 }

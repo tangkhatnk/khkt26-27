@@ -146,9 +146,6 @@
 .study-plan-workspace__cancel:focus-visible,
 .study-plan-workspace__route-node:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .study-plan-workspace__content { min-width: 0; }
-.study-plan-workspace__legacy { padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.study-plan-workspace__legacy summary { cursor: pointer; color: var(--text-muted); font-size: 13px; font-weight: 650; }
-.study-plan-workspace__legacy > *:not(summary) { margin-top: 12px; }
 
 @media (max-width: 760px) {
   .study-plan-workspace__summary { grid-template-columns: minmax(0, 1fr); padding: 18px; }
