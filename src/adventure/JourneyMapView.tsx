@@ -40,7 +40,7 @@ export function JourneyMapView({
   return (
     <>
       <Heading
-        kicker="BẢN ĐỒ KHÁM PHÁ"
+        kicker="Bản đồ khám phá"
         title="Theo dấu bình minh"
         text="Năm trạm dừng. Vô vàn điều nhỏ bé để khám phá."
       />
@@ -64,10 +64,10 @@ export function JourneyMapView({
             <div>
               <small>
                 {i === mapProgress.station
-                  ? "BẠN ĐANG Ở ĐÂY"
+                  ? "Bạn đang ở đây"
                   : i < mapProgress.station
-                    ? "ĐÃ KHÁM PHÁ"
-                    : "CHƯA MỞ"}
+                    ? "Đã khám phá"
+                    : "Chưa mở"}
               </small>
               <h2>{i <= mapProgress.station ? s : "Vùng chưa khám phá"}</h2>
               <p>

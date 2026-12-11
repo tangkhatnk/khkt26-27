@@ -193,7 +193,7 @@ export function QuizPanel({
     <section className="quiz-panel" aria-labelledby="quiz-panel-title">
       <div className="quiz-panel-heading">
         <div>
-          <span className="eyebrow">ÔN TẬP PHIÊN HỌC</span>
+          <span className="eyebrow">Ôn tập phiên học</span>
           <h2 id="quiz-panel-title">Câu hỏi học tập</h2>
         </div>
       </div>

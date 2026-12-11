@@ -176,7 +176,7 @@ export function StudyOnboarding({ progress, currentDraft, currentDuration, topic
   />;
 
   if (progress.phase === "paused") return <section className="study-onboarding" aria-labelledby="study-onboarding-title">
-    <p className="study-onboarding__eyebrow">KHỞI ĐỘNG KHÔNG GIAN HỌC</p>
+    <p className="study-onboarding__eyebrow">Khởi động không gian học</p>
     <h1 id="study-onboarding-title">Hướng dẫn đang tạm dừng</h1>
     <p>Câu trả lời và bước hiện tại đã được lưu trên thiết bị này.</p>
     {feedback && <p className="study-onboarding__feedback" role="status" aria-live="polite">{feedback}</p>}
@@ -191,7 +191,7 @@ export function StudyOnboarding({ progress, currentDraft, currentDuration, topic
   if (progress.phase === "skipped" || progress.phase === "complete") return null;
 
   if (progress.phase === "survey") return <section className="study-onboarding" aria-labelledby="study-onboarding-title">
-    <p className="study-onboarding__eyebrow">KHỞI ĐỘNG KHÔNG GIAN HỌC · CÂU {progress.surveyStep + 1}/2</p>
+    <p className="study-onboarding__eyebrow">Khởi động không gian học · câu {progress.surveyStep + 1}/2</p>
     <h1 id="study-onboarding-title">
       {progress.surveyStep === 0 ? "Bắt đầu từ điều bạn muốn đạt được" : "Chọn thời lượng cho buổi học"}
     </h1>
@@ -280,7 +280,7 @@ export function StudyOnboarding({ progress, currentDraft, currentDuration, topic
         : null;
 
   return <section className="study-onboarding" aria-labelledby="study-onboarding-step-heading">
-    <p className="study-onboarding__eyebrow">HƯỚNG DẪN · BƯỚC {step + 1}/4</p>
+    <p className="study-onboarding__eyebrow">Hướng dẫn · bước {step + 1}/4</p>
     <h1 ref={tutorialStepHeading} id="study-onboarding-step-heading" tabIndex={-1}>
       {["1. Xem hoặc sửa mục tiêu", "2. Chọn cách bắt đầu với nội dung", "3. Điều chỉnh thời lượng", "4. Tự kiểm tra sau khi tập trung"][step]}
     </h1>

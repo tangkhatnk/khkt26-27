@@ -3902,7 +3902,7 @@ function AdventureWorkspace() {
                   >
                   <div className="boarding-preparation">
                     <section className="panel form departure-materials">
-                      <div className="eyebrow">HÀNH TRANG HỌC TẬP</div>
+                      <div className="eyebrow">Hành trang học tập</div>
                       <h2>Nội dung ôn tập</h2>
                       <p className="departure-intro">Dán nội dung đã có, chọn tệp hoặc nhờ AI soạn bản ôn tập theo mục tiêu buổi học.</p>
                       <div className="departure-source-options" role="group" aria-label="Chọn cách chuẩn bị nội dung">
@@ -4037,7 +4037,7 @@ function AdventureWorkspace() {
                       />}
                     </section>
                     <section className="panel form departure-settings">
-                      <div className="eyebrow">LỘ TRÌNH CỦA BẠN</div>
+                      <div className="eyebrow">Lộ trình của bạn</div>
                       <h2>Thiết lập buổi học</h2>
                       <StudyWorkspaceSettings
                         goal={goal}
@@ -4262,7 +4262,7 @@ function AdventureWorkspace() {
                 (summarySession ? (
                   <>
                     <Heading
-                      kicker="MỖI PHÚT ĐỀU CÓ Ý NGHĨA"
+                      kicker="Mỗi phút đều có ý nghĩa"
                       title="Phiên học đã được lưu."
                       text={summarySession.goal}
                     />
@@ -4291,25 +4291,25 @@ function AdventureWorkspace() {
                     <div className="stat-row summary-stats">
                       <Stat
                         icon={<ClockIcon />}
-                        label="THỜI GIAN TẬP TRUNG"
+                        label="Thời gian tập trung"
                         value={clock(summaryAnalysis!.focusedSeconds)}
                         detail="Đã loại khoảng xao nhãng"
                       />
                       <Stat
                         icon={<SparkIcon />}
-                        label="NỖ LỰC HỌC"
+                        label="Nỗ lực học"
                         value={`${Math.floor(summaryAnalysis!.focusedSeconds / 60)} XP`}
                         detail="XP ghi nhận thời gian tập trung, không đo mức độ thành thạo"
                       />
                       <Stat
                         icon={<DetourIcon />}
-                        label="SỐ LẦN XAO NHÃNG"
+                        label="Số lần xao nhãng"
                         value={`${summaryAnalysis!.distractions}`}
                         detail="Mỗi lần rời phiên được ghi nhận một lần"
                       />
                       <Stat
                         icon={<FlagIcon />}
-                        label="TRẠNG THÁI"
+                        label="Trạng thái"
                         value={
                           saved.pending.some((s) => s.id === summarySession.id)
                             ? "Đang chờ"
@@ -4527,7 +4527,7 @@ function AdventureWorkspace() {
             </>
           )}
           <footer className="page-footer">
-            <span>VIỄN DU · HỌC ĐỂ ĐI XA</span>
+            <span>Viễn Du · học để đi xa</span>
             <span>Không so sánh. Không mất thành quả. Cứ tiếp tục.</span>
           </footer>
         </main>

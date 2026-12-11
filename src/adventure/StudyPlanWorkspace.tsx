@@ -322,7 +322,7 @@ export function StudyPlanWorkspace({
   return <section className="study-plan-workspace" aria-labelledby="study-plan-workspace-title">
     <header className="study-plan-workspace__summary">
       <div className="study-plan-workspace__goal">
-        <p className="study-plan-workspace__eyebrow">BUỔI HỌC THEO MỤC TIÊU</p>
+        <p className="study-plan-workspace__eyebrow">Buổi học theo mục tiêu</p>
         <h1 id="study-plan-workspace-title">{goal.trim() || "Bạn muốn đạt điều gì?"}</h1>
         <p className="study-plan-workspace__hero-meta">
           <span>{subject}</span>
@@ -339,7 +339,7 @@ export function StudyPlanWorkspace({
     <section className="study-plan-workspace__plan" aria-labelledby="study-plan-workspace-plan-title">
       <div className="study-plan-workspace__plan-heading">
         <div>
-          <p className="study-plan-workspace__eyebrow">LỘ TRÌNH CÁ NHÂN</p>
+          <p className="study-plan-workspace__eyebrow">Lộ trình cá nhân</p>
           <h2 id="study-plan-workspace-plan-title">{plan?.title ?? "Chọn bước học của bạn"}</h2>
         </div>
         {plan?.origin === "ai" && <span className="study-plan-workspace__draft-label">Đề xuất AI · chưa xác minh</span>}
