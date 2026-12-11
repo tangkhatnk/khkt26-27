@@ -3758,6 +3758,7 @@ function AdventureWorkspace() {
       <div className="main-area">
         <AdventureTopbar
           view={view}
+          station={firstUseNeedsWorkspace ? undefined : stations[mapProgress.station]}
           firstUseNeedsWorkspace={firstUseNeedsWorkspace}
           user={user}
           online={online}
