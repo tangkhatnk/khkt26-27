@@ -22,11 +22,18 @@ test("focus shows the train scene behind the clock without the legacy capitalise
   assert.match(focus, /FocusStudyCompanion/u);
 });
 
-test("summary keeps a companion and session metrics without train imagery or carriage labels", () => {
+test("summary opens with the train arriving, then keeps the companion and session metrics", () => {
   const summaryStart = adventureApp.indexOf("{view === \"summary\"");
   assert.notEqual(summaryStart, -1);
   const summary = adventureApp.slice(summaryStart);
-  assert.doesNotMatch(summary, /<JourneyView\b|<TopDownScene\b|KINH NGHIỆM TOA|Mang kiến thức theo chuyến đi/u);
+  const arrival = summary.slice(summary.indexOf("summary-arrival"), summary.indexOf("</div>", summary.indexOf("summary-arrival")));
+  assert.match(arrival, /<TopDownScene\b/u);
+  assert.match(arrival, /running=\{false\}/u);
+  assert.match(arrival, /completed: summaryCompleted/u);
+  assert.match(arrival, /Đã đến ga cuối của chuyến học\./u);
+  assert.match(arrival, /Chuyến học dừng trước ga cuối\./u);
+  assert.ok(summary.indexOf("summary-arrival") < summary.indexOf("SessionSummaryCompanion"));
+  assert.doesNotMatch(summary, /<JourneyView\b|KINH NGHIỆM TOA|Mang kiến thức theo chuyến đi/u);
   assert.match(summary, /SessionSummaryCompanion/u);
   assert.match(summary, /summary-stats/u);
   assert.match(summary, /Mở buổi học mới/u);

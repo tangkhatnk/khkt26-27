@@ -4278,6 +4278,21 @@ function AdventureWorkspace() {
                       title="Phiên học đã được lưu."
                       text={summarySession.goal}
                     />
+                    <div className="summary-arrival night-surface">
+                      <TopDownScene
+                        carriages={trainCars}
+                        ownId={owner}
+                        running={false}
+                        fogStrength={0}
+                        exploration={journeyExplorationFraction(journey)}
+                        coast={journey?.branch === "coast"}
+                        arrival={{
+                          label: summaryCompleted ? "Đã đến ga cuối của chuyến học." : "Chuyến học dừng trước ga cuối.",
+                          completed: summaryCompleted,
+                        }}
+                        motionAllowed={false}
+                      />
+                    </div>
                     {summaryCuratedEvaluation ? (
                       <CuratedEvaluationReceipt evaluation={summaryCuratedEvaluation} />
                     ) : summaryLearningLesson && summaryLearningCourse && summaryLearningRun ? (
