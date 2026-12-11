@@ -1,6 +1,6 @@
 # Contributing to Viễn Du
 
-Thanks for helping. This guide covers the essentials. [AGENTS.md](AGENTS.md) holds the full working rules; they apply to people and coding agents alike.
+Thanks for helping. The full working rules are in [AGENTS.md](AGENTS.md), and they apply to people and coding agents alike.
 
 ## Before you start
 
@@ -27,7 +27,7 @@ npm start
 1. Branch from an up-to-date `main` with a typed name: `fix/…`, `feat/…`, `docs/…`, `test/…`, `ci/…`, `refactor/…`, or `chore/…`.
 2. Keep the change small and focused on one problem. Don't reformat or refactor unrelated code.
 3. Write commits in Conventional Commit style, for example `fix: keep reviewed material after note edits`.
-4. Add or update tests for behaviour you change.
+4. Add or update tests for the behavior you change.
 5. Use synthetic data in tests, fixtures, screenshots, and issues.
 
 ## Check your work
@@ -51,10 +51,10 @@ npm --prefix desktop run typecheck
 npm --prefix desktop test
 ```
 
-For UI changes, look at the result at desktop, tablet, and phone widths, in both light and dark themes.
+For a UI change, look at it at desktop, tablet and phone widths, in both the light and dark themes, and say in the pull request what you checked.
 
 ## Open a pull request
 
 - Use a Conventional Commit title, which CI checks.
-- Fill in the template: what changed, why, the linked issue, and the checks you actually ran.
+- Fill in the template with what changed, why, the linked issue, and the checks you ran.
 - CI must pass before merge.
