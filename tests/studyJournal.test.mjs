@@ -240,3 +240,9 @@ test("session detail buttons expose only a callback action and styles honor redu
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/u);
   assert.match(css, /study-journal-page[^}]*animation:\s*none/u);
 });
+
+test("journal titles the page with an h1 like the other pages", () => {
+  const markup = renderJournal([]);
+  assert.match(markup, /<h1 id="study-journal-title">Nhật ký học tập<\/h1>/u);
+  assert.doesNotMatch(markup, /<h2 id="study-journal-title"/u);
+});
