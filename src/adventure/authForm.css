@@ -25,7 +25,7 @@
 .auth-password-checks { display: grid; gap: 7px; margin: -5px 0 0; padding: 0; list-style: none; }
 .auth-password-checks li { display: flex; gap: 8px; font-size: 11px; line-height: 1.5; color: var(--text-muted); }
 .auth-password-checks li[data-met="true"] { color: var(--primary-text); }
-.auth-password-checks li > span:first-child { width: 12px; flex-shrink: 0; }
+.auth-password-checks li > span:first-child { display: inline-flex; align-items: center; width: 12px; height: 1.5em; flex-shrink: 0; }
 .adventure .auth-form .auth-field-error { color: var(--danger); font-size: 11px; line-height: 1.6; }
 .adventure .auth-form input[aria-invalid="true"] { border-color: var(--danger); background: var(--surface); }
 .adventure .auth-lock-note { font-size: 12px; line-height: 1.6; color: var(--accent-text); margin: 0; }

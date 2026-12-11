@@ -334,7 +334,7 @@ export function TopDownScene({
   const captionStatus = arrival
     ? arrivalLabel
     : fogStrength > 0.25
-      ? "☁ Toa đang chờ bạn quay lại"
+      ? "Toa đang chờ bạn quay lại"
       : exploration >= 1
         ? "Đã khám phá toàn tuyến"
         : approachingRestAnchor

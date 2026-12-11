@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { TrainIcon } from "./icons";
 export function Heading({
   kicker,
   title,
@@ -23,14 +25,14 @@ export function Stat({
   value,
   detail,
 }: {
-  icon: string;
+  icon: ReactNode;
   label: string;
   value: string;
   detail: string;
 }) {
   return (
     <section className="stat">
-      <span className="stat-icon">{icon}</span>
+      <span className="stat-icon" aria-hidden="true">{icon}</span>
       <div>
         <small>{label}</small>
         <strong>{value}</strong>
@@ -52,11 +54,11 @@ export function Empty({
 }) {
   return (
     <section className="empty panel">
-      <span className="empty-icon">♧</span>
+      <span className="empty-icon" aria-hidden="true"><TrainIcon /></span>
       <h2>{title}</h2>
       <p>{text}</p>
       <button className="primary" onClick={onClick}>
-        {action} →
+        {action}
       </button>
     </section>
   );

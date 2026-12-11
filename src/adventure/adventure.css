@@ -226,6 +226,13 @@
 .adventure select {
   font: inherit;
 }
+/* Inline SVG icons from icons.tsx follow the surrounding text size and color. */
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.125em;
+}
 .adventure button {
   cursor: pointer;
   min-height: 40px;
@@ -593,14 +600,15 @@
   border-radius: 12px;
 }
 .stat-icon {
-  font-size: 24px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  font-size: 22px;
   color: var(--primary-text);
   background: var(--surface-raised);
   width: 40px;
-  height: 42px;
-  text-align: center;
+  height: 40px;
   border-radius: 8px;
-  padding-top: 2px;
 }
 .stat small {
   font-size: 9px;
@@ -948,7 +956,8 @@
   text-align: center;
   background: var(--surface-raised);
   padding: 18px 10px;
-  font-size: 35px;
+  color: var(--primary-text);
+  font-size: 28px;
   border-radius: 12px;
 }
 .souvenirs h3 {
@@ -1061,7 +1070,8 @@
   padding: 50px 30px;
 }
 .empty-icon {
-  font-size: 50px;
+  display: inline-grid;
+  font-size: 44px;
   color: var(--primary-text);
 }
 .empty p {
@@ -1090,6 +1100,8 @@
   color: var(--accent-text);
 }
 .message button {
+  display: inline-grid;
+  place-items: center;
   padding: 0 8px;
   background: transparent;
   border: 0;
@@ -1111,6 +1123,9 @@
   color: var(--on-fill) !important;
   box-shadow: 0 6px 25px color-mix(in srgb, var(--shadow) 19%, transparent);
   z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 12px !important;
 }
 .modal-backdrop {

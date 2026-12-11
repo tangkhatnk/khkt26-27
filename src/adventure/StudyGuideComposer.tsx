@@ -3,6 +3,7 @@ import type { StudyGuideDraft } from "./studyGuide";
 import { StudyGuideArticle } from "./StudyGuideRenderer";
 import type { StudyGuideReviewAction, StudyGuideReviewState } from "./studyGuideReview";
 import "./studyGuide.css";
+import { SparkIcon } from "./icons";
 
 export type StudyGuideUseMode = "append" | "replace";
 
@@ -24,7 +25,7 @@ export function StudyGuideComposer({ disabled, canGenerate, unavailableReason, r
   const validDraft = draft && draft.title.trim().length > 0 && draft.title.trim().length <= 120 && draft.text.trim().length >= 10 && draft.text.trim().length <= 20000;
   return <section className="study-guide" aria-labelledby="study-guide-title">
     <div className="study-guide__heading">
-      <span aria-hidden="true">✦</span>
+      <span aria-hidden="true"><SparkIcon /></span>
       <div>
         <h3 id="study-guide-title">Chưa có tài liệu? Tạo bản ôn tập</h3>
         <p>Mô tả điều bạn muốn học và cách trình bày mong muốn. Bản ôn tập sẽ theo yêu cầu của bạn.</p>
