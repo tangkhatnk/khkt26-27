@@ -40,7 +40,7 @@ function JournalPage({
 
   return <article className="study-journal-page" data-journal-view={view}>
     <header className="study-journal-page__header">
-      <p>NHẬT KÝ HỌC TẬP</p>
+      <p>Nhật ký học tập</p>
       <time dateTime={dateTime}>{dateLabel}</time>
     </header>
     <span className="study-journal-page__number" aria-label={`Trang ${number}`}>{String(number).padStart(2, "0")}</span>
@@ -117,7 +117,7 @@ export function StudyJournal({ entries, onOpenSession }: StudyJournalProps) {
 
   return <section className="study-journal" aria-labelledby="study-journal-title">
     <header className="study-journal__heading">
-      <p className="study-journal__eyebrow">DẤU MỐC CỦA RIÊNG BẠN</p>
+      <p className="study-journal__eyebrow">Dấu mốc của riêng bạn</p>
       <h2 id="study-journal-title">Nhật ký học tập</h2>
       <p>Mỗi trang ghi lại mục tiêu, thời gian tập trung và kết quả ôn tập của một phiên.</p>
     </header>

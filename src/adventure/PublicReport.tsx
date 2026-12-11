@@ -116,7 +116,7 @@ export function PublicReportContent({
   return <section className="public-report" aria-labelledby="public-report-title">
     <header className="public-report__header">
       <div>
-        <p className="public-report__eyebrow">SỐ LIỆU HỌC TẬP</p>
+        <p className="public-report__eyebrow">Số liệu học tập</p>
         <h1 id="public-report-title">Báo cáo tổng hợp</h1>
         <p>Thống kê chung các chuyến học đã lưu và kết quả theo chủ đề.</p>
       </div>
@@ -159,7 +159,7 @@ export function PublicReportContent({
       <section className="public-report__daily" aria-labelledby="public-report-daily-title">
         <div className="public-report__section-heading">
           <div>
-            <p className="public-report__eyebrow">{report.days} NGÀY GẦN NHẤT</p>
+            <p className="public-report__eyebrow">{report.days} ngày gần nhất</p>
             <h2 id="public-report-daily-title">Xu hướng hàng ngày</h2>
           </div>
           <p>Ngày bắt đầu phiên và các mốc trên biểu đồ dùng UTC.</p>
@@ -197,7 +197,7 @@ export function PublicReportContent({
       <section className="public-report__topics" aria-labelledby="public-report-topics-title">
         <div className="public-report__section-heading">
           <div>
-            <p className="public-report__eyebrow">PHÂN BỐ</p>
+            <p className="public-report__eyebrow">Phân bố</p>
             <h2 id="public-report-topics-title">Theo chủ đề</h2>
           </div>
           <p>Chủ đề không còn trong danh mục được gộp vào “Khác”.</p>

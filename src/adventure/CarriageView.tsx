@@ -24,7 +24,7 @@ export function CarriageView({
   return (
     <>
       <Heading
-        kicker="GÓC NHỎ CỦA RIÊNG BẠN"
+        kicker="Góc nhỏ của riêng bạn"
         title={carriage?.name ?? "Toa của tôi"}
         text="Toa tàu luôn đi cùng bạn, kể cả khi bạn chuyển hoặc rời đoàn."
       />

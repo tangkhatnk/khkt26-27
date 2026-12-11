@@ -110,7 +110,7 @@ test("the existing buddy gives one readable unlocking tip beside early route nod
 });
 
 test("locked milestones remain visibly distinct and the route respects reduced motion", () => {
-  assert.match(view, /CHƯA MỞ · VẬN DỤNG/u);
+  assert.match(view, /Chưa mở · vận dụng/u);
   assert.match(styles, /\.learning-route__node\.is-locked\.is-milestone\s*\{[^}]*border-radius:\s*24px/su);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/u);
 });

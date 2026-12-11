@@ -72,7 +72,7 @@ function PathGuide({ onDismiss }: { onDismiss: () => void }) {
   return (
     <section className="learning-guide" aria-labelledby="learning-guide-title">
       <div className="learning-guide__copy">
-        <span className="learning-guide__eyebrow">CÁCH DÙNG LỘ TRÌNH</span>
+        <span className="learning-guide__eyebrow">Cách dùng lộ trình</span>
         <p id="learning-guide-title">Đọc bài → chuẩn bị → tập trung → tự kiểm tra. Kết quả được lưu riêng trên thiết bị.</p>
       </div>
       <button className="learning-guide__dismiss" type="button" onClick={onDismiss}>Bỏ qua hướng dẫn</button>
@@ -148,7 +148,7 @@ export function LearningPathHome({
     <div className="learning-path-page">
       <header className="learning-path-hero">
         <div className="learning-path-hero__copy">
-          <span className="learning-path-kicker">VIỄN DU · LỘ TRÌNH HỌC</span>
+          <span className="learning-path-kicker">Viễn Du · lộ trình học</span>
           <h1>Chặng tiếp theo<span>.</span></h1>
           <p>Bài ngắn, tập trung, rồi tự kiểm tra.</p>
           <button className="learning-guide-toggle" type="button" onClick={onOpenGuide}>
@@ -179,7 +179,7 @@ export function LearningPathHome({
       <section className="learning-route-section" aria-labelledby="learning-route-title">
         <div className="learning-section-heading">
           <div>
-            <span className="learning-path-kicker">LỘ TRÌNH CỤ THỂ</span>
+            <span className="learning-path-kicker">Lộ trình cụ thể</span>
             <h2 id="learning-route-title">{course.title}</h2>
             <p className="learning-route__description">
               <span className="learning-route__description-full">{course.description} Nhóm bài thử nghiệm, không đại diện toàn bộ chương trình lớp học.</span>
@@ -205,7 +205,7 @@ export function LearningPathHome({
             const copySide = sweepStep % 2 === 0 ? "right" : "left";
             const label = status === "current" ? "Đang học" : status === "completed" ? "Đã hoàn thành" : status === "available" ? "Có thể bắt đầu" : "Chưa mở khóa";
             const actionLabel = status === "current" ? "Tiếp tục" : status === "available" ? "Bắt đầu" : label;
-            const statusLabel = status === "available" ? "BẮT ĐẦU" : label.toUpperCase();
+            const statusLabel = status === "available" ? "Bắt đầu" : label;
             return (
               <div className={`learning-route__row learning-route__row--step-${sweepStep} learning-route__row--copy-${copySide}`} key={lesson.id}>
                 {index === 0 && <aside className="learning-route__buddy-tip" aria-label="Gợi ý từ Người bạn học">
@@ -229,7 +229,7 @@ export function LearningPathHome({
                   </button>
                 </div>
                 <div className="learning-route__copy">
-                  <span className={`learning-route__status is-${status}`}>{milestone ? status === "locked" ? "CHƯA MỞ · VẬN DỤNG" : "ĐIỂM VẬN DỤNG" : statusLabel}</span>
+                  <span className={`learning-route__status is-${status}`}>{milestone ? status === "locked" ? "Chưa mở · vận dụng" : "Điểm vận dụng" : statusLabel}</span>
                   <h3>{lesson.title}</h3>
                   <p>{lesson.summary}</p>
                   <small>{lesson.minutes} phút nội dung{active ? " · Chặng đang mở" : status === "available" ? " · Chọn nút để xem bài" : ""}</small>
@@ -243,7 +243,7 @@ export function LearningPathHome({
 
       <section className="learning-suggestion" aria-labelledby="learning-suggestion-title">
         <div className="learning-suggestion__heading">
-          <span className="learning-path-kicker">GỢI Ý HỌC TẬP</span>
+          <span className="learning-path-kicker">Gợi ý học tập</span>
           <span className={`learning-evidence-tag ${difficulty.kind === "curated-default" ? "is-default" : ""}`}>
             {difficulty.kind === "curated-default" ? "Chưa cá nhân hóa" : `${difficulty.completedEvaluations} lần đánh giá`}
           </span>
@@ -265,7 +265,7 @@ export function LearningPathHome({
 
       <section className="learning-daily" aria-labelledby="learning-daily-title">
         <div className="learning-daily__heading">
-          <span className="learning-path-kicker">GHI NHẬN HÔM NAY</span>
+          <span className="learning-path-kicker">Ghi nhận hôm nay</span>
           <h2 id="learning-daily-title">Tiến độ từ các phiên đã lưu</h2>
           <p>Thời gian tập trung và bài tự kiểm tra được ghi riêng; phút học không dùng để suy ra mức độ thành thạo.</p>
         </div>
@@ -281,7 +281,7 @@ export function LearningPathHome({
 
       <section className="learning-shortcuts" aria-labelledby="learning-shortcuts-title">
         <div className="learning-section-heading">
-          <div><span className="learning-path-kicker">KHÔNG GIAN CỦA BẠN</span><h2 id="learning-shortcuts-title">Các mục khác</h2></div>
+          <div><span className="learning-path-kicker">Không gian của bạn</span><h2 id="learning-shortcuts-title">Các mục khác</h2></div>
         </div>
         <div className="learning-shortcuts__grid">
           <button type="button" onClick={() => onNavigate("journal")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h13v16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><strong>Nhật ký học tập</strong><small>Phiên và bài đã lưu riêng</small></span><svg className="learning-shortcut-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button>
@@ -313,7 +313,7 @@ export function LearningPathRetryNotice({
     <section className="learning-retry-notice" aria-labelledby="learning-retry-title">
       <LearningBuddy compact />
       <div>
-        <span className="learning-path-kicker">CHẶNG HỌC DỪNG SỚM</span>
+        <span className="learning-path-kicker">Chặng học dừng sớm</span>
         <h2 id="learning-retry-title">{lessonTitle} chưa hoàn thành</h2>
         <p>Thời lượng tập trung chưa đủ theo kế hoạch. Phiên này vẫn được lưu; hãy bắt đầu lại để mở bài tiếp theo.</p>
       </div>
@@ -378,12 +378,12 @@ export function LearningPathLessonDetail({
 
       <div className="learning-lesson-layout">
         <article className="learning-material">
-          <div className="learning-material__heading"><span className="learning-step">01</span><div><span className="learning-path-kicker">NỘI DUNG BÀI HỌC</span><h2>Đọc và nắm ý chính</h2></div></div>
+          <div className="learning-material__heading"><span className="learning-step">01</span><div><span className="learning-path-kicker">Nội dung bài học</span><h2>Đọc và nắm ý chính</h2></div></div>
           <p className="learning-material__text">{lesson.content}</p>
           <p className="learning-material__source">Bài học có sẵn trên thiết bị; không cần kết nối mạng.</p>
         </article>
         <aside className="learning-prepare">
-          <div className="learning-prepare__heading"><span className="learning-step">02</span><div><span className="learning-path-kicker">CHUẨN BỊ</span><h2>Mục tiêu và thời lượng</h2></div></div>
+          <div className="learning-prepare__heading"><span className="learning-step">02</span><div><span className="learning-path-kicker">Chuẩn bị</span><h2>Mục tiêu và thời lượng</h2></div></div>
           <p>Chặng này sẽ đi qua vé học và bộ đếm giờ hiện có. Bạn có thể thêm ghi chú hoặc tài liệu ở bước chuẩn bị.</p>
           <label htmlFor="lesson-duration">Thời lượng tập trung</label>
           <div className="learning-duration-choice"><strong>{selectedMinutes} phút</strong><span>{override === undefined ? "Gợi ý" : "Bạn đã điều chỉnh"}</span></div>
@@ -502,7 +502,7 @@ export function CuratedEvaluation({ lesson, conceptId, savedAnswers, onSubmit }:
   return (
     <section className="curated-evaluation" aria-labelledby="curated-evaluation-title">
       <div className="curated-evaluation__header">
-        <div><span className="learning-path-kicker">04 · TỰ KIỂM TRA</span><h2 id="curated-evaluation-title">{readOnly ? "Kết quả bài học" : "Bạn nhớ được những gì?"}</h2></div>
+        <div><span className="learning-path-kicker">04 · Tự kiểm tra</span><h2 id="curated-evaluation-title">{readOnly ? "Kết quả bài học" : "Bạn nhớ được những gì?"}</h2></div>
         {answers && <strong className="curated-evaluation__score">{score}/{answers.length}</strong>}
       </div>
       {!readOnly && !submitted && <p>Chọn một đáp án cho mỗi câu. Khi gửi bài, bạn sẽ thấy đáp án đúng và phần giải thích.</p>}
@@ -569,7 +569,7 @@ export function CuratedEvaluationReceipt({
   return (
     <section className="curated-receipt" aria-labelledby={`curated-receipt-${evaluation.sessionId}`}>
       <div className="curated-receipt__heading">
-        <div><span className="learning-path-kicker">BÀI TỰ KIỂM TRA · LƯU RIÊNG</span><h2 id={`curated-receipt-${evaluation.sessionId}`}>{evaluation.lessonTitle ?? "Kết quả bài học"}</h2></div>
+        <div><span className="learning-path-kicker">Bài tự kiểm tra · lưu riêng</span><h2 id={`curated-receipt-${evaluation.sessionId}`}>{evaluation.lessonTitle ?? "Kết quả bài học"}</h2></div>
         <strong className="curated-receipt__score">{evaluation.score}/{evaluation.total}</strong>
       </div>
       {saved.length ? (

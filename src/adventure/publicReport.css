@@ -48,9 +48,9 @@
 .public-report__eyebrow {
   margin: 0 0 5px;
   color: var(--primary-text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: 0;
 }
 
 .public-report__header h1,

@@ -22,7 +22,7 @@ function HomeTripFormView({ draftRef, topics, hasActiveTrip, onPrepare, onDraftC
 
   return (
     <section className="ticket-card">
-      <div className="eyebrow">CHUYẾN ĐI TIẾP THEO</div>
+      <div className="eyebrow">Chuyến đi tiếp theo</div>
       <h2>
         Mang mục tiêu nhỏ,
         <br />
@@ -33,7 +33,7 @@ function HomeTripFormView({ draftRef, topics, hasActiveTrip, onPrepare, onDraftC
       </p>
       <div className="ticket-divider" />
       <label className="field-label" htmlFor="quick-goal">
-        HÔM NAY BẠN MUỐN HỌC GÌ?
+        Hôm nay bạn muốn học gì?
       </label>
       <textarea
         id="quick-goal"
@@ -44,7 +44,7 @@ function HomeTripFormView({ draftRef, topics, hasActiveTrip, onPrepare, onDraftC
         rows={3}
       />
       <div className="quick-topic-field">
-        <label className="field-label" htmlFor="quick-topic">CHỦ ĐỀ HỌC TẬP</label>
+        <label className="field-label" htmlFor="quick-topic">Chủ đề học tập</label>
         <select
           id="quick-topic"
           value={draft.topic}

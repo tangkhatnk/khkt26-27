@@ -88,7 +88,7 @@ export function ProfilePanel({ account, connectionLabel, journey, stats, admin, 
 
   return <div className="profile-panel">
     <header className="profile-page-heading">
-      <p className="profile-eyebrow">BẠN LỮ HÀNH</p>
+      <p className="profile-eyebrow">Bạn lữ hành</p>
       <h1>{account ? `Xin chào, ${account.name}` : "Giữ hành trình bên mình"}</h1>
       <p>{account
         ? "Hồ sơ, tiến độ và những chặng học gần đây của bạn."
@@ -100,7 +100,7 @@ export function ProfilePanel({ account, connectionLabel, journey, stats, admin, 
         {(account?.name.trim().slice(0, 1) || "B").toLocaleUpperCase("vi-VN")}
       </div>
       <div className="profile-identity-copy">
-        <p className="profile-card-kicker">{account ? "TÀI KHOẢN VIỄN DU" : "HÀNH TRÌNH TRÊN THIẾT BỊ NÀY"}</p>
+        <p className="profile-card-kicker">{account ? "Tài khoản Viễn Du" : "Hành trình trên thiết bị này"}</p>
           <h2>{account?.name ?? "Bạn lữ hành trên thiết bị này"}</h2>
         <p>{account?.email ?? "Dữ liệu đang được lưu trên thiết bị này."}</p>
         {connectionLabel && <span className="profile-connection-label">{connectionLabel}</span>}
@@ -128,7 +128,7 @@ export function ProfilePanel({ account, connectionLabel, journey, stats, admin, 
 
     <section className={`profile-panel-card profile-admin-card profile-admin-${admin.state}`} aria-labelledby="profile-admin-title">
       <div className="profile-admin-copy">
-        <p className="profile-card-kicker">CÔNG CỤ NỘI BỘ</p>
+        <p className="profile-card-kicker">Công cụ nội bộ</p>
         <h2 id="profile-admin-title">Khu vực quản trị</h2>
         <p role="status" aria-live="polite">{adminDescriptions[admin.state]}</p>
       </div>
@@ -145,7 +145,7 @@ export function ProfilePanel({ account, connectionLabel, journey, stats, admin, 
       <section className="profile-panel-card profile-journey-card" aria-labelledby="profile-journey-title">
         <div className="profile-section-heading">
           <div>
-            <p className="profile-card-kicker">TIẾN ĐỘ CỦA RIÊNG BẠN</p>
+            <p className="profile-card-kicker">Tiến độ của riêng bạn</p>
             <h2 id="profile-journey-title">Hành trình cá nhân</h2>
           </div>
           <span className="profile-card-icon" aria-hidden="true"><RouteIcon /></span>
@@ -162,7 +162,7 @@ export function ProfilePanel({ account, connectionLabel, journey, stats, admin, 
       <section className="profile-panel-card profile-study-stats" aria-labelledby="profile-stats-title">
         <div className="profile-section-heading">
           <div>
-            <p className="profile-card-kicker">MỖI PHÚT ĐỀU CÓ Ý NGHĨA</p>
+            <p className="profile-card-kicker">Mỗi phút đều có ý nghĩa</p>
             <h2 id="profile-stats-title">Nhịp học tập</h2>
           </div>
           <span className="profile-card-icon" aria-hidden="true"><ClockIcon /></span>
@@ -186,7 +186,7 @@ export function ProfilePanel({ account, connectionLabel, journey, stats, admin, 
     <section className="profile-panel-card profile-recent-card" aria-labelledby="profile-recent-title">
       <div className="profile-section-heading profile-recent-heading">
         <div>
-          <p className="profile-card-kicker">GHI DẤU NHỮNG NỖ LỰC GẦN ĐÂY</p>
+          <p className="profile-card-kicker">Ghi dấu những nỗ lực gần đây</p>
           <h2 id="profile-recent-title">Học gần đây</h2>
         </div>
         <span className="profile-recent-count">{recentStudies.length} phiên</span>
@@ -210,7 +210,7 @@ export function ProfilePanel({ account, connectionLabel, journey, stats, admin, 
 
     {account && <section className="profile-panel-card profile-account-actions" aria-label="Thao tác tài khoản">
       <div className="profile-account-actions-copy">
-        <p className="profile-card-kicker">DỮ LIỆU CỦA BẠN</p>
+        <p className="profile-card-kicker">Dữ liệu của bạn</p>
         <h2>Giữ mọi thứ đồng bộ</h2>
         <p>Tiến độ tài khoản và tiến độ khách được lưu riêng, không tự cộng lại hai lần.</p>
       </div>
