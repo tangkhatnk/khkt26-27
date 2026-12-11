@@ -61,3 +61,10 @@ Người duy trì quyết định một buổi học lại là một chuyến t�
 - Chữ vẽ bên trong hình minh họa (cảnh tàu, bản đồ, đồng hồ lật, đường lộ trình học) giữ cỡ riêng, vì nó nằm trong khung kích thước cố định.
 - Trên trang Lộ trình, tên ga là chữ lớn nhất (28–56px). Tiêu đề mục tiêu bên dưới dùng 21–28px.
 - Trên điện thoại, topbar bớt lề và khoảng cách giữa các nút để tên trang dài như "Lịch sử phiên học" không bị cắt.
+
+## Thư viện, nhật ký, lịch sử
+
+- Ba trang dùng cùng một cấp tiêu đề `h1` và cùng cỡ chữ với các trang khác. Trước đây thư viện và nhật ký chỉ có `h2`, nên trang không có tiêu đề chính.
+- Trang lịch sử có tên "Lịch sử phiên học", khớp với mục trên menu.
+- Trang đôi của nhật ký không còn khung bao ngoài. Hai trang giấy cùng đường gáy vẫn đủ để nhận ra một cuốn sổ.
+- Nhật ký dùng màu trung tính cho viền trang, đường kẻ và nhãn nhỏ. Màu hổ phách chỉ còn ở những tín hiệu có nghĩa, như "Cần xem lại" trong thư viện và "Đã sửa" trong lịch sử.
