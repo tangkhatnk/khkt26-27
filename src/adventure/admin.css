@@ -225,3 +225,7 @@
   .admin-account-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-audit-heading { flex-direction: column; gap: 4px; }
 }
+
+/* Shown before access is confirmed: a page heading, not a card. */
+.admin-gate { display: grid; justify-items: start; gap: 12px; max-width: 620px; }
+.admin-gate p { color: var(--text-muted); font-size: var(--text-sm); line-height: 1.55; }
