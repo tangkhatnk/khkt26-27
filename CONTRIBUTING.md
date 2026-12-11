@@ -7,6 +7,7 @@ Thanks for helping. This guide covers the essentials. [AGENTS.md](AGENTS.md) hol
 - For a bug, a feature, or anything that touches authentication, privacy, the API contract, or the database schema, open or find an issue first. Use the issue templates.
 - Small documentation fixes and test-only changes can go straight to a pull request.
 - Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+- Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Set up
 
