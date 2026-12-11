@@ -41,6 +41,9 @@ Người duy trì quyết định một buổi học lại là một chuyến t�
 - Dải ẩn trong lúc hướng dẫn lần đầu và khi đang có phiên học.
 - Dưới 900px cảnh xếp trên phần chữ, chiều cao cảnh bị giới hạn để mục tiêu vẫn gần màn đầu.
 
-## Các phần sau
+## Cập ga khi xong
 
-Cập ga khi xong được thêm trong PR kế tiếp và sẽ cập nhật tài liệu này.
+- Màn kết thúc mở đầu bằng cảnh tàu vào ga, đặt ngay dưới tiêu đề và trên các khối kết quả. Thứ tự các khối kết quả, quiz và nhật ký không đổi.
+- Phiên hoàn thành: tàu dừng ở ga cuối, chú thích "Đã đến ga cuối của chuyến học."
+- Phiên dừng sớm: tàu dừng ở điểm dừng, chú thích "Chuyến học dừng trước ga cuối." Câu này chỉ nêu sự việc, không trách người học.
+- Cảnh đứng yên, không có nút phóng to. Chiều cao cảnh bị giới hạn để kết quả vẫn nằm gần màn đầu.
