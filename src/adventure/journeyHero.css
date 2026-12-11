@@ -1,0 +1,146 @@
+.journey-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 1px solid var(--rail-line);
+  border-radius: var(--radius-lg);
+}
+
+.journey-hero__scene {
+  min-width: 0;
+}
+
+/* The parked scene is a backdrop here: no frame, no zoom, no caption. */
+.journey-hero__scene .travel-scene {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.journey-hero__scene .travel-toolbar,
+.journey-hero__scene .travel-caption {
+  display: none;
+}
+
+.journey-hero__scene .travel-scene .travel-world {
+  height: 100%;
+  min-height: 180px;
+}
+
+@media (max-width: 899px) {
+  .journey-hero__scene .travel-scene .travel-world {
+    aspect-ratio: auto;
+    height: clamp(140px, 26vw, 200px);
+    min-height: 0;
+  }
+}
+
+.journey-hero__body {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.journey-hero__where {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.journey-hero h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 750;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.journey-hero__story {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* The five stops as one rail; only passed and current stops are lit. */
+.journey-hero__line {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  background: linear-gradient(var(--rail-line), var(--rail-line)) center / 100% 2px no-repeat;
+}
+
+.journey-hero__line li {
+  justify-self: center;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--rail-line);
+  border-radius: 50%;
+  background: var(--rail-bg);
+}
+
+.journey-hero__line li:first-child { justify-self: start; }
+.journey-hero__line li:last-child { justify-self: end; }
+
+.journey-hero__line .is-passed {
+  border-color: var(--primary-text);
+  background: var(--primary-text);
+}
+
+.journey-hero__line .is-current {
+  width: 14px;
+  height: 14px;
+  margin-block: -2px;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.journey-hero__meter {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--rail-line);
+}
+
+.journey-hero__meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 400ms ease;
+}
+
+.journey-hero__next {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.journey-hero__next strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 900px) {
+  .journey-hero {
+    grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  }
+
+  .journey-hero__body {
+    padding: 28px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-hero__meter span { transition: none; }
+}

@@ -15,7 +15,7 @@ function between(source, start, end) {
 }
 
 test("focus shows the train scene behind the clock without the legacy capitalised labels", () => {
-  const focus = between(adventureApp, "{view === \"focus\"", "{view === \"map\"") + focusView;
+  const focus = between(adventureApp.replace(/\r\n?/gu, "\n"), "{view === \"focus\" &&\n", "{view === \"map\"") + focusView;
   assert.match(focus, /<FocusSessionView\b/u);
   assert.match(focusView, /scene=\{<JourneyView\b/u);
   assert.doesNotMatch(focus, /<TopDownScene\b|CHUYẾN CÁ NHÂN|Mã chuyến|KINH NGHIỆM TOA|CHUYẾN ĐI/u);
