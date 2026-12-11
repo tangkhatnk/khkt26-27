@@ -68,3 +68,8 @@ Người duy trì quyết định một buổi học lại là một chuyến t�
 - Trang lịch sử có tên "Lịch sử phiên học", khớp với mục trên menu.
 - Trang đôi của nhật ký không còn khung bao ngoài. Hai trang giấy cùng đường gáy vẫn đủ để nhận ra một cuốn sổ.
 - Nhật ký dùng màu trung tính cho viền trang, đường kẻ và nhãn nhỏ. Màu hổ phách chỉ còn ở những tín hiệu có nghĩa, như "Cần xem lại" trong thư viện và "Đã sửa" trong lịch sử.
+
+## Báo cáo, tài khoản, quản trị
+
+- Trang báo cáo và trang tài khoản đã dùng tiêu đề `h1` chung và phụ đề `--text-sm`, nên giữ nguyên.
+- Lời nhắc ở trang quản trị khi chưa có quyền giờ là một tiêu đề trang (`h1` "Khu vực quản trị", lời giải thích, nút) đặt thẳng trên nền trang, không còn là thẻ. Tiêu đề vẫn nhận focus khi trang mở.

@@ -4260,8 +4260,8 @@ function AdventureWorkspace() {
               {view === "report" && <PublicReport />}
               {view === "admin" && (adminAccess.allowed
                 ? <AdminPanel onClose={() => go("station")} onAccessDenied={adminAccess.refresh} currentUserId={user?.id} />
-                : <section className="panel">
-                  <h2 ref={adminNoticeHeading} tabIndex={-1}>Khu vực quản trị</h2>
+                : <section className="admin-gate">
+                  <h1 ref={adminNoticeHeading} tabIndex={-1}>Khu vực quản trị</h1>
                   <p>{adminAccess.checking ? "Đang kiểm tra quyền truy cập…" : !user || needsLogin
                     ? "Đăng nhập bằng tài khoản quản trị để xem báo cáo."
                     : !online || authOffline ? "Kết nối lại máy chủ để mở báo cáo quản trị."
