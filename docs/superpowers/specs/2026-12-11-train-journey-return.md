@@ -47,3 +47,9 @@ Người duy trì quyết định một buổi học lại là một chuyến t�
 - Phiên hoàn thành: tàu dừng ở ga cuối, chú thích "Đã đến ga cuối của chuyến học."
 - Phiên dừng sớm: tàu dừng ở điểm dừng, chú thích "Chuyến học dừng trước ga cuối." Câu này chỉ nêu sự việc, không trách người học.
 - Cảnh đứng yên, không có nút phóng to. Chiều cao cảnh bị giới hạn để kết quả vẫn nằm gần màn đầu.
+
+## Khung app
+
+- Topbar dùng chrome đêm giống sidebar ở cả hai chế độ. Vùng nội dung vẫn theo chế độ đang chọn.
+- Ở các trang chưa nêu tên ga (thư viện, nhật ký, lịch sử, báo cáo, toa tàu, kết thúc, tài khoản), topbar có một nút ghi tên ga hiện tại và mở Bản đồ. Trên điện thoại nút chỉ còn biểu tượng, có tên truy cập đầy đủ.
+- Nút này ẩn ở Lộ trình, Chuẩn bị và Bản đồ vì các trang đó đã ghi tên ga, và ẩn trong lúc hướng dẫn lần đầu.
