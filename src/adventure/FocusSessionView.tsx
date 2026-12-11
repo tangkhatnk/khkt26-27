@@ -1,18 +1,22 @@
-import type { RefObject } from "react";
+import type { ComponentProps, RefObject } from "react";
 import type { StudyExercisePreparationResponse } from "@/services/studyExercisesApi";
 import { clock } from "./adventureFormat";
 import { FocusFullscreenRecovery } from "./FocusFullscreenRecovery";
+import { JourneyView } from "./JourneyView";
 import { MaterialSourceReader } from "./MaterialSourceReader";
 import { QuietFocusCanvas } from "./QuietFocusCanvas";
 import { StudyExerciseQuestionViewer } from "./StudyExercisePreparation";
 import { FocusStudyCompanion } from "./StudySessionPresentation";
 import { ThemeToggle } from "./theme";
 import { useStudyFullscreen } from "./useStudyFullscreen";
-import { breakStatus, elapsedSeconds, focused, studyStageStatus, totalDuration, type ActiveTrip } from "./focus";
+import { breakStatus, elapsedSeconds, focused, studyStageStatus, totalDuration, tripSceneTiming, type ActiveTrip } from "./focus";
 
 // Presentation only: the parent owns the session clock and passes the derived values in.
 export function FocusSessionView({
   active,
+  journey,
+  carriages,
+  ownId,
   rest,
   studyStage,
   displayAt,
@@ -31,6 +35,9 @@ export function FocusSessionView({
   setConfirm,
 }: {
   active: ActiveTrip;
+  journey: ComponentProps<typeof JourneyView>["journey"];
+  carriages: ComponentProps<typeof JourneyView>["carriages"];
+  ownId: string;
   rest: ReturnType<typeof breakStatus>;
   studyStage: ReturnType<typeof studyStageStatus>;
   displayAt: number;
@@ -74,6 +81,22 @@ export function FocusSessionView({
             clockSeconds={rest ? rest.remainingSeconds : studyStage?.remainingSeconds ?? active.target - elapsedSeconds(active, displayAt)}
             clockLabel={rest ? "Giải lao còn lại" : "Lượt học còn lại"}
             motionAllowed={active.state === "focus" || active.state === "reconnecting"}
+            scene={<JourneyView
+              journey={journey}
+              carriages={carriages}
+              ownId={ownId}
+              fog={active.state === "away" && !rest}
+              draftSeconds={active.groupId ? 0 : focused(active)}
+              targetSeconds={active.target}
+              focusState={rest ? "break" : active.state}
+              restStop={rest ? { index: rest.index, count: rest.count } : null}
+              upcomingRestStop={!rest && studyStage && active.breakPlan && studyStage.index < active.breakPlan.count
+                ? { index: studyStage.index + 1, count: active.breakPlan.count, remainingSeconds: Math.max(0, (studyStage.endsAt - displayAt) / 1000) }
+                : null}
+              sessionTiming={tripSceneTiming(active, displayAt)}
+              motionAllowed={active.state === "focus" || active.state === "reconnecting"}
+              reconnect={active.reconnect}
+            />}
             status={
               <>
                 {active.state === "away" && <p className="focus-away-status" role="status">

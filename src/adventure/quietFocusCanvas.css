@@ -89,6 +89,96 @@
   overflow-wrap: anywhere;
 }
 
+/* Train scene variant: the scene is the stage, the session sits on a night panel. */
+.quiet-focus-canvas--scene {
+  /* Keep the 900:420 scene inside one screen height on wide displays. */
+  width: min(100%, calc((100dvh - 11rem) * 900 / 420));
+  max-width: none;
+}
+
+.quiet-focus-canvas__stage {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.quiet-focus-canvas__scene {
+  min-width: 0;
+  background: none;
+}
+
+.quiet-focus-canvas--scene .quiet-focus-canvas__panel {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 1rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--rail-line);
+  border-radius: var(--radius-lg);
+  text-align: start;
+}
+
+.quiet-focus-canvas--scene .quiet-focus-canvas__panel .quiet-focus-canvas__intro,
+.quiet-focus-canvas--scene .quiet-focus-canvas__panel .quiet-focus-canvas__status {
+  justify-items: start;
+  text-align: start;
+}
+
+.quiet-focus-canvas--scene .quiet-focus-canvas__panel :is(.focus-phase-label, .focus-next, .focus-plan-total) {
+  margin: 0;
+  text-align: start;
+}
+
+.quiet-focus-canvas--scene .quiet-focus-canvas__panel .flip-clock {
+  justify-content: flex-start;
+}
+
+.quiet-focus-canvas--scene .quiet-focus-canvas__panel .quiet-focus-canvas__goal {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+.adventure .quiet-focus-canvas--scene .quiet-focus-canvas__panel .quiet-focus-canvas__clock {
+  width: 100%;
+  justify-items: start;
+  justify-self: stretch;
+}
+
+.quiet-focus-canvas--scene .quiet-focus-canvas__panel .flip-clock-readout {
+  font-size: clamp(2rem, min(20cqi, 12vh), 5.5rem);
+}
+
+.quiet-focus-canvas--scene .quiet-focus-canvas__panel .quiet-focus-canvas__essentials .focus-controls {
+  justify-content: flex-start;
+}
+
+@media (min-width: 1200px) {
+  .quiet-focus-canvas--scene .quiet-focus-canvas__stage {
+    grid-template-areas: "stage";
+  }
+
+  .quiet-focus-canvas--scene .quiet-focus-canvas__scene,
+  .quiet-focus-canvas--scene .quiet-focus-canvas__panel {
+    grid-area: stage;
+  }
+
+  .quiet-focus-canvas--scene .quiet-focus-canvas__panel {
+    width: min(25rem, 40%);
+    align-self: end;
+    justify-self: start;
+    margin: 0 0 1.25rem 1.25rem;
+    /* The scene's world layers are positioned; lift the panel above them. */
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 18px 40px -16px var(--shadow);
+  }
+
+  /* The panel covers the caption corner; its status already says what the caption says. */
+  .quiet-focus-canvas--scene .quiet-focus-canvas__scene .travel-caption {
+    visibility: hidden;
+  }
+}
+
 @media (max-width: 600px) {
   .quiet-focus-canvas {
     gap: 1.25rem;

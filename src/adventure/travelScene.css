@@ -105,3 +105,20 @@ html[data-theme="dark"] .adventure .travel-world { --scene-ground: #52694d; }
     transition: none !important;
   }
 }
+
+/* Mist over the line while the learner is away; it thins as they reconnect. */
+.travel-scene .travel-fog {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 62% 58% at 46% 52%, #e8f0f259, #dfe8ece6 78%);
+  transition: opacity 1s linear;
+}
+
+html[data-theme="dark"] .travel-scene .travel-fog {
+  background: radial-gradient(ellipse 62% 58% at 46% 52%, #9fb2c04d, #7f93a3e0 78%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .travel-scene .travel-fog { transition: none; }
+}

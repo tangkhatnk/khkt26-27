@@ -117,6 +117,8 @@ Hợp đồng nghỉ tính năng: các mutation tạo/ghép toa, tạo nhóm/chu
 
 ## Đồng hồ tập trung
 
+> Đã thay bằng `2026-12-11-train-journey-return.md` (#105): cảnh tàu quay lại làm nền chính của màn tập trung.
+
 Lấy ảnh 5 làm định hướng: nền phẳng yên tĩnh, hai ô phút/giây lớn ở trung tâm và mục tiêu ngắn phía trên. Không giữ các lớp khung, mã phiên, lời động viên, mascot và thẻ tiến độ luôn hiện như ảnh 4/6.
 
 - Hiển thị trạng thái học/nghỉ/rời phiên hoặc kết nối khi có ý nghĩa; không dùng phần trăm lớn và nội dung lặp lại để lấp màn hình.

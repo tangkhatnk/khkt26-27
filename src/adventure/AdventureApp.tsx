@@ -4151,6 +4151,11 @@ function AdventureWorkspace() {
                 (active ? (
                   <FocusSessionView
                     active={active}
+                    journey={active.groupId && group?.id === active.groupId ? group.journey : personalJourney}
+                    carriages={active.groupId && group?.id === active.groupId
+                      ? group.members
+                      : [{ id: owner, name: carriage?.name ?? "Toa Mây", color: carriage?.color ?? "#398575" }]}
+                    ownId={owner}
                     rest={rest}
                     studyStage={studyStage}
                     displayAt={displayAt}

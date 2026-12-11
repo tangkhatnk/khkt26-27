@@ -535,6 +535,7 @@ export function TopDownScene({
           </g>
         </g>
       </svg>
+        {fogStrength > 0 && <div className="travel-fog" aria-hidden="true" style={{ opacity: Math.min(1, fogStrength) }} />}
       </div>
       <div className="travel-caption">
         <span>{chosen?.name} · {carriages.length} toa</span>

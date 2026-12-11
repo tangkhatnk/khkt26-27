@@ -515,3 +515,19 @@ test("journey view forwards total session timing to the active scene", () => {
   assert.match(markup, /data-session-study-elapsed="90"/u);
   assert.match(markup, /data-world-distance="1500"/u);
 });
+
+test("away focus covers the running scene in mist that thins while reconnecting", () => {
+  const props = {
+    journey: undefined,
+    carriages: [{ id: "guest", name: "Toa Mây", color: "#398575" }],
+    ownId: "guest",
+  };
+  const away = renderToStaticMarkup(React.createElement(JourneyView, { ...props, focusState: "away", fog: true }));
+  const reconnecting = renderToStaticMarkup(React.createElement(JourneyView, { ...props, focusState: "reconnecting", reconnect: 60 }));
+  const focused = renderToStaticMarkup(React.createElement(JourneyView, { ...props, focusState: "focus" }));
+
+  assert.match(away, /<div class="travel-fog" aria-hidden="true" style="opacity:1"><\/div>/u);
+  assert.match(away, /Toa đang chờ bạn quay lại/u);
+  assert.match(reconnecting, /class="travel-fog"[^>]*style="opacity:0\.5"/u);
+  assert.doesNotMatch(focused, /travel-fog/u);
+});

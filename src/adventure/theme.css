@@ -118,6 +118,32 @@
   --rail-line: #263a5e;
 }
 
+/*
+ * Journey surfaces (the train scene's panels, the ticket, the arrival) are
+ * night chrome in both themes. Remapping the roles keeps every component
+ * inside readable without per-component overrides.
+ */
+.night-surface {
+  color-scheme: dark;
+  --surface: var(--rail-surface);
+  --surface-raised: var(--rail-surface);
+  --surface-inset: var(--rail-bg);
+  --line: var(--rail-line);
+  --line-strong: #4a6491;
+  --text: var(--rail-text);
+  --text-muted: var(--rail-muted);
+  --text-subtle: var(--rail-muted);
+  --primary-soft: #1f3a66;
+  --primary-text: #9ebcf0;
+  --accent-text: #f5c164;
+  --focus: var(--accent);
+  --muted: var(--rail-muted);
+  --ink: var(--rail-text);
+  --border: var(--rail-line);
+  background: var(--rail-bg);
+  color: var(--rail-text);
+}
+
 html,
 body,
 #root {

@@ -739,6 +739,27 @@ test("active focus uses the quiet canvas without moving the session controls or 
   assert.doesNotMatch(focus, /<FlipClock/u);
 });
 
+test("active focus draws the train scene from the session clock without owning time", async () => {
+  const app = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/AdventureApp.tsx"), "utf8"));
+  const focusView = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/FocusSessionView.tsx"), "utf8"));
+  const sceneStart = focusView.indexOf("scene={<JourneyView");
+  const scene = focusView.slice(sceneStart, focusView.indexOf("/>}", sceneStart));
+  const call = app.slice(app.indexOf("<FocusSessionView"), app.indexOf("/>", app.indexOf("<FocusSessionView")));
+
+  assert.notEqual(sceneStart, -1);
+  assert.match(scene, /fog=\{active\.state === "away" && !rest\}/u);
+  assert.match(scene, /draftSeconds=\{active\.groupId \? 0 : focused\(active\)\}/u);
+  assert.match(scene, /focusState=\{rest \? "break" : active\.state\}/u);
+  assert.match(scene, /restStop=\{rest \? \{ index: rest\.index, count: rest\.count \} : null\}/u);
+  assert.match(scene, /upcomingRestStop=\{!rest && studyStage && active\.breakPlan && studyStage\.index < active\.breakPlan\.count/u);
+  assert.match(scene, /sessionTiming=\{tripSceneTiming\(active, displayAt\)\}/u);
+  assert.match(scene, /motionAllowed=\{active\.state === "focus" \|\| active\.state === "reconnecting"\}/u);
+  assert.match(scene, /reconnect=\{active\.reconnect\}/u);
+  // Retired groups only replay legacy sessions; a personal session shows the learner's own carriage.
+  assert.match(call, /journey=\{active\.groupId && group\?\.id === active\.groupId \? group\.journey : personalJourney\}/u);
+  assert.match(call, /\[\{ id: owner, name: carriage\?\.name \?\? "Toa Mây", color: carriage\?\.color \?\? "#398575" \}\]/u);
+});
+
 test("retired group setup is not rendered while active group sessions retain their existing status", async () => {
   const app = normalizedApp(await readFile(resolve(projectRoot, "src/adventure/AdventureApp.tsx"), "utf8"));
   const workspaceStart = app.indexOf("(view === \"station\" || view === \"ticket\") && (");

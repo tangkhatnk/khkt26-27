@@ -14,10 +14,11 @@ function between(source, start, end) {
   return source.slice(startIndex, endIndex);
 }
 
-test("focus uses a quiet companion and progress display without the legacy journey scene", () => {
+test("focus shows the train scene behind the clock without the legacy capitalised labels", () => {
   const focus = between(adventureApp, "{view === \"focus\"", "{view === \"map\"") + focusView;
   assert.match(focus, /<FocusSessionView\b/u);
-  assert.doesNotMatch(focus, /<JourneyView\b|<TopDownScene\b|CHUYẾN CÁ NHÂN|Mã chuyến|KINH NGHIỆM TOA|CHUYẾN ĐI/u);
+  assert.match(focusView, /scene=\{<JourneyView\b/u);
+  assert.doesNotMatch(focus, /<TopDownScene\b|CHUYẾN CÁ NHÂN|Mã chuyến|KINH NGHIỆM TOA|CHUYẾN ĐI/u);
   assert.match(focus, /FocusStudyCompanion/u);
 });
 

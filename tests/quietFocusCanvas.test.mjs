@@ -86,3 +86,26 @@ test("quiet focus passes the 240-minute clock and its label and motion preferenc
   assert.equal(digits, "24000");
   assert.match(markup, /class="flip-clock-separator" aria-hidden="true">:<\/span>/u);
 });
+
+test("a scene puts the session on a night panel over the scene and keeps the controls before the disclosures", () => {
+  const markup = renderCanvas({
+    scene: React.createElement("div", { className: "test-scene" }, "Cảnh tàu"),
+    materials: React.createElement("p", null, "Tài liệu về quang hợp"),
+  });
+
+  assert.match(markup, /class="quiet-focus-canvas quiet-focus-canvas--scene"/u);
+  assert.match(markup, /<div class="quiet-focus-canvas__scene night-surface"><div class="test-scene">Cảnh tàu<\/div><\/div>/u);
+  const panelStart = markup.indexOf('class="quiet-focus-canvas__panel night-surface"');
+  assert.notEqual(panelStart, -1);
+  assert.ok(markup.indexOf("Cảnh tàu") < panelStart);
+  for (const piece of ["<h1", 'role="timer"', "Kết thúc phiên"]) {
+    assert.ok(markup.indexOf(piece) > panelStart, `${piece} sits on the panel`);
+  }
+  assert.ok(markup.indexOf("Kết thúc phiên") < markup.indexOf("<details"));
+});
+
+test("without a scene the canvas keeps the single quiet layout", () => {
+  const markup = renderCanvas();
+
+  assert.doesNotMatch(markup, /quiet-focus-canvas--scene|quiet-focus-canvas__panel|quiet-focus-canvas__scene/u);
+});
