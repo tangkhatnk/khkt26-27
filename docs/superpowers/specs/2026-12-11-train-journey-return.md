@@ -53,3 +53,11 @@ Người duy trì quyết định một buổi học lại là một chuyến t�
 - Topbar dùng chrome đêm giống sidebar ở cả hai chế độ. Vùng nội dung vẫn theo chế độ đang chọn.
 - Ở các trang chưa nêu tên ga (thư viện, nhật ký, lịch sử, báo cáo, toa tàu, kết thúc, tài khoản), topbar có một nút ghi tên ga hiện tại và mở Bản đồ. Trên điện thoại nút chỉ còn biểu tượng, có tên truy cập đầy đủ.
 - Nút này ẩn ở Lộ trình, Chuẩn bị và Bản đồ vì các trang đó đã ghi tên ga, và ẩn trong lúc hướng dẫn lần đầu.
+
+## Thang chữ
+
+- Bảy bậc trong `theme.css`: `--text-xs` 13px, `--text-sm` 15px, `--text-md` 17px, `--text-lg` 21px, `--text-xl` 28px, `--text-2xl` 40px, `--text-3xl` 56px, mỗi bậc lớn hơn khoảng 1,25 lần.
+- Chữ mang nội dung không nhỏ hơn 13px. Các chú thích trước đây 8–12px giờ dùng `--text-xs`.
+- Chữ vẽ bên trong hình minh họa (cảnh tàu, bản đồ, đồng hồ lật, đường lộ trình học) giữ cỡ riêng, vì nó nằm trong khung kích thước cố định.
+- Trên trang Lộ trình, tên ga là chữ lớn nhất (28–56px). Tiêu đề mục tiêu bên dưới dùng 21–28px.
+- Trên điện thoại, topbar bớt lề và khoảng cách giữa các nút để tên trang dài như "Lịch sử phiên học" không bị cắt.
