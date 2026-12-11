@@ -1,0 +1,24 @@
+# Đưa cơ chế tàu hoả trở lại luồng học
+
+Ngày: 2026-12-11. Liên quan: #105.
+
+Người duy trì quyết định một buổi học lại là một chuyến tàu: vé trước khi khởi hành, tàu chạy trong lúc học, cập ga khi xong, và trang chính mở đầu bằng ga hiện tại. Tài liệu này **thay mục "Đồng hồ tập trung" và các dòng ảnh 4, 5, 6** của `2026-11-05-goal-first-learning-design.md`. Các phần khác của spec đó (mục tiêu trước, không gian học thống nhất, composer bên trái, không có trang chuẩn bị riêng) giữ nguyên.
+
+## Màn tập trung
+
+- Cảnh tàu (`JourneyView` → `TopDownScene`) là sân khấu chính. Mục tiêu, trạng thái, đồng hồ và các điều khiển nằm trên một tấm nền đêm đặc.
+- Từ 1200px: tấm nền đặt đè góc dưới trái của cảnh. Dưới 1200px: cảnh ở trên, tấm nền xếp bên dưới.
+- Cảnh và tấm nền dùng chrome đêm (`.night-surface`) ở cả hai chế độ sáng/tối. Phần tài liệu và chi tiết phiên bên dưới theo chế độ đang chọn.
+- Rời phiên: tàu dừng, sương phủ lên cảnh. Khi quay lại, sương mỏng dần theo thời gian kết nối lại.
+- Nghỉ theo lịch: tàu dừng ở trạm nghỉ. Trạm nghỉ sắp tới và ga cuối xuất hiện theo đồng hồ phiên.
+- Cảnh chỉ đọc đồng hồ của phiên. Đồng hồ thực, nghỉ, tính xao nhãng, khôi phục và lưu phiên không đổi.
+- Giữ các ràng buộc cũ:
+  - 240:00 không tràn ở 390px.
+  - Mọi điều khiển thao tác được bằng bàn phím.
+  - Tôn trọng `prefers-reduced-motion`: cảnh đứng yên, sương không chuyển tiếp.
+  - Tài liệu mở được mà không che hành động chính.
+- Toa trên cảnh là toa cá nhân. Phiên nhóm cũ phát lại dùng tuyến của nhóm đó. Tính năng nhóm vẫn đã nghỉ.
+
+## Các phần sau
+
+Vé lên tàu, trang chính theo ga và cập ga khi xong được thêm trong các PR kế tiếp. Mỗi PR sẽ cập nhật tài liệu này.
