@@ -425,7 +425,7 @@
 
   .topbar {
     height: 56px;
-    padding: 0 16px;
+    padding: 0 12px;
   }
 
   .topbar__trail > span:not(:last-child),
@@ -447,7 +447,7 @@
 
   .top-actions {
     flex: 0 0 auto;
-    gap: 10px;
+    gap: 8px;
   }
 
   /* Sync state matters more than the theme label on a phone, so it keeps its words. */
