@@ -19,6 +19,18 @@ Người duy trì quyết định một buổi học lại là một chuyến t�
   - Tài liệu mở được mà không che hành động chính.
 - Toa trên cảnh là toa cá nhân. Phiên nhóm cũ phát lại dùng tuyến của nhóm đó. Tính năng nhóm vẫn đã nghỉ.
 
+## Vé lên tàu
+
+- Nút chính "Bắt đầu buổi học" mở hộp thoại vé. Vé tóm tắt mục tiêu, chủ đề, thời lượng, giải lao, ga hiện tại, tuyến và toa.
+- "Lên tàu" bắt đầu phiên. "Sửa lại" hoặc Esc đóng vé, không tạo phiên, và trả focus về nút bắt đầu.
+- Vé dùng chrome đêm ở cả hai chế độ. Cuống vé tách bằng đường đục lỗ. Dưới 560px vé xếp một cột và ẩn tranh nền.
+- Vé không còn nằm trong mục thu gọn "Chi tiết hành trình cũ" của không gian học.
+- Các luồng sau **không** qua vé vì đã có bước xác nhận riêng hoặc là tiếp tục một chuyến đã bắt đầu:
+  - tự tiếp tục chuyến đang dở;
+  - "Bỏ qua bài tập và bắt đầu phiên học";
+  - ôn lại từ màn kết thúc;
+  - bắt đầu bài trong lộ trình học.
+
 ## Các phần sau
 
-Vé lên tàu, trang chính theo ga và cập ga khi xong được thêm trong các PR kế tiếp. Mỗi PR sẽ cập nhật tài liệu này.
+Trang chính theo ga và cập ga khi xong được thêm trong các PR kế tiếp. Mỗi PR sẽ cập nhật tài liệu này.
