@@ -303,7 +303,7 @@ export function ExperimentResults() {
   const refresh = () => { setLoading(true); setRevision((value) => value + 1); };
   return <section className="experiment-results">
     <div className="page-heading"><span className="eyebrow">Lịch sử học tập</span>
-      <h1>Lịch sử chuyến đi</h1>
+      <h1>Lịch sử phiên học</h1>
       <p>Các phiên đã lưu tự động xuất hiện trong lịch sử chung. Mục tiêu được rút gọn tối đa 200 ký tự. Nếu bạn xác nhận chia sẻ tóm tắt tài liệu, bản đó sẽ hiện dưới mục tiêu; CSV không chứa tóm tắt. Tránh ghi thông tin riêng tư vào mục tiêu; email, mã tài khoản, tên tệp, nội dung nguồn và câu trả lời chi tiết không được gửi thành các trường riêng.</p>
     </div>
     <div className="choice-row"><button disabled={loading} onClick={refresh}>{loading ? "Đang tải…" : "Cập nhật lịch sử"}</button>

@@ -41,7 +41,7 @@ export function RevisionMaterialsLibrary({
   return <section className="revision-materials-library" aria-labelledby="revision-materials-library-title">
     <header className="revision-materials-library__header">
       <div>
-        <h2 id="revision-materials-library-title" tabIndex={-1}>Thư viện tài liệu ôn tập</h2>
+        <h1 id="revision-materials-library-title" tabIndex={-1}>Thư viện tài liệu ôn tập</h1>
         <p>Kiểm tra nội dung trước khi dùng tài liệu trong kế hoạch ôn tập.</p>
       </div>
       <div className="revision-materials-library__add-actions" role="group" aria-label="Thêm tài liệu ôn tập">
