@@ -590,6 +590,22 @@
 .summary-stats {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+/* The train pulling into its stop, shown once above the session results. */
+.summary-arrival {
+  margin: 0 0 24px;
+  border-radius: var(--radius-lg);
+}
+.summary-arrival .travel-scene {
+  border-color: var(--rail-line);
+  box-shadow: none;
+}
+.summary-arrival .travel-toolbar {
+  display: none;
+}
+.summary-arrival .travel-scene .travel-world {
+  aspect-ratio: auto;
+  height: clamp(150px, 22vw, 260px);
+}
 .stat {
   display: flex;
   gap: 16px;
