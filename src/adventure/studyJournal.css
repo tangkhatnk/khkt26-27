@@ -134,10 +134,7 @@
   max-width: 34ch;
   margin: 0;
   color: var(--journal-ink);
-  font-size: clamp(22px, 3vw, 31px);
-  font-weight: 620;
   letter-spacing: -0.4px;
-  line-height: 1.38;
   overflow-wrap: anywhere;
   word-break: normal;
 }
@@ -256,8 +253,6 @@
 .study-journal-empty h3 {
   margin: 0;
   color: var(--text);
-  font-size: var(--text-md);
-  font-weight: 650;
 }
 
 .study-journal-empty p {
@@ -308,7 +303,6 @@
 
   .study-journal-page__summary {
     max-width: none;
-    font-size: clamp(21px, 7vw, 28px);
   }
 
   .study-journal-page__facts {

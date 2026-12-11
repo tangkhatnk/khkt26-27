@@ -67,7 +67,7 @@
 }
 
 .study-plan-workspace__plan-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 15px; }
-.study-plan-workspace__plan-heading h2 { margin: 0; font-size: var(--text-md); line-height: 1.35; overflow-wrap: anywhere; }
+.study-plan-workspace__plan-heading h2 { margin: 0; overflow-wrap: anywhere; }
 .study-plan-workspace__draft-label { padding: 6px 10px; border-radius: 20px; background: var(--surface-inset); color: var(--primary-text); font-size: var(--text-xs); font-weight: 700; }
 .study-plan-workspace__steps { margin: 0; padding: 0; overflow-x: auto; list-style: none; }
 .study-plan-workspace__route-frame { position: relative; min-width: 0; }
@@ -105,7 +105,7 @@
 .study-plan-workspace__selected-step { display: grid; grid-column: 2; grid-row: 1; min-width: 0; gap: 9px; padding: 4px 0 0 14px; border-left: 1px solid var(--line); }
 .study-plan-workspace__selected-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 14px; }
 .study-plan-workspace__selected-heading .study-plan-workspace__eyebrow { margin-bottom: 4px; }
-.study-plan-workspace__selected-heading h3 { margin: 0; font-size: var(--text-md); line-height: 1.35; overflow-wrap: anywhere; }
+.study-plan-workspace__selected-heading h3 { margin: 0; overflow-wrap: anywhere; }
 .study-plan-workspace__step-position { margin-bottom: 4px; }
 .study-plan-workspace__selected-content { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; margin: 0; }
 .study-plan-workspace__selected-content div { min-width: 0; }

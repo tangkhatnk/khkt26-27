@@ -17,7 +17,7 @@
 .study-preparation-summary__buddy { padding-top: 4px; }
 .study-preparation-summary__buddy .learning-buddy { width: 72px; height: 72px; }
 .study-preparation-summary__content { display: grid; gap: 8px; }
-.study-preparation-summary__title { margin: 0 0 2px; font-size: var(--text-md); }
+.study-preparation-summary__title { margin: 0 0 2px; }
 .study-preparation-summary__details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -130,7 +130,6 @@
   .study-companion.study-preparation-summary { margin: 0 0 10px; padding: 12px; gap: 10px; }
   .study-preparation-summary__buddy .learning-buddy { width: 56px; height: 56px; }
   .study-preparation-summary__details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 12px; }
-  .study-preparation-summary__title { font-size: var(--text-md); }
   .boarding-preparation { margin-top: 18px; }
   .boarding-preparation > .panel { padding: 20px; }
   .departure-source-options button { font-size: var(--text-xs); padding: 10px 4px; }

@@ -73,3 +73,4 @@ Người duy trì quyết định một buổi học lại là một chuyến t�
 
 - Trang báo cáo và trang tài khoản đã dùng tiêu đề `h1` chung và phụ đề `--text-sm`, nên giữ nguyên.
 - Lời nhắc ở trang quản trị khi chưa có quyền giờ là một tiêu đề trang (`h1` "Khu vực quản trị", lời giải thích, nút) đặt thẳng trên nền trang, không còn là thẻ. Tiêu đề vẫn nhận focus khi trang mở.
+- Tiêu đề `h1`–`h3` lấy cỡ chữ, line-height, độ đậm và letter-spacing từ rule chung `.adventure h1/h2/h3`. Rule riêng của component chỉ đặt margin, màu và bố cục. Muốn một tiêu đề có cỡ khác thì viết selector dưới `.adventure`, vì CSS component nạp trước `adventure.css`.

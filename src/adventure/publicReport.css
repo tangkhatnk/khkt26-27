@@ -59,11 +59,6 @@
   color: var(--ink);
 }
 
-.public-report__header h1 {
-  font-size: clamp(25px, 3vw, 34px);
-  line-height: 1.2;
-}
-
 .public-report__header > div > p:last-child,
 .public-report__section-heading > p {
   max-width: 620px;
@@ -294,10 +289,6 @@
 .public-report__section-heading {
   align-items: center;
   margin-bottom: 14px;
-}
-
-.public-report__section-heading h2 {
-  font-size: var(--text-lg);
 }
 
 .public-report__section-heading > p {

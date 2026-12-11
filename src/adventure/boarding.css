@@ -101,9 +101,6 @@
 .boarding-ticket__destination h2 {
   margin: 4px 0;
   color: var(--text);
-  font-size: clamp(18px, 2.4vw, 22px);
-  font-weight: 700;
-  line-height: 1.3;
   overflow-wrap: anywhere;
 }
 

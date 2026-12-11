@@ -10,7 +10,7 @@
 }
 .study-guide__heading { display: flex; align-items: flex-start; gap: 12px; }
 .study-guide__heading > span { color: var(--accent-text); font-size: var(--text-xl); line-height: 1.2; }
-.study-guide__heading h3 { margin: 0 0 8px; font-size: var(--text-md); }
+.study-guide__heading h3 { margin: 0 0 8px; }
 .study-guide__heading p { margin: 0; font-size: var(--text-sm); line-height: 1.65; color: var(--text-muted); }
 .study-guide label { display: grid; gap: 8px; font-weight: 600; }
 .study-guide textarea { margin: 0; line-height: 1.65; }
