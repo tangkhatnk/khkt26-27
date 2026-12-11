@@ -97,17 +97,14 @@ test("selected choices stay distinct from ordinary buttons", () => {
   assert.match(selected, /color:\s*var\(--primary-text\)/u);
 });
 
-test("boarding ticket landscape stays behind readable content and scales for narrow tickets", () => {
+test("boarding ticket landscape stays behind readable content and hides on single-column tickets", () => {
   assert.match(boardingCss, /\.boarding-ticket__main \{[^}]*isolation:\s*isolate/u);
   assert.match(boardingCss, /\.boarding-ticket__landscape \{[^}]*z-index:\s*0/u);
   assert.match(boardingCss, /\.boarding-ticket__details \{[^}]*z-index:\s*1/u);
-  assert.match(boardingCss, /\.boarding-ticket__barcode \{[^}]*z-index:\s*1/u);
-  assert.match(boardingCss, /@media \(max-width:\s*620px\)[\s\S]*?\.boarding-ticket__landscape \{/u);
-  assert.match(boardingCss, /@media \(max-width:\s*380px\)[\s\S]*?\.boarding-ticket__landscape \{/u);
-  const phoneRule = boardingCss.match(/@media \(max-width:\s*430px\)\s*\{[^}]*\.boarding-ticket__landscape\s*\{[^}]*\}[^}]*\}/u)?.[0];
-  assert.ok(phoneRule, "small phone tickets explicitly suppress the body motif to protect route text");
+  assert.doesNotMatch(boardingCss, /boarding-ticket__barcode/u);
+  const phoneRule = boardingCss.match(/@media \(max-width:\s*560px\)\s*\{[\s\S]*?\.boarding-ticket__landscape\s*\{[^}]*\}/u)?.[0];
+  assert.ok(phoneRule, "single-column tickets explicitly suppress the body motif to protect route text");
   assert.match(phoneRule, /\.boarding-ticket__landscape\s*\{[^}]*display:\s*none/u);
-  assert.doesNotMatch(phoneRule, /boarding-ticket__ornament/u);
   assert.match(boardingCss, /--ticket-route:\s*var\(--accent\)/u);
 });
 

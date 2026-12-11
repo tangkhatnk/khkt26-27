@@ -65,7 +65,6 @@ function render(overrides = {}) {
     breakCount: 2,
     breakMinutes: 5,
     children: React.createElement("div", { "data-testid": "materials" }, "Nội dung học"),
-    legacyDetails: React.createElement("span", null, "Chi tiết tuyến cũ"),
     ...overrides,
   }));
 }
@@ -90,7 +89,7 @@ test("goal-first workspace prioritizes the objective and keeps subject and focus
   assert.match(view, /<dt>Giải lao<\/dt><dd>2 lượt × 5 phút<\/dd>/u);
   assert.match(view, /<dt>Tổng buổi<\/dt><dd>55 phút<\/dd>/u);
   assert.match(view, /data-testid="materials">Nội dung học/u);
-  assert.match(view, /<details class="study-plan-workspace__legacy"><summary>Chi tiết hành trình cũ<\/summary>/u);
+  assert.doesNotMatch(view, /study-plan-workspace__legacy|Chi tiết hành trình cũ/u);
   assert.doesNotMatch(view, /<details[^>]*\bopen(?:=|>)/u);
 });
 
