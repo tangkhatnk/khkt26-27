@@ -894,6 +894,6 @@ test("mobile workspace header keeps the full connection label and separates the 
   assert.match(css, /\.topbar__trail\s*\{[^}]*min-width:\s*0/u);
   assert.match(phone, /\.topbar__trail\s*\{[^}]*flex:\s*1 1 auto/u);
   assert.match(phone, /\.top-actions\s*\{[^}]*flex:\s*0 0 auto/u);
-  assert.match(phone, /\.top-actions \.connection\s*\{[^}]*font-size:\s*12px/u);
+  assert.match(phone, /\.top-actions \.connection\s*\{[^}]*font-size:\s*var\(--text-xs\)/u);
   assert.match(css, /\.connection\s*\{[^}]*white-space:\s*nowrap/u);
 });

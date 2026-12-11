@@ -17,7 +17,7 @@
 .study-preparation-summary__buddy { padding-top: 4px; }
 .study-preparation-summary__buddy .learning-buddy { width: 72px; height: 72px; }
 .study-preparation-summary__content { display: grid; gap: 8px; }
-.study-preparation-summary__title { margin: 0 0 2px; font-size: 17px; }
+.study-preparation-summary__title { margin: 0 0 2px; font-size: var(--text-md); }
 .study-preparation-summary__details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -27,9 +27,9 @@
 .study-preparation-summary__details > div { display: grid; gap: 3px; min-width: 0; }
 .study-preparation-summary__details .study-preparation-summary__goal,
 .study-preparation-summary__details .study-preparation-summary__subject { grid-column: 1 / -1; }
-.study-preparation-summary__details dt { color: var(--muted); font-size: 12px; }
-.study-preparation-summary__details dd { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
-.study-preparation-summary__details .study-preparation-summary__goal dd { font-size: 16px; }
+.study-preparation-summary__details dt { color: var(--muted); font-size: var(--text-xs); }
+.study-preparation-summary__details dd { margin: 0; font-size: var(--text-sm); font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.study-preparation-summary__details .study-preparation-summary__goal dd { font-size: var(--text-md); }
 .study-preparation-summary__journey {
   max-width: 1000px;
   margin: 0 auto 14px;
@@ -40,7 +40,7 @@
   padding: 7px 10px;
   border-radius: 8px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
 }
@@ -64,19 +64,19 @@
 }
 .departure-intro { color: var(--text-muted); line-height: 1.65; }
 .departure-source-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 12px; background: var(--surface-inset); }
-.departure-source-options button { padding: 11px 7px; font-size: 12px; border: 1px solid transparent; background: transparent; border-radius: 9px; }
+.departure-source-options button { padding: 11px 7px; font-size: var(--text-xs); border: 1px solid transparent; background: transparent; border-radius: 9px; }
 .departure-source-options button[aria-pressed="true"] { background: var(--surface); border-color: var(--line); color: var(--text); box-shadow: 0 2px 6px color-mix(in srgb, var(--shadow) 6%, transparent); }
 .departure-source-panel { min-width: 0; display: grid; gap: 14px; }
 .departure-source-panel[hidden] { display: none; }
 .departure-materials .study-notes-input { margin: 0; }
-.departure-materials .study-notes-input h3 { margin: 0; font-size: 17px; }
+.departure-materials .study-notes-input h3 { margin: 0; font-size: var(--text-md); }
 .departure-materials .material-title { margin: 0; }
-.departure-settings .departure-companion-title { margin: 2px 0 0; font-size: 16px; }
+.departure-settings .departure-companion-title { margin: 2px 0 0; font-size: var(--text-md); }
 .departure-settings .choice-row { margin: 0; }
 .departure-settings .primary { width: 100%; }
 .departure-settings .ticket-editor-fields { gap: 14px; }
 .departure-settings .duration-presets { flex-wrap: wrap; }
-.departure-settings .departure-quiz-hint { display: block; margin: -4px 0 12px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.departure-settings .departure-quiz-hint { display: block; margin: -4px 0 12px; color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
 .study-tutorial-return-cue {
   display: flex;
   flex-wrap: wrap;
@@ -88,15 +88,15 @@
   border-radius: 8px;
   background: var(--surface-raised);
   color: var(--ink);
-  font-size: 13px;
+  font-size: var(--text-xs);
   line-height: 1.45;
 }
 .study-tutorial-return-cue button { min-height: 44px; }
-.material-formats summary { color: var(--primary-text); cursor: pointer; font-size: 12px; }
+.material-formats summary { color: var(--primary-text); cursor: pointer; font-size: var(--text-xs); }
 .material-formats p { margin: 10px 0 0; }
 .quick-topic-field { display: grid; gap: 8px; }
 .quick-topic-field .field-label { margin: 0; }
-.quick-topic-field small { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.quick-topic-field small { color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
 .adventure .ticket-editor {
   padding: 0;
   border: 1px solid var(--primary);
@@ -116,11 +116,11 @@
 .ticket-editor > summary::-webkit-details-marker { display: none; }
 .adventure .ticket-editor > summary:hover { background: var(--surface-inset); }
 .adventure .ticket-editor > summary:focus-visible { outline-offset: -4px; }
-.ticket-editor-icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 10px; background: var(--surface); color: var(--primary-text); font-size: 24px; }
+.ticket-editor-icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 10px; background: var(--surface); color: var(--primary-text); font-size: var(--text-lg); }
 .ticket-editor-copy { display: grid; gap: 2px; min-width: 0; }
-.ticket-editor-copy strong { font-size: 15px; }
-.ticket-editor-copy small { color: var(--muted); font-size: 11px; font-weight: 400; }
-.ticket-editor-action { margin-left: auto; color: var(--primary-text); font-size: 11px; white-space: nowrap; }
+.ticket-editor-copy strong { font-size: var(--text-sm); }
+.ticket-editor-copy small { color: var(--muted); font-size: var(--text-xs); font-weight: 400; }
+.ticket-editor-action { margin-left: auto; color: var(--primary-text); font-size: var(--text-xs); white-space: nowrap; }
 .adventure .ticket-editor-fields { padding: 18px; }
 @media (max-width: 1100px) {
   .boarding-preparation { grid-template-columns: minmax(0, 1fr); }
@@ -130,8 +130,8 @@
   .study-companion.study-preparation-summary { margin: 0 0 10px; padding: 12px; gap: 10px; }
   .study-preparation-summary__buddy .learning-buddy { width: 56px; height: 56px; }
   .study-preparation-summary__details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 12px; }
-  .study-preparation-summary__title { font-size: 16px; }
+  .study-preparation-summary__title { font-size: var(--text-md); }
   .boarding-preparation { margin-top: 18px; }
   .boarding-preparation > .panel { padding: 20px; }
-  .departure-source-options button { font-size: 11px; padding: 10px 4px; }
+  .departure-source-options button { font-size: var(--text-xs); padding: 10px 4px; }
 }

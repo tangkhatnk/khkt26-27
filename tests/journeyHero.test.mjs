@@ -66,3 +66,17 @@ test("the final station shows the kept minutes instead of a next stop", () => {
   assert.doesNotMatch(html, /tới ga kế tiếp/u);
   assert.match(html, /aria-valuenow="100"/u);
 });
+
+test("the station name is the largest heading on the home page", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const heroCss = await readFile(resolve(projectRoot, "src/adventure/journeyHero.css"), "utf8");
+  const workspaceCss = await readFile(resolve(projectRoot, "src/adventure/studyPlanWorkspace.css"), "utf8");
+  const themeCss = await readFile(resolve(projectRoot, "src/adventure/theme.css"), "utf8");
+  const px = (token) => Number(themeCss.match(new RegExp(`--text-${token}:\\s*(\\d+)px`, "u"))[1]);
+  // adventure.css loads last, so a bare .journey-hero h2 loses to .adventure h2.
+  const hero = heroCss.match(/\.adventure \.journey-hero h2\s*\{[^}]*font-size:\s*clamp\(var\(--text-(\w+)\),[^,]+,\s*var\(--text-(\w+)\)\)/u);
+  const goal = workspaceCss.match(/\.adventure \.study-plan-workspace__goal h1\s*\{[^}]*font-size:\s*clamp\(var\(--text-(\w+)\),[^,]+,\s*var\(--text-(\w+)\)\)/u);
+  assert.ok(hero, "hero station name is sized under .adventure");
+  assert.ok(goal, "goal heading is sized under .adventure");
+  assert.ok(px(hero[1]) >= px(goal[2]), "smallest station name is never below the largest goal heading");
+});

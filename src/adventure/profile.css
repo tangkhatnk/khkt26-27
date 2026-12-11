@@ -23,14 +23,14 @@
 .profile-page-heading > p:last-child {
   max-width: 620px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .profile-eyebrow,
 .profile-card-kicker {
   margin: 0;
   color: var(--accent-text);
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.5;
@@ -63,7 +63,7 @@
   border-radius: 50%;
   background: var(--surface-inset);
   color: var(--text);
-  font-size: 24px;
+  font-size: var(--text-lg);
   font-weight: 700;
 }
 
@@ -77,7 +77,7 @@
 .profile-account-actions-copy h2 {
   margin: 3px 0 2px;
   color: var(--ink);
-  font-size: 19px;
+  font-size: var(--text-lg);
   font-weight: 650;
   letter-spacing: -0.2px;
   line-height: 1.35;
@@ -88,7 +88,7 @@
 .profile-account-actions-copy > p:last-child {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-xs);
   overflow-wrap: anywhere;
 }
 
@@ -101,7 +101,7 @@
   border-radius: 999px;
   background: var(--surface-raised);
   color: var(--primary-text);
-  font-size: 10px;
+  font-size: var(--text-xs);
   font-weight: 650;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -117,7 +117,7 @@
   display: block;
   margin-bottom: 5px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
@@ -136,14 +136,14 @@
   background: var(--surface-raised);
   color: var(--ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 
 .profile-copy-status {
   min-height: 18px;
   margin: 5px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--text-xs);
   line-height: 1.4;
 }
 
@@ -165,7 +165,7 @@
   max-width: 660px;
   margin: 5px 0 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--text-xs);
   line-height: 1.55;
 }
 
@@ -179,7 +179,7 @@
   border-color: var(--primary);
   background: var(--primary);
   color: var(--on-fill);
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 650;
 }
 
@@ -192,7 +192,7 @@
   border-color: var(--line);
   background: var(--surface);
   color: var(--text);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -219,13 +219,13 @@
   border-radius: 11px;
   background: var(--surface-raised);
   color: var(--primary-text);
-  font-size: 22px;
+  font-size: var(--text-lg);
 }
 
 .profile-carriage-name {
   margin: 20px 0 0;
   color: var(--primary-text);
-  font-size: 23px;
+  font-size: var(--text-lg);
   font-weight: 650;
   letter-spacing: -0.4px;
   line-height: 1.3;
@@ -235,7 +235,7 @@
 .profile-station-label {
   margin: 3px 0 13px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-xs);
   overflow-wrap: anywhere;
 }
 
@@ -246,7 +246,7 @@
   border-radius: 999px;
   background: var(--surface-inset);
   color: var(--primary-text);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 650;
 }
 
@@ -267,13 +267,13 @@
 
 .profile-stat-grid dt {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 
 .profile-stat-grid dd {
   margin: 5px 0 0;
   color: var(--ink);
-  font-size: 21px;
+  font-size: var(--text-lg);
   font-weight: 700;
   letter-spacing: -0.4px;
   line-height: 1.3;
@@ -281,7 +281,7 @@
 }
 
 .profile-stat-grid > div:last-child dd {
-  font-size: 17px;
+  font-size: var(--text-md);
 }
 
 .profile-recent-heading {
@@ -295,7 +295,7 @@
   border-radius: 999px;
   background: var(--surface-raised);
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: var(--text-xs);
   font-weight: 650;
 }
 
@@ -323,18 +323,18 @@
   display: grid;
   gap: 2px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
   white-space: nowrap;
 }
 
 .profile-study-date > span {
-  font-size: 10px;
+  font-size: var(--text-xs);
 }
 
 .profile-correction-note {
   margin: 9px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 
@@ -348,7 +348,7 @@
   border-radius: 999px;
   background: var(--surface-raised);
   color: var(--primary-text);
-  font-size: 10px;
+  font-size: var(--text-xs);
   font-weight: 650;
   line-height: 1.3;
 }
@@ -357,7 +357,7 @@
   display: block;
   margin-top: 4px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 
 .profile-study-copy {
@@ -367,7 +367,7 @@
 .profile-study-copy h3 {
   margin: 0;
   color: var(--ink);
-  font-size: 13px;
+  font-size: var(--text-xs);
   font-weight: 600;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -376,12 +376,12 @@
 .profile-study-copy p {
   margin: 2px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 
 .profile-study-duration {
   color: var(--primary-text);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 650;
   white-space: nowrap;
 }
@@ -391,7 +391,7 @@
 .profile-action-note {
   margin: 11px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1.55;
 }
 

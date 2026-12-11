@@ -73,7 +73,7 @@
 .adventure .study-fullscreen-status {
   max-width: 430px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--text-xs);
   text-align: center;
 }
 
@@ -93,13 +93,13 @@
 
 .adventure .focus-fullscreen-recovery h2 {
   margin: 0 0 5px;
-  font-size: 17px;
+  font-size: var(--text-md);
 }
 
 .adventure .focus-fullscreen-recovery p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 
