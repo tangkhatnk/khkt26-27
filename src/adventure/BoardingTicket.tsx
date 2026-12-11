@@ -65,7 +65,7 @@ export function BoardingTicket({
   return (
     <section className="boarding-ticket" aria-label="Vé chuyến học">
       <header className="boarding-ticket__band boarding-ticket__band--top">
-        <span className="boarding-ticket__brand">VIỄN DU · VÉ LÊN TÀU</span>
+        <span className="boarding-ticket__brand">Viễn Du</span>
         <svg className="boarding-ticket__ornament" aria-hidden="true" focusable="false" viewBox="0 0 84 20">
           <path d="M5 10h74" fill="none" stroke="currentColor" strokeDasharray="2 4" strokeWidth="1.4" />
           <circle cx="8" cy="10" r="2.4" fill="currentColor" />
@@ -95,7 +95,7 @@ export function BoardingTicket({
         </svg>
         <div className="boarding-ticket__details">
           <div className="boarding-ticket__destination">
-            <p className="boarding-ticket__field-label">MỤC TIÊU HÔM NAY</p>
+            <p className="boarding-ticket__field-label">Mục tiêu hôm nay</p>
             <h2>{safeGoal}</h2>
             <p className="boarding-ticket__topic">Chủ đề · {safeTopic}</p>
           </div>
@@ -106,28 +106,26 @@ export function BoardingTicket({
             aria-label={`Từ ${safeStation}, tuyến ${branchLabel}`}
           >
             <div className="boarding-ticket__route-stop">
-              <span className="boarding-ticket__field-label">GA HIỆN TẠI</span>
+              <span className="boarding-ticket__field-label">Ga hiện tại</span>
               <strong>{safeStation}</strong>
             </div>
             <span className="boarding-ticket__route-arrow" aria-hidden="true"><ArrowIcon /></span>
             <div className="boarding-ticket__route-stop">
-              <span className="boarding-ticket__field-label">TUYẾN</span>
+              <span className="boarding-ticket__field-label">Tuyến</span>
               <strong>{branchLabel}</strong>
             </div>
           </div>
 
           <p className="boarding-ticket__carriage">
-            <span className="boarding-ticket__field-label">TOA TÀU</span>
+            <span className="boarding-ticket__field-label">Toa tàu</span>
             <strong>{safeCarriage}</strong>
           </p>
         </div>
-
-        <div className="boarding-ticket__barcode" aria-hidden="true" />
       </div>
 
       <aside className="boarding-ticket__stub" aria-label="Mã chuyến và thời lượng">
         <div className="boarding-ticket__trip-code">
-          <span className="boarding-ticket__field-label">MÃ CHUYẾN</span>
+          <span className="boarding-ticket__field-label">Mã chuyến</span>
           {safeTripCode
             ? <code>{safeTripCode}</code>
             : <span className="boarding-ticket__pending-code">Chờ cấp mã chuyến</span>}
@@ -148,11 +146,6 @@ export function BoardingTicket({
           </div>
         </dl>
       </aside>
-
-      <footer className="boarding-ticket__band boarding-ticket__band--bottom">
-        <span>CHUYẾN ĐI SẮP KHỞI HÀNH</span>
-        <span>Mỗi phút, một bước tiến.</span>
-      </footer>
     </section>
   );
 }
