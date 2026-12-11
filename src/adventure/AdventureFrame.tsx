@@ -1,4 +1,5 @@
 import type { User } from "@/services/contracts";
+import { TrainIcon } from "./icons";
 import { ThemeToggle } from "./theme";
 
 export const nav = [
@@ -13,6 +14,8 @@ type Go = (view: string) => void;
 
 const journeyViews = new Set(["station", "ticket", "lesson", "map", "carriage", "focus", "summary"]);
 const navSection = (view: string) => journeyViews.has(view) ? "station" : view;
+// These pages already name the current station in their own content.
+const stationShownInPage = new Set(["station", "ticket", "map"]);
 
 export function AdventureSidebar({ view, firstUseNeedsWorkspace, user, go }: {
   view: string;
@@ -72,8 +75,10 @@ export function AdventureSidebar({ view, firstUseNeedsWorkspace, user, go }: {
   );
 }
 
-export function AdventureTopbar({ view, firstUseNeedsWorkspace, user, online, authOffline, needsLogin, go }: {
+export function AdventureTopbar({ view, station, firstUseNeedsWorkspace, user, online, authOffline, needsLogin, go }: {
   view: string;
+  /** The current station's name; left out while the first-use guide runs. */
+  station?: string;
   firstUseNeedsWorkspace: boolean;
   user: User | null;
   online: boolean;
@@ -82,7 +87,7 @@ export function AdventureTopbar({ view, firstUseNeedsWorkspace, user, online, au
   go: Go;
 }) {
   return (
-    <header className="topbar">
+    <header className="topbar night-surface">
       <span className="topbar__trail">
         {navSection(view) !== view && <>
           <span>{nav.find((n) => n.id === navSection(view))?.label}</span>
@@ -106,6 +111,12 @@ export function AdventureTopbar({ view, firstUseNeedsWorkspace, user, online, au
         </strong>
       </span>
       <div className="top-actions">
+        {station && !stationShownInPage.has(view) && (
+          <button type="button" className="topbar-station" aria-label={`Ga hiện tại: ${station}. Mở bản đồ`} onClick={() => go("map")}>
+            <TrainIcon />
+            <span>{station}</span>
+          </button>
+        )}
         <ThemeToggle />
         <span className={`connection ${online && !authOffline && !needsLogin ? "" : "offline"}`}>
           <i aria-hidden="true" />

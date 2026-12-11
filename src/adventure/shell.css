@@ -180,9 +180,8 @@
   gap: 16px;
   height: 64px;
   padding: 0 40px;
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rail-line);
+  background: var(--rail-bg);
   color: var(--text-muted);
   font-size: 14px;
 }
@@ -214,6 +213,32 @@
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+/* Where the train stands, one click from the map. */
+.topbar-station {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.topbar-station svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.topbar-station:hover {
+  border-color: var(--line-strong);
 }
 
 .connection {
@@ -405,8 +430,15 @@
 
   .topbar__trail > span:not(:last-child),
   .topbar .slash,
-  .top-actions .theme-toggle > span:not(.theme-toggle__icon) {
+  .top-actions .theme-toggle > span:not(.theme-toggle__icon),
+  .topbar-station span {
     display: none;
+  }
+
+  .topbar-station {
+    width: 36px;
+    justify-content: center;
+    padding: 0;
   }
 
   .topbar__trail {
