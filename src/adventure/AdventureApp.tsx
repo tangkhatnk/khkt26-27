@@ -23,7 +23,9 @@ import { createStudyGuideReviewState, hasPendingStudyGuide as hasPendingGuideRev
 import { useStudyFullscreen } from "./useStudyFullscreen";
 import { SessionSummaryCompanion } from "./StudySessionPresentation";
 import { detectDeviceCategory } from "./device";
-import { explorationProgress } from "./exploration";
+import { explorationProgress, journeyExplorationFraction } from "./exploration";
+import { JourneyHero } from "./JourneyHero";
+import { TopDownScene } from "./TopDownScene";
 import type { MaterialExtractionProgress } from "./materialExtraction";
 import { createMaterialSource, editMaterialSourceText, reviewMaterialSource, recoveredMaterialSource, quizSourceText, validateStudyGuideAppend, type MaterialSource } from "./materialSources";
 import { cachedMaterialSummary, canApplyMaterialSummaryResponse, canRequestMaterialSummary, fingerprintMaterialSourceText, type MaterialSummaryScope } from "./materialSummary";
@@ -3852,6 +3854,20 @@ function AdventureWorkspace() {
               ) : (
                 <Empty title="Bài học không còn trong lộ trình" text="Tiến độ cũ vẫn được giữ trong nhật ký. Hãy chọn một bài hiện có để tiếp tục." action="Mở lộ trình" onClick={() => go("station")} />
               ))}
+              {!firstUseNeedsWorkspace && !saved.active && (view === "station" || view === "ticket") && (
+                <JourneyHero
+                  progress={mapProgress}
+                  scene={<TopDownScene
+                    carriages={trainCars}
+                    ownId={owner}
+                    running={false}
+                    fogStrength={0}
+                    exploration={journeyExplorationFraction(journey)}
+                    coast={journey?.branch === "coast"}
+                    motionAllowed={false}
+                  />}
+                />
+              )}
               {!firstUseNeedsWorkspace && (view === "station" || view === "ticket" || view === "map" || view === "carriage") && (
                 <JourneyHubNav view={view} go={go}>
                   {(view === "station" || view === "ticket") && !saved.active &&
