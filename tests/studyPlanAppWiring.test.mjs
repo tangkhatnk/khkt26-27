@@ -198,7 +198,9 @@ test("legacy ticket bookmarks use the same single workspace and plan editor", as
   assert.notEqual(workspaceStart, -1);
   assert.notEqual(workspaceEnd, -1);
   assert.equal((workspace.match(/<StudyPlanWorkspace\b/gu) ?? []).length, 1);
-  assert.equal((workspace.match(/<BoardingTicket\b/gu) ?? []).length, 1);
+  assert.equal((workspace.match(/<BoardingTicket\b/gu) ?? []).length, 0);
+  assert.equal((app.match(/<BoardingTicket\b/gu) ?? []).length, 1);
+  assert.match(app, /<BoardingTicketDialog[\s\S]*?<BoardingTicket\b/u);
 });
 
 test("revision library aggregates notes through one tombstone-filtered owner boundary", async () => {
@@ -414,8 +416,8 @@ test("tutorial state controls guide presentation, while explicit guest actions a
   assert.doesNotMatch(exerciseEditor, /tutorialActive/u);
   assert.match(prefetchEffect, /if \(!trip \|\| trip\.id !== activeTripId\)/u);
   assert.match(prefetchEffect, /if \(guestNeedsExplicitOptIn \|\| !shouldPrefetchQuizReview\(existingDraft\)\)/u);
-  const startButtonStart = app.indexOf("<button\n                        className=\"primary\"", app.indexOf("<StudyWorkspaceSettings"));
-  const startButtonEnd = app.indexOf("onClick={() => start()}", startButtonStart);
+  const startButtonStart = app.indexOf("<button\n                        ref={boardingStartRef}", app.indexOf("<StudyWorkspaceSettings"));
+  const startButtonEnd = app.indexOf("onClick={() => setBoardingTicketOpen(true)}", startButtonStart);
   assert.doesNotMatch(app.slice(startButtonStart, startButtonEnd), /tutorialActive|canOpenStudyWorkspace/u);
   assert.match(app.slice(startButtonStart, startButtonEnd), /!isValidStudyMinutes\(minutes\)/u);
   assert.match(saveOnboarding, /if \(onboardingProgress\.phase === "skipped"\) go\("station"\)/u);
@@ -474,8 +476,8 @@ test("AI plan selection and Start recheck the current unlocked candidate before 
   const beginAt = app.indexOf("const beginFocus = (input:");
   const beginEnd = app.indexOf('if (owner === "guest" && withExercises)', beginAt);
   const begin = app.slice(beginAt, beginEnd);
-  const buttonStart = app.indexOf("<button\n                        className=\"primary\"", app.indexOf("<StudyWorkspaceSettings"));
-  const buttonEnd = app.indexOf("onClick={() => start()}", buttonStart);
+  const buttonStart = app.indexOf("<button\n                        ref={boardingStartRef}", app.indexOf("<StudyWorkspaceSettings"));
+  const buttonEnd = app.indexOf("onClick={() => setBoardingTicketOpen(true)}", buttonStart);
   const startButton = app.slice(buttonStart, buttonEnd);
 
   assert.match(start, /currentStudyStorage && !canStartSelectedStudyPlanStep\(currentStudyStorage, draftTripId\)/u);
@@ -546,7 +548,7 @@ test("App sends explicit route states and keeps stale locked step details read o
   const saveEnd = app.indexOf("function persistStudyWorkspaceDraft", saveStart);
   const save = app.slice(saveStart, saveEnd);
   const workspaceStart = app.indexOf("<StudyPlanWorkspace");
-  const workspaceEnd = app.indexOf("legacyDetails={<BoardingTicket", workspaceStart);
+  const workspaceEnd = app.indexOf("onIncludeSourceChange={setIncludeStudyPlanSource}", workspaceStart);
   const workspace = app.slice(workspaceStart, workspaceEnd);
 
   assert.match(routeState, /studyPlanRouteStates\(studyPlanStorage, selectedStudyPlan\.id\)/u);
@@ -571,7 +573,7 @@ test("free study saves and restores exact owner-local workspace identities witho
   const actionRegionStart = app.indexOf("Bắt đầu buổi học ·");
   const actionRegion = app.slice(actionRegionStart, app.indexOf("studyPlanStartBlockReason &&", actionRegionStart));
   const workspaceStart = app.indexOf("<StudyPlanWorkspace");
-  const workspaceEnd = app.indexOf("legacyDetails={<BoardingTicket", workspaceStart);
+  const workspaceEnd = app.indexOf("onIncludeSourceChange={setIncludeStudyPlanSource}", workspaceStart);
   const workspace = app.slice(workspaceStart, workspaceEnd);
 
   assert.notEqual(enterStart, -1);

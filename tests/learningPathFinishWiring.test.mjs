@@ -59,18 +59,19 @@ test("goal-first workspace wiring slices accept both LF and CRLF checkouts", () 
   assert.equal(extractWorkspaceSettings(crlfAdventureApp), extractWorkspaceSettings(adventureApp));
 });
 
-test("the primary station renders the goal-first workspace and keeps journey detail optional", async () => {
+test("the primary station renders the goal-first workspace and shows the ticket only before departure", async () => {
   const workspace = extractStudyWorkspace(adventureApp);
   const settings = extractWorkspaceSettings(adventureApp);
   const workspaceComponent = await readFile(new URL("../src/adventure/StudyPlanWorkspace.tsx", import.meta.url), "utf8");
   const adventureFrame = await readFile(new URL("../src/adventure/AdventureFrame.tsx", import.meta.url), "utf8");
 
   assert.match(workspace, /<StudyPlanWorkspace\s+goal=\{goal\}/u);
-  assert.match(workspace, /legacyDetails=\{<BoardingTicket/u);
+  assert.doesNotMatch(workspace, /legacyDetails=/u);
+  assert.match(adventureApp, /<BoardingTicketDialog[\s\S]*?<BoardingTicket\b/u);
   assert.match(settings, /legacyDisclosure=\{view === "ticket"\}/u);
   assert.match(settings, /onGoalChange=\{\(value\) => persistQuickTripStudyDraft/u);
   assert.match(settings, /onDurationChange=\{\(value\) => persistQuickTripStudyDraft/u);
-  assert.match(workspaceComponent, /<summary>Chi tiết hành trình cũ<\/summary>/u);
+  assert.doesNotMatch(workspaceComponent, /Chi tiết hành trình cũ/u);
   assert.match(adventureFrame, /ticket: "Chuẩn bị"/u);
 });
 
