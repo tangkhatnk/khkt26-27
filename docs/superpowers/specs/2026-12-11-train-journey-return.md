@@ -31,6 +31,16 @@ Người duy trì quyết định một buổi học lại là một chuyến t�
   - ôn lại từ màn kết thúc;
   - bắt đầu bài trong lộ trình học.
 
+## Trang chính theo ga
+
+- Trang Lộ trình mở đầu bằng một dải đêm: cảnh tàu đang đỗ bên trái, ga hiện tại bên phải.
+- Dải này cho biết thứ tự ga ("Ga 1 trên 5"), tên ga, câu chuyện của ga, đường ray năm ga và số phút đã tích lũy tới ga kế tiếp. Ở ga cuối, nó cho biết số phút học thêm vẫn được giữ.
+- Tiến độ lấy từ cùng giá trị trang Bản đồ dùng, nên hai trang luôn khớp. Câu chuyện ga dùng chung một danh sách trong `adventureFormat.ts`.
+- Ga chưa tới vẫn không có tên, giống trên bản đồ.
+- Không có nút riêng sang Bản đồ, vì thanh Lộ trình / Bản đồ / Toa tàu nằm ngay bên dưới.
+- Dải ẩn trong lúc hướng dẫn lần đầu và khi đang có phiên học.
+- Dưới 900px cảnh xếp trên phần chữ, chiều cao cảnh bị giới hạn để mục tiêu vẫn gần màn đầu.
+
 ## Các phần sau
 
-Trang chính theo ga và cập ga khi xong được thêm trong các PR kế tiếp. Mỗi PR sẽ cập nhật tài liệu này.
+Cập ga khi xong được thêm trong PR kế tiếp và sẽ cập nhật tài liệu này.
