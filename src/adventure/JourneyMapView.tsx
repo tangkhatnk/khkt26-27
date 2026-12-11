@@ -1,18 +1,10 @@
 import type { ComponentProps } from "react";
-import { date, stations } from "./adventureFormat";
+import { date, stationStories, stations } from "./adventureFormat";
 import { Heading } from "./AdventurePageParts";
 import { explorationProgress } from "./exploration";
 import { focused, type ActiveTrip } from "./focus";
 import { CheckIcon, MountainIcon, WaveIcon } from "./icons";
 import { JourneyView } from "./JourneyView";
-
-const stories = [
-  "Một tấm vé nhỏ, một hành trình lớn. Toa của bạn đã sẵn sàng.",
-  "Gió mang theo hương cỏ mới. Mỗi phút tập trung là một bước đến chân trời.",
-  "Trong làn sương, bạn tìm thấy một mảnh bản đồ. Núi cao hay bờ biển đang chờ phía trước?",
-  "Những vì sao soi đường. Bạn đã đi xa hơn chính mình của ngày hôm qua.",
-  "Bình minh lên trên những mái nhà. Mỗi nỗ lực nhỏ đã góp thành chuyến đi này.",
-];
 
 export function JourneyMapView({
   journey,
@@ -72,7 +64,7 @@ export function JourneyMapView({
               <h2>{i <= mapProgress.station ? s : "Vùng chưa khám phá"}</h2>
               <p>
                 {i <= mapProgress.station
-                  ? stories[i]
+                  ? stationStories[i]
                   : "Học thêm để mở cảnh quan và câu chuyện ở trạm này."}
               </p>
             </div>
