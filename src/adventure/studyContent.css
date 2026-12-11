@@ -18,7 +18,7 @@
 .study-notes-input .study-notes-input__help {
   margin: 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--text-xs);
   line-height: 1.55;
 }
 
