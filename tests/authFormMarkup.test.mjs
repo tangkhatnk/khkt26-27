@@ -40,3 +40,19 @@ test("login password input allows the field error to explain the API length limi
   assert.doesNotMatch(passwordInput, /maxlength=/iu);
   assert.match(markup, /aria-label="Hiện mật khẩu"/u);
 });
+
+test("the sign-in intro promises only what still exists and writes its ticket in sentence case", () => {
+  const markup = renderToStaticMarkup(React.createElement(AuthForm, {
+    busy: false,
+    blocked: false,
+    disableRegistration: false,
+    onAuthenticate: async () => {},
+    onContinue: () => {},
+  }));
+  const ticket = markup.match(/<div class="auth-ticket-art"[\s\S]*?<\/div>/u)?.[0];
+
+  assert.ok(ticket);
+  assert.match(ticket, /Viễn Du/u);
+  assert.doesNotMatch(ticket, /VIỄN DU|ĐI THẬT XA/u);
+  assert.doesNotMatch(markup, /bạn bè|đoàn tàu/u);
+});
