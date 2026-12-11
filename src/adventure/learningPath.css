@@ -11,11 +11,11 @@
 }
 
 .learning-path-page { display: grid; gap: 16px; }
-.learning-path-kicker { display: block; color: var(--primary-text); font-size: 10px; font-weight: 750; letter-spacing: 1.55px; line-height: 1.35; }
+.learning-path-kicker { display: block; color: var(--primary-text); font-size: 12px; font-weight: 750; letter-spacing: 0; line-height: 1.35; }
 .learning-path-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 90px minmax(200px, .48fr); align-items: center; gap: 14px; padding: 17px 22px; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(116deg, var(--surface-inset) 0%, var(--surface-inset) 60%, var(--surface-inset) 100%); box-shadow: 0 12px 30px color-mix(in srgb, var(--shadow) 6%, transparent), inset 0 1px color-mix(in srgb, var(--highlight) 85%, transparent); }
 .learning-path-hero::after { content: ""; position: absolute; width: 260px; height: 260px; right: 15%; top: -184px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--primary) 9%, transparent); box-shadow: 0 0 0 24px color-mix(in srgb, var(--shadow) 3%, transparent), 0 0 0 49px color-mix(in srgb, var(--shadow) 2%, transparent); pointer-events: none; }
 .learning-path-hero__copy { position: relative; z-index: 1; }
-.learning-path-hero h1 { margin: 5px 0 5px; max-width: 600px; color: var(--text); font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 2.8vw, 40px); font-weight: 600; letter-spacing: -1.1px; line-height: 1.08; }
+.learning-path-hero h1 { margin: 5px 0 5px; max-width: 600px; color: var(--text); font-size: clamp(30px, 2.8vw, 40px); font-weight: 600; letter-spacing: -1.1px; line-height: 1.08; }
 .learning-path-hero h1 span { color: var(--accent-text); }
 .learning-path-hero__copy > p { max-width: 570px; margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.7; }
 .learning-guide-toggle { display: inline-flex; align-items: center; gap: 8px; margin-top: 7px; padding: 5px 0 !important; border: 0 !important; background: transparent !important; color: var(--primary-text) !important; font-size: 12px; font-weight: 650; }
@@ -111,7 +111,7 @@
 .learning-route__copy h3 { margin: 5px 0 4px; font-size: 16px; line-height: 1.35; }
 .learning-route__copy p { margin: 0 0 7px; color: var(--path-muted); font-size: 12px; line-height: 1.55; }
 .learning-route__copy small,.learning-route__locked-note { color: var(--path-muted); font-size: 10px; }
-.learning-route__status { display: block; font-size: 9px; font-weight: 750; letter-spacing: 1.15px; }
+.learning-route__status { display: block; font-size: 12px; font-weight: 750; letter-spacing: 0; }
 .learning-route__status.is-current,.learning-route__status.is-available { color: var(--primary-text); }
 .learning-route__status.is-completed { color: var(--accent-text); }
 .learning-route__status.is-locked { color: var(--text-subtle); }
@@ -143,7 +143,7 @@
 .learning-back-link { justify-self: start; display: inline-flex; align-items: center; gap: 7px; padding: 4px 0 !important; border: 0 !important; background: transparent !important; color: var(--primary-text) !important; font-size: 13px; font-weight: 650; }
 .learning-back-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .learning-lesson-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 23px 29px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(110deg, var(--surface-inset), var(--surface-inset)); }
-.learning-lesson-hero h1 { margin: 6px 0; color: var(--text); font-family: Georgia, "Times New Roman", serif; font-size: clamp(27px, 3vw, 40px); line-height: 1.12; }
+.learning-lesson-hero h1 { margin: 6px 0; color: var(--text); font-size: clamp(27px, 3vw, 40px); line-height: 1.12; }
 .learning-lesson-hero p { margin: 0; color: var(--text-muted); font-size: 13px; }
 .learning-lesson-hero__buddy { align-self: end; margin-bottom: -24px; }
 .learning-lesson-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
@@ -244,7 +244,7 @@
   .learning-route__copy h3 { font-size: 14px; }
   .learning-route__copy p { font-size: 13px; }
   .learning-route__copy small,.learning-route__locked-note { font-size: 10px; }
-  .learning-route__status { font-size: 8px; letter-spacing: .7px; }
+  .learning-route__status { font-size: 11px; letter-spacing: 0; }
   .learning-route-legend { justify-content: flex-start; gap: 6px 11px; white-space: normal; }
   .learning-daily { padding: 18px; }
   .learning-daily__metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -275,7 +275,7 @@
   .learning-route__copy h3 { font-size: 14px; }
   .learning-route__copy p { font-size: 13px; }
   .learning-route__copy small,.learning-route__locked-note { font-size: 10px; }
-  .learning-route__status { font-size: 8px; letter-spacing: .45px; }
+  .learning-route__status { font-size: 11px; letter-spacing: 0; }
   .learning-route__start-marker { top: -23px; padding: 3px 7px; font-size: 10px; }
   .learning-route-legend { display: none; }
   .learning-route__description-full { display: none; }

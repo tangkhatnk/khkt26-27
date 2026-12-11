@@ -26,8 +26,8 @@
 }
 .overhead-toolbar small {
   color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1.8px;
+  font-size: 12px;
+  letter-spacing: 0;
 }
 .adventure .overhead-toolbar h2 {
   font-size: 20px;
@@ -304,7 +304,7 @@
 }
 .eyebrow {
   font-size: 12px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   font-weight: 600;
   color: var(--text-subtle);
   margin-bottom: 8px;
@@ -463,8 +463,8 @@
   margin: 3px -26px;
 }
 .field-label {
-  font-size: 9px;
-  letter-spacing: 0.8px;
+  font-size: 13px;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 .adventure textarea,
@@ -611,8 +611,8 @@
   border-radius: 8px;
 }
 .stat small {
-  font-size: 9px;
-  letter-spacing: 1px;
+  font-size: 12px;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 .stat strong {
@@ -689,7 +689,7 @@
   color: var(--text-subtle);
 }
 .page-footer > span:first-child {
-  letter-spacing: 1.3px;
+  letter-spacing: 0;
 }
 .two-columns {
   display: grid;
@@ -1404,7 +1404,7 @@
     padding: 14px;
   }
   .stat small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .stat strong {
     font-size: 23px;
@@ -1504,8 +1504,8 @@
     padding: 11px 8px;
   }
   .stat small {
-    font-size: 7px;
-    letter-spacing: 0.5px;
+    font-size: 12px;
+    letter-spacing: 0;
   }
   .stat strong {
     font-size: 21px;

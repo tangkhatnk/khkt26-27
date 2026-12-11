@@ -14,7 +14,7 @@
   color: var(--text-muted);
   font-size: 12px;
   font-weight: 750;
-  letter-spacing: .08em;
+  letter-spacing: 0;
 }
 
 .study-onboarding h1 {

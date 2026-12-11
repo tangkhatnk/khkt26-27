@@ -30,9 +30,9 @@
 .profile-card-kicker {
   margin: 0;
   color: var(--accent-text);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.4px;
+  letter-spacing: 0;
   line-height: 1.5;
 }
 

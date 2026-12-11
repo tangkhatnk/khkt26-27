@@ -14,9 +14,9 @@
 .study-journal__eyebrow {
   margin: 0;
   color: var(--accent-text);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 750;
-  letter-spacing: 1.3px;
+  letter-spacing: 0;
   line-height: 1.5;
 }
 
@@ -102,9 +102,9 @@
 .study-journal-page__header p {
   margin: 0;
   color: var(--accent-text);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 750;
-  letter-spacing: 1.3px;
+  letter-spacing: 0;
   line-height: 1.45;
 }
 
