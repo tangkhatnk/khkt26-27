@@ -106,7 +106,7 @@ test("report view names its aggregate scope and provides the matching CSV", () =
     onDaysChange() {},
   }));
   assert.match(monthHtml, /href="http:\/\/localhost:3000\/api\/v1\/public\/report\/export\.csv\?days=30"/u);
-  assert.match(monthHtml, /30 NGÀY GẦN NHẤT/u);
+  assert.match(monthHtml, /30 ngày gần nhất/u);
 });
 
 test("report view provides clear loading and retryable error states", () => {
