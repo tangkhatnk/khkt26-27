@@ -53,10 +53,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.journey-hero h2 {
+/* Scoped under .adventure so the shared h2 size does not win on load order. */
+.adventure .journey-hero h2 {
   margin: 0;
   color: var(--text);
-  font-size: clamp(28px, 3.2vw, 40px);
+  font-size: clamp(var(--text-xl), 3.4vw, var(--text-3xl));
   font-weight: 750;
   line-height: 1.12;
   text-wrap: balance;

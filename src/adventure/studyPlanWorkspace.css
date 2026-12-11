@@ -25,9 +25,10 @@
   letter-spacing: 0;
 }
 
-.study-plan-workspace__goal h1 {
+/* The station name leads the page; the goal reads as the section title below it. */
+.adventure .study-plan-workspace__goal h1 {
   margin: 0;
-  font-size: clamp(25px, 2.8vw, 34px);
+  font-size: clamp(var(--text-lg), 2.2vw, var(--text-xl));
   line-height: 1.18;
   overflow-wrap: anywhere;
 }

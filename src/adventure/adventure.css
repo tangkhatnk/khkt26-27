@@ -272,7 +272,7 @@
   margin: 0;
 }
 .adventure h1 {
-  font-size: clamp(28px, 2.6vw, 38px);
+  font-size: clamp(var(--text-xl), 2.8vw, var(--text-2xl));
   line-height: 1.22;
   letter-spacing: -0.025em;
   font-weight: 700;
@@ -310,7 +310,7 @@
   margin-bottom: 8px;
 }
 .page-heading p {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   margin-top: 13px;
   max-width: 660px;
 }
