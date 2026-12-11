@@ -1737,7 +1737,7 @@ body {
 .material-summary-result { padding: .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: inherit; overflow-wrap: anywhere; }
 .material-summary-result h3 { margin: 0 0 .45rem; font-size: 1rem; }
 .material-summary-result p { margin: 0; line-height: 1.65; white-space: pre-wrap; }
-.material-title { margin: .5rem 0 0; font-size: var(--text-md); }
+.material-title { margin: .5rem 0 0; }
 .form .material-ai-option { flex-direction: row; align-items: flex-start; gap: .6rem; line-height: 1.5; }
 .adventure .material-ai-option input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; margin: 1px 0 0; padding: 0; flex: 0 0 18px; accent-color: var(--green); }
 .form #notes-help, .form #material-ai-help { margin-top: -8px; color: var(--text-muted); line-height: 1.65; }

@@ -121,9 +121,6 @@
   max-width: 100%;
   margin: 0;
   color: var(--text);
-  font-size: 1rem;
-  font-weight: 650;
-  line-height: 1.45;
   overflow-wrap: anywhere;
   word-break: normal;
 }
@@ -185,8 +182,6 @@
 .revision-materials-library__empty h3 {
   margin: 0;
   color: var(--text);
-  font-size: 1.05rem;
-  line-height: 1.4;
 }
 
 .revision-materials-library__empty p {
