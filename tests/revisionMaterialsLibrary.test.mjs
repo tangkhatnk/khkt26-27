@@ -94,7 +94,7 @@ test("populated library labels each review state and never renders source text o
 
   assert.match(markup, /Vật lý — Năng lượng tái tạo/u);
   assert.match(markup, /Tệp PDF/u);
-  assert.match(markup, /id="revision-materials-library-title" tabindex="-1"/u);
+  assert.match(markup, /<h1 id="revision-materials-library-title" tabindex="-1">/u);
   assert.match(markup, /Đã kiểm tra/u);
   assert.match(markup, /Cần kiểm tra/u);
   assert.match(markup, /Không đọc được/u);

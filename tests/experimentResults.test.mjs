@@ -133,7 +133,7 @@ test("expanded details use the open right side for a static decorative route ill
 test("history explains that saved sessions appear automatically and summarizes goal privacy", () => {
   const markup = renderToStaticMarkup(React.createElement(ExperimentResults));
 
-  assert.match(markup, /Lịch sử chuyến đi/u);
+  assert.match(markup, /<h1>Lịch sử phiên học<\/h1>/u);
   assert.match(markup, /phiên đã lưu tự động xuất hiện/u);
   assert.match(markup, /tối đa 200 ký tự/u);
   assert.match(markup, /Tránh ghi thông tin riêng tư vào mục tiêu/u);

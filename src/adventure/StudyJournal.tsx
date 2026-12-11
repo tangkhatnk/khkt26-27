@@ -118,7 +118,7 @@ export function StudyJournal({ entries, onOpenSession }: StudyJournalProps) {
   return <section className="study-journal" aria-labelledby="study-journal-title">
     <header className="study-journal__heading">
       <p className="study-journal__eyebrow">Dấu mốc của riêng bạn</p>
-      <h2 id="study-journal-title">Nhật ký học tập</h2>
+      <h1 id="study-journal-title">Nhật ký học tập</h1>
       <p>Mỗi trang ghi lại mục tiêu, thời gian tập trung và kết quả ôn tập của một phiên.</p>
     </header>
 
